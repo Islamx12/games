@@ -5,46 +5,45 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>كلمة اليوم — خمّن كلمة عربية من ٥ حروف | لعبنا</title>
 <meta name="description" content="لعبة تخمين كلمات عربية: كلمة من خمسة حروف، ست محاولات، وكل محاولة بتوريك الحروف الصح في المكان الصح. لعبة كلمات عربية مجانية من المتصفح.">
-<link rel="canonical" href="https://islamx12.github.io/games/games/word/">
+<link rel="canonical" href="https://islamx12.github.io/games/word/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="كلمة اليوم — لعبنا">
 <meta property="og:description" content="كلمة عربية من ٥ حروف، ٦ محاولات، وتلميحات على الحروف.">
-<meta property="og:url" content="https://islamx12.github.io/games/games/word/">
+<meta property="og:url" content="https://islamx12.github.io/games/word/">
 <link rel="icon" href="/games/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/games/assets/style.css">
 <style>
-.board{display:grid;gap:7px;max-width:330px;margin:12px auto}
+.board{display:grid;gap:5px;max-width:238px;margin:8px auto}
 .rowx{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
-.cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;
+.cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:800;
   border:2px solid var(--line);border-radius:10px;background:var(--card);text-transform:none}
 .cell.filled{border-color:var(--muted)}
 .cell.ok{background:#15803d;border-color:#15803d;color:#fff}
 .cell.near{background:#ca8a04;border-color:#ca8a04;color:#fff}
 .cell.off{background:#6b7280;border-color:#6b7280;color:#fff}
-.kbwrap{max-width:520px;margin:14px auto 0;display:grid;gap:6px}
-.kbrow{display:grid;grid-template-columns:repeat(9,1fr);gap:6px}
+.kbwrap{max-width:420px;margin:10px auto 0;display:grid;gap:5px}
+.kbrow{display:grid;grid-template-columns:repeat(9,1fr);gap:5px}
 .kbrow.wide{grid-template-columns:1fr 1fr}
-.kbrow button{padding:10px 0;font:inherit;font-weight:700;font-size:17px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;cursor:pointer}
+.kbrow button{padding:8px 0;font:inherit;font-weight:700;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;cursor:pointer}
 .kbrow button:active{background:var(--brand);color:#fff}
 .kbrow button.ok{background:#15803d;color:#fff;border-color:#15803d}
 .kbrow button.near{background:#ca8a04;color:#fff;border-color:#ca8a04}
 .kbrow button.off{background:#6b7280;color:#fff;border-color:#6b7280}
 @media (max-width:380px){.cell{font-size:21px}.kbrow button{font-size:15px;padding:9px 0}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"كلمة اليوم","url":"https://islamx12.github.io/games/games/word/","inLanguage":"ar","applicationCategory":"Game","gamePlatform":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"كلمة اليوم","url":"https://islamx12.github.io/games/word/","inLanguage":"ar","applicationCategory":"Game","gamePlatform":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}</script>
 </head>
 <body>
 <header class="site"><div class="wrap">
 <a class="logo" href="/games/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#12705c"/><circle cx="22" cy="22" r="7" fill="#f2a33c"/><circle cx="42" cy="22" r="7" fill="#fff" opacity=".9"/><circle cx="22" cy="42" r="7" fill="#fff" opacity=".9"/><circle cx="42" cy="42" r="7" fill="#f2a33c"/></svg><span>لعبنا</span></a>
-<nav class="main"><a href="/games/games/">الألعاب</a><a href="/games/articles/">مقالات</a><a href="/games/about/">عن الموقع</a></nav>
+<nav class="main"><a href="/games/all/">الألعاب</a><a href="/games/articles/">مقالات</a><a href="/games/about/">عن الموقع</a></nav>
 </div></header>
 <main class="wrap">
-<nav class="crumbs"><a href="/games/">الرئيسية</a> / <a href="/games/games/">الألعاب</a> / كلمة اليوم</nav>
+<nav class="crumbs"><a href="/games/">الرئيسية</a> / <a href="/games/all/">الألعاب</a> / كلمة اليوم</nav>
 <h1>كلمة اليوم</h1>
-<p class="lead">كلمة عربية من خمسة حروف. عندك ست محاولات. بعد كل محاولة بنقولك أي حرف صح في مكانه، وأي حرف موجود في الكلمة بس في مكان تاني، وأي حرف مش موجود خالص.</p>
 <section class="card">
 <div class="stats"><span>المحاولة: <b id="try">١</b>/٦</span><span id="hint">التلميح: دوس «تلميح»</span></div>
 <div class="board" id="board"></div>
@@ -56,6 +55,7 @@
 </div>
 </section>
 <h2>طريقة اللعب</h2>
+<p>كلمة عربية من خمسة حروف، وعندك ست محاولات. بعد كل محاولة بنعلّم الحروف: أخضر يعني الحرف صح في مكانه، أصفر يعني الحرف في الكلمة بس في مكان تاني، ورمادي يعني الحرف مش في الكلمة خالص.</p>
 <ol>
 <li>اكتب أي كلمة من خمسة حروف من الكيبورد اللي تحت الشاشة، وبعدين دوس ✓.</li>
 <li>الأخضر: الحرف صح في المكان الصح. الأصفر: الحرف في الكلمة بس مكانه غلط. الرمادي: الحرف مش في الكلمة.</li>
@@ -67,14 +67,14 @@
 <section class="related">
 <h2>جرّب كمان</h2>
 <div class="grid">
-<a class="tile" href="/games/games/anagram/"><span class="ico">🔀</span><b>فكّك الكلمة</b><span class="d">رتّب الحروف المبعترة.</span></a>
-<a class="tile" href="/games/games/memory/"><span class="ico">🃏</span><b>لعبة الذاكرة</b><span class="d">وصّل الأزواج.</span></a>
+<a class="tile" href="/games/anagram/"><span class="ico">🔀</span><b>فكّك الكلمة</b><span class="d">رتّب الحروف المبعترة.</span></a>
+<a class="tile" href="/games/memory/"><span class="ico">🃏</span><b>لعبة الذاكرة</b><span class="d">وصّل الأزواج.</span></a>
 </div>
 </section>
 </main>
 <footer class="site"><div class="wrap">
 <span>© ٢٠٢٦ لعبنا — ألعاب عربية من صنعنا.</span>
-<span><a href="/games/games/">الألعاب</a> · <a href="/games/articles/">مقالات</a> · <a href="/games/about/">عن الموقع</a> · <a href="/games/privacy/">الخصوصية</a> · <a href="/games/contact/">تواصل</a></span>
+<span><a href="/games/all/">الألعاب</a> · <a href="/games/articles/">مقالات</a> · <a href="/games/about/">عن الموقع</a> · <a href="/games/privacy/">الخصوصية</a> · <a href="/games/contact/">تواصل</a></span>
 </div></footer>
 <script src="/games/assets/app.js"></script>
 <script>
@@ -125,9 +125,9 @@
     ['شمسية','بنمسكها فوق راسنا في الشمس']
   ];
   var KEYS = [
-    'ض ص ث ق ف غ ع ه خ ح ج د'.split(' '),
-    'ش س ي ب ل ا ت ن م ك ط'.split(' '),
-    'ظ ذ ر و ز ة ى ء ئ ؤ'.split(' ')
+    'ص ث ق ف غ ع ح ج د'.split(' '),
+    'ش س ي ب ل ا ت ن م'.split(' '),
+    'ك ط ذ ر ة و ز ظ أ'.split(' ')
   ];
   var TARGET = '', HINT = '', guesses = [], current = '', over = false, hintUsed = false;
   var board = document.getElementById('board'), kb = document.getElementById('kb'), msg = document.getElementById('msg'),
@@ -188,7 +188,7 @@
       kb.appendChild(d);
     });
     var last = document.createElement('div'); last.className = 'kbrow wide';
-    var del = document.createElement('button'); del.type = 'button'; del.textContent = '⌫ مسح';
+    var del = document.createElement('button'); del.type = 'button'; del.textContent = 'امسح حرف';
     del.addEventListener('click', function(){ if (!over) { current = current.slice(0, -1); drawBoard(); } });
     var ok = document.createElement('button'); ok.type = 'button'; ok.textContent = '✓ تحقق';
     ok.addEventListener('click', submit);
