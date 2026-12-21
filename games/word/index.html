@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كلمة اليوم — خمّن كلمة عربية من ٥ حروف | لعبنا</title>
+<meta name="description" content="لعبة تخمين كلمات عربية: كلمة من خمسة حروف، ست محاولات، وكل محاولة بتوريك الحروف الصح في المكان الصح. لعبة كلمات عربية مجانية من المتصفح.">
+<link rel="canonical" href="https://islamx12.github.io/games/games/word/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="كلمة اليوم — لعبنا">
+<meta property="og:description" content="كلمة عربية من ٥ حروف، ٦ محاولات، وتلميحات على الحروف.">
+<meta property="og:url" content="https://islamx12.github.io/games/games/word/">
+<link rel="icon" href="/games/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/games/assets/style.css">
+<style>
+.board{display:grid;gap:7px;max-width:330px;margin:12px auto}
+.rowx{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;
+  border:2px solid var(--line);border-radius:10px;background:var(--card);text-transform:none}
+.cell.filled{border-color:var(--muted)}
+.cell.ok{background:#15803d;border-color:#15803d;color:#fff}
+.cell.near{background:#ca8a04;border-color:#ca8a04;color:#fff}
+.cell.off{background:#6b7280;border-color:#6b7280;color:#fff}
+.kbwrap{max-width:520px;margin:14px auto 0;display:grid;gap:6px}
+.kbrow{display:grid;grid-template-columns:repeat(9,1fr);gap:6px}
+.kbrow.wide{grid-template-columns:1fr 1fr}
+.kbrow button{padding:10px 0;font:inherit;font-weight:700;font-size:17px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;cursor:pointer}
+.kbrow button:active{background:var(--brand);color:#fff}
+.kbrow button.ok{background:#15803d;color:#fff;border-color:#15803d}
+.kbrow button.near{background:#ca8a04;color:#fff;border-color:#ca8a04}
+.kbrow button.off{background:#6b7280;color:#fff;border-color:#6b7280}
+@media (max-width:380px){.cell{font-size:21px}.kbrow button{font-size:15px;padding:9px 0}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"كلمة اليوم","url":"https://islamx12.github.io/games/games/word/","inLanguage":"ar","applicationCategory":"Game","gamePlatform":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/games/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#12705c"/><circle cx="22" cy="22" r="7" fill="#f2a33c"/><circle cx="42" cy="22" r="7" fill="#fff" opacity=".9"/><circle cx="22" cy="42" r="7" fill="#fff" opacity=".9"/><circle cx="42" cy="42" r="7" fill="#f2a33c"/></svg><span>لعبنا</span></a>
+<nav class="main"><a href="/games/games/">الألعاب</a><a href="/games/articles/">مقالات</a><a href="/games/about/">عن الموقع</a></nav>
+</div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="/games/">الرئيسية</a> / <a href="/games/games/">الألعاب</a> / كلمة اليوم</nav>
+<h1>كلمة اليوم</h1>
+<p class="lead">كلمة عربية من خمسة حروف. عندك ست محاولات. بعد كل محاولة بنقولك أي حرف صح في مكانه، وأي حرف موجود في الكلمة بس في مكان تاني، وأي حرف مش موجود خالص.</p>
+<section class="card">
+<div class="stats"><span>المحاولة: <b id="try">١</b>/٦</span><span id="hint">التلميح: دوس «تلميح»</span></div>
+<div class="board" id="board"></div>
+<div class="kbwrap" id="kb"></div>
+<div class="msg" id="msg" role="status" aria-live="polite"></div>
+<div class="row" style="margin-top:12px;justify-content:center">
+<button class="btn ghost" id="hintBtn" type="button">تلميح</button>
+<button class="btn ghost" id="newBtn" type="button">كلمة تانية</button>
+</div>
+</section>
+<h2>طريقة اللعب</h2>
+<ol>
+<li>اكتب أي كلمة من خمسة حروف من الكيبورد اللي تحت الشاشة، وبعدين دوس ✓.</li>
+<li>الأخضر: الحرف صح في المكان الصح. الأصفر: الحرف في الكلمة بس مكانه غلط. الرمادي: الحرف مش في الكلمة.</li>
+<li>خمس محاولات كمان بنفس الطريقة. لو الحروف كلها بقت خضرا، خلاص كسبت.</li>
+</ol>
+<h2>إزاي تلعب صح</h2>
+<p>أول محاولة اختار كلمة فيها حروف شائعة في العربي: ا، ل، م، ن، ر، س. بعدين ابني على اللي اتعلمته. متكررش حرف رمادي في محاولة تانية، وخد بالك إن الكلمة ممكن يكون فيها حرف مكرر مرتين.</p>
+<p>الحروف اللي في الكلمة بس في مكان غلط هي أهم معلومة عندك. لو عندك حرف أصفر، جرّبه في مكان مختلف في المحاولة اللي بعدها، وبلاش تسيبه بره.</p>
+<section class="related">
+<h2>جرّب كمان</h2>
+<div class="grid">
+<a class="tile" href="/games/games/anagram/"><span class="ico">🔀</span><b>فكّك الكلمة</b><span class="d">رتّب الحروف المبعترة.</span></a>
+<a class="tile" href="/games/games/memory/"><span class="ico">🃏</span><b>لعبة الذاكرة</b><span class="d">وصّل الأزواج.</span></a>
+</div>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<span>© ٢٠٢٦ لعبنا — ألعاب عربية من صنعنا.</span>
+<span><a href="/games/games/">الألعاب</a> · <a href="/games/articles/">مقالات</a> · <a href="/games/about/">عن الموقع</a> · <a href="/games/privacy/">الخصوصية</a> · <a href="/games/contact/">تواصل</a></span>
+</div></footer>
+<script src="/games/assets/app.js"></script>
+<script>
+(function(){
+  var WORDS = [
+    ['مفتاح','بنقفل بيه الباب'],
+    ['مصباح','بينوّر الأوضة'],
+    ['نافذة','بنشوف منها الشارع'],
+    ['سحابة','بتمشي في السما وممكن تمطر'],
+    ['حقيبة','بنشيل فيها الكتب'],
+    ['ملعقة','بناكل بيها الشوربة'],
+    ['طاولة','بنحط عليها الأكل'],
+    ['سبورة','المدرس بيكتب عليها'],
+    ['مكتبة','فيها كتب كتير'],
+    ['سيارة','بتمشي على أربع عجلات'],
+    ['مدرسة','بنروحها الصبح'],
+    ['تفاحة','فاكهة حمرا'],
+    ['عصفور','طير صغير بيغني'],
+    ['نظارة','بتلبسها لو نظرك ضعيف'],
+    ['صندوق','بنحفظ فيه الحاجات'],
+    ['سجادة','بنفرشها على الأرض'],
+    ['ستارة','بتتعلق على الشباك'],
+    ['ثلاجة','بتحفظ الأكل بارد'],
+    ['غسالة','بتغسل الهدوم'],
+    ['مروحة','بتحرك الهوا'],
+    ['تكييف','بيرطّب الأوضة في الصيف'],
+    ['عربية','كلمة تانية للسيارة'],
+    ['طيارة','بتطير في السما'],
+    ['دراجة','بعجلتين وبدال'],
+    ['حديقة','فيها زرع وشجر'],
+    ['مزرعة','فيها حيوانات وزرع'],
+    ['تمساح','بيعيش في النيل'],
+    ['زرافة','رقبتها طويلة'],
+    ['فراشة','حشرة ملوّنة بتحب الزهور'],
+    ['دلفين','بيسبح وبيطلع من الماية'],
+    ['مسطرة','بنرسم بيها خطوط مستقيمة'],
+    ['ممحاة','بتمسح القلم الرصاص'],
+    ['محفظة','بنحط فيها الفلوس'],
+    ['حاسوب','جهاز بنشتغل عليه'],
+    ['تلفاز','بنتفرج عليه'],
+    ['سينما','مكان بنشوف فيه أفلام'],
+    ['ليمون','فاكهة حامية'],
+    ['جوافة','فاكهة خضرا من جوه'],
+    ['طماطم','حمرا وبتتحط في السلطة'],
+    ['مانجا','فاكهة الصيف'],
+    ['مدفأة','بتدفّي في الشتا'],
+    ['مراية','بنشوف فيها وشنا'],
+    ['شمسية','بنمسكها فوق راسنا في الشمس']
+  ];
+  var KEYS = [
+    'ض ص ث ق ف غ ع ه خ ح ج د'.split(' '),
+    'ش س ي ب ل ا ت ن م ك ط'.split(' '),
+    'ظ ذ ر و ز ة ى ء ئ ؤ'.split(' ')
+  ];
+  var TARGET = '', HINT = '', guesses = [], current = '', over = false, hintUsed = false;
+  var board = document.getElementById('board'), kb = document.getElementById('kb'), msg = document.getElementById('msg'),
+      tryEl = document.getElementById('try'), hintEl = document.getElementById('hint');
+  var ar = function(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
+  function norm(s){
+    return s.replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ـ/g,'');
+  }
+  function todayIndex(){
+    var d = new Date();
+    var days = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+    return days % WORDS.length;
+  }
+  function pickWord(idx){
+    var w = WORDS[idx];
+    TARGET = w[0]; HINT = w[1];
+    guesses = []; current = ''; over = false; hintUsed = false;
+    hintEl.textContent = 'التلميح: دوس «تلميح»';
+    tryEl.textContent = ar(1);
+    msg.textContent = ''; msg.className = 'msg';
+    drawBoard(); drawKb();
+  }
+  function drawBoard(){
+    board.innerHTML = '';
+    for (var r = 0; r < 6; r++) {
+      var row = document.createElement('div'); row.className = 'rowx';
+      for (var c = 0; c < 5; c++) {
+        var cell = document.createElement('div'); cell.className = 'cell';
+        var g = guesses[r];
+        if (g) {
+          cell.textContent = g.word[c];
+          cell.classList.add('filled', g.marks[c]);
+        } else if (r === guesses.length && current[c]) {
+          cell.textContent = current[c]; cell.classList.add('filled');
+        }
+        row.appendChild(cell);
+      }
+      board.appendChild(row);
+    }
+  }
+  function drawKb(){
+    kb.innerHTML = '';
+    var status = {};
+    guesses.forEach(function(g){
+      for (var i = 0; i < 5; i++) {
+        var L = norm(g.word[i]), m = g.marks[i];
+        if (m === 'ok' || !status[L] || (m === 'near' && status[L] === 'off')) status[L] = m;
+      }
+    });
+    KEYS.forEach(function(row){
+      var d = document.createElement('div'); d.className = 'kbrow';
+      row.forEach(function(L){
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = L;
+        if (status[norm(L)]) b.classList.add(status[norm(L)]);
+        b.addEventListener('click', function(){ type(L); });
+        d.appendChild(b);
+      });
+      kb.appendChild(d);
+    });
+    var last = document.createElement('div'); last.className = 'kbrow wide';
+    var del = document.createElement('button'); del.type = 'button'; del.textContent = '⌫ مسح';
+    del.addEventListener('click', function(){ if (!over) { current = current.slice(0, -1); drawBoard(); } });
+    var ok = document.createElement('button'); ok.type = 'button'; ok.textContent = '✓ تحقق';
+    ok.addEventListener('click', submit);
+    last.appendChild(del); last.appendChild(ok);
+    kb.appendChild(last);
+  }
+  function type(L){
+    if (over || current.length >= 5) return;
+    current += L; drawBoard();
+  }
+  function mark(word, target){
+    var t = norm(target).split(''), w = norm(word).split(''), marks = ['off','off','off','off','off'], used = [false,false,false,false,false];
+    for (var i = 0; i < 5; i++) { if (w[i] === t[i]) { marks[i] = 'ok'; used[i] = true; } }
+    for (var i2 = 0; i2 < 5; i2++) {
+      if (marks[i2] === 'ok') continue;
+      for (var j = 0; j < 5; j++) {
+        if (!used[j] && w[i2] === t[j]) { marks[i2] = 'near'; used[j] = true; break; }
+      }
+    }
+    return marks;
+  }
+  function submit(){
+    if (over) return;
+    if (current.length !== 5) { msg.className = 'msg lose'; msg.textContent = 'الكلمة لازم تبقى ٥ حروف.'; return; }
+    var marks = mark(current, TARGET);
+    guesses.push({ word: current, marks: marks });
+    var won = marks.join('') === 'okokokokok';
+    current = '';
+    msg.className = 'msg';
+    msg.textContent = '';
+    if (won) {
+      over = true;
+      msg.className = 'msg win';
+      msg.textContent = 'صح! الكلمة هي «' + TARGET + '». خلصتها في ' + ar(guesses.length) + ' محاولة.';
+    } else if (guesses.length >= 6) {
+      over = true;
+      msg.className = 'msg lose';
+      msg.textContent = 'خلاص، المحاولات خلصت. الكلمة كانت «' + TARGET + '».';
+    } else {
+      tryEl.textContent = ar(guesses.length + 1);
+    }
+    drawBoard(); drawKb();
+  }
+  document.getElementById('hintBtn').addEventListener('click', function(){
+    if (over) return;
+    hintEl.textContent = 'التلميح: ' + HINT;
+    hintUsed = true;
+  });
+  document.getElementById('newBtn').addEventListener('click', function(){
+    var idx = Math.floor(Math.random() * WORDS.length);
+    if (WORDS[idx][0] === TARGET) idx = (idx + 1) % WORDS.length;
+    pickWord(idx);
+  });
+  document.addEventListener('keydown', function(e){
+    if (over) return;
+    if (e.key === 'Enter') { submit(); }
+    else if (e.key === 'Backspace') { current = current.slice(0, -1); drawBoard(); }
+  });
+  pickWord(todayIndex());
+})();
+</script>
+</body>
+</html>

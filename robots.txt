@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://islamx12.github.io/games/sitemap.xml
