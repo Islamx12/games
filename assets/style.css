@@ -69,3 +69,24 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:start}
   .grid{grid-template-columns:repeat(2,1fr)}
   body{font-size:16px}
 }
+
+/* لوحة الترتيب */
+.lb-sub{color:var(--muted);font-size:15px;margin:0 0 10px}
+.lb-fine{color:var(--muted);font-size:13px;margin:10px 0 0}
+.lb-empty{color:var(--muted);font-size:15px;margin:0}
+.lb-table{margin:0}
+.lb-table th{font-size:13px;color:var(--muted);font-weight:600}
+.lb-table td{padding:9px 6px}
+.lb-rank{width:46px;text-align:center;font-size:17px}
+.lb-me{background:rgba(18,112,92,.09)}
+.lb-me td{font-weight:700}
+.lb-modal{position:fixed;inset:0;background:rgba(9,18,14,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:80}
+.lb-box{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:20px;max-width:430px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.28)}
+.lb-score{font-size:20px;font-weight:800;margin-bottom:6px}
+.lb-score b{color:var(--brand)}
+.lb-prompt{color:var(--muted);font-size:15px;margin:0 0 12px}
+.lb-name{width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);margin-bottom:6px}
+.lb-name:focus{outline:none;border-color:var(--brand)}
+.lb-err{color:#c2410c;font-size:14px;min-height:22px;margin:0 0 8px}
+.lb-box .row{margin-top:2px}
+.lb-box .btn{flex:1 1 auto}

@@ -28,7 +28,7 @@
 <body>
 <header class="site"><div class="wrap">
 <a class="logo" href="/games/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#12705c"/><circle cx="22" cy="22" r="7" fill="#f2a33c"/><circle cx="42" cy="22" r="7" fill="#fff" opacity=".9"/><circle cx="22" cy="42" r="7" fill="#fff" opacity=".9"/><circle cx="42" cy="42" r="7" fill="#f2a33c"/></svg><span>لعبنا</span></a>
-<nav class="main"><a href="/games/all/">الألعاب</a><a href="/games/articles/">مقالات</a><a href="/games/about/">عن الموقع</a></nav>
+<nav class="main"><a href="/games/all/">الألعاب</a><a href="/games/leaderboard/">الترتيب</a><a href="/games/articles/">مقالات</a><a href="/games/about/">عن الموقع</a></nav>
 </div></header>
 <main class="wrap">
 <nav class="crumbs"><a href="/games/">الرئيسية</a> / <a href="/games/all/">الألعاب</a> / الذاكرة</nav>
@@ -39,6 +39,12 @@
 <div class="mem" id="board" aria-label="لوحة لعبة الذاكرة"></div>
 <div class="row" style="margin-top:14px"><button class="btn ghost" id="restart" type="button">لعبة جديدة</button></div>
 <div class="msg" id="msg" role="status" aria-live="polite"></div>
+</section>
+<section class="card" data-lb="memory">
+<h2>لوحة الترتيب</h2>
+<p class="lb-sub">أقل عدد محاولات توصل لكل البطاقات.</p>
+<div class="lb-body"><p class="lb-empty">بيتحمّل…</p></div>
+<p class="lb-fine">الاسم بيتحفظ على سيرفر ويظهر لكل اللاعبين. من غير تسجيل ولا إيميل ولا تتبّع.</p>
 </section>
 <h2>طريقة اللعب</h2>
 <ol>
@@ -61,9 +67,10 @@
 </main>
 <footer class="site"><div class="wrap">
 <span>© ٢٠٢٦ لعبنا — ألعاب عربية من صنعنا.</span>
-<span><a href="/games/all/">الألعاب</a> · <a href="/games/articles/">مقالات</a> · <a href="/games/about/">عن الموقع</a> · <a href="/games/privacy/">الخصوصية</a> · <a href="/games/contact/">تواصل</a></span>
+<span><a href="/games/all/">الألعاب</a> · <a href="/games/leaderboard/">الترتيب</a> · <a href="/games/articles/">مقالات</a> · <a href="/games/about/">عن الموقع</a> · <a href="/games/privacy/">الخصوصية</a> · <a href="/games/contact/">تواصل</a></span>
 </div></footer>
 <script src="/games/assets/app.js"></script>
+<script src="/games/assets/leaderboard.js"></script>
 <script>
 (function(){
   var ICONS = ['🍎','🚗','🌙','⚽','🦁','🌸','🚀','🐟'];
@@ -111,6 +118,7 @@
   function win(){
     clearInterval(timer);
     var record = Laabna.saveBest('memory', moves) || !Laabna.best('memory');
+    if (Laabna.lb) Laabna.lb.offer('memory', moves);
     msgEl.className = 'msg win';
     msgEl.textContent = 'خلصتها في ' + ar(moves) + ' محاولة و' + fmt(seconds) + '. ' + (record ? 'دي أحسن نتيجة ليك!' : 'أفضل نتيجة عندك: ' + ar(Laabna.best('memory')) + ' محاولة.');
     showBest();

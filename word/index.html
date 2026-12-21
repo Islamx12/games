@@ -40,7 +40,7 @@
 <body>
 <header class="site"><div class="wrap">
 <a class="logo" href="/games/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#12705c"/><circle cx="22" cy="22" r="7" fill="#f2a33c"/><circle cx="42" cy="22" r="7" fill="#fff" opacity=".9"/><circle cx="22" cy="42" r="7" fill="#fff" opacity=".9"/><circle cx="42" cy="42" r="7" fill="#f2a33c"/></svg><span>لعبنا</span></a>
-<nav class="main"><a href="/games/all/">الألعاب</a><a href="/games/articles/">مقالات</a><a href="/games/about/">عن الموقع</a></nav>
+<nav class="main"><a href="/games/all/">الألعاب</a><a href="/games/leaderboard/">الترتيب</a><a href="/games/articles/">مقالات</a><a href="/games/about/">عن الموقع</a></nav>
 </div></header>
 <main class="wrap">
 <nav class="crumbs"><a href="/games/">الرئيسية</a> / <a href="/games/all/">الألعاب</a> / كلمة اليوم</nav>
@@ -54,6 +54,12 @@
 <button class="btn ghost" id="hintBtn" type="button">تلميح</button>
 <button class="btn ghost" id="newBtn" type="button">كلمة تانية</button>
 </div>
+</section>
+<section class="card" data-lb="word">
+<h2>لوحة الترتيب</h2>
+<p class="lb-sub">أقل عدد محاولات لحل الكلمة.</p>
+<div class="lb-body"><p class="lb-empty">بيتحمّل…</p></div>
+<p class="lb-fine">الاسم بيتحفظ على سيرفر ويظهر لكل اللاعبين. من غير تسجيل ولا إيميل ولا تتبّع.</p>
 </section>
 <h2>طريقة اللعب</h2>
 <p>كلمة عربية من خمسة حروف، وعندك ست محاولات. بعد كل محاولة بنعلّم الحروف: أخضر يعني الحرف صح في مكانه، أصفر يعني الحرف في الكلمة بس في مكان تاني، ورمادي يعني الحرف مش في الكلمة خالص.</p>
@@ -75,9 +81,10 @@
 </main>
 <footer class="site"><div class="wrap">
 <span>© ٢٠٢٦ لعبنا — ألعاب عربية من صنعنا.</span>
-<span><a href="/games/all/">الألعاب</a> · <a href="/games/articles/">مقالات</a> · <a href="/games/about/">عن الموقع</a> · <a href="/games/privacy/">الخصوصية</a> · <a href="/games/contact/">تواصل</a></span>
+<span><a href="/games/all/">الألعاب</a> · <a href="/games/leaderboard/">الترتيب</a> · <a href="/games/articles/">مقالات</a> · <a href="/games/about/">عن الموقع</a> · <a href="/games/privacy/">الخصوصية</a> · <a href="/games/contact/">تواصل</a></span>
 </div></footer>
 <script src="/games/assets/app.js"></script>
+<script src="/games/assets/leaderboard.js"></script>
 <script>
 (function(){
   var WORDS = [
@@ -224,6 +231,7 @@
       over = true;
       msg.className = 'msg win';
       msg.textContent = 'صح! الكلمة هي «' + TARGET + '». خلصتها في ' + ar(guesses.length) + ' محاولة.';
+      if (Laabna.lb) Laabna.lb.offer('word', guesses.length);
     } else if (guesses.length >= 6) {
       over = true;
       msg.className = 'msg lose';
