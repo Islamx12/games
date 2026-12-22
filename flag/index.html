@@ -41,6 +41,7 @@
 <p class="lead">صورة علم، وتحتها أربع أسماء دول. اختار الاسم الصح. عشر أسئلة، وكل إجابة صح نقطة.</p>
 <section class="card">
 <div class="stats"><span>السؤال: <b id="num">١</b>/١٠</span><span>النتيجة: <b id="score">٠</b></span><span>أفضل نتيجة: <b id="best">—</b></span></div>
+<p class="note" id="dailyNote" hidden style="margin:0 0 12px"></p>
 <div class="flagbox loading" id="flagbox">دوس «ابدأ»</div>
 <div class="choices" id="choices">
 <button type="button" disabled>—</button><button type="button" disabled>—</button>
@@ -78,6 +79,7 @@
 <script src="/games/assets/app.js"></script>
 <script src="/games/assets/leaderboard.js"></script>
 <script src="/games/assets/share.js"></script>
+<script src="/games/assets/daily.js"></script>
 <script>
 (function(){
   var COUNTRIES = [
@@ -97,6 +99,11 @@
       numEl = document.getElementById('num'), scoreEl = document.getElementById('score'), bestEl = document.getElementById('best'),
       msg = document.getElementById('msg'), startBtn = document.getElementById('start');
   var queue = [], idx = 0, score = 0, locked = false, running = false;
+  var DAILY = /[?&]daily=1/.test(location.search);
+  var D = (window.Laabna && Laabna.daily) ? Laabna.daily : null;
+  var rand = (DAILY && D) ? D.rng(D.seed()) : Math.random;
+  var dailyNote = document.getElementById('dailyNote');
+  function shuf(a){ return (DAILY && D) ? D.shuffle(a, rand) : Laabna.shuffle(a); }
   var ar = function(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
   var url = function(code){ return 'https://flagcdn.com/w320/' + code + '.png'; };
   function showBest(){ var b = Laabna.best('flag'); bestEl.textContent = b ? ar(b) : '—'; }
@@ -123,10 +130,10 @@
     drawFlag(code, name);
     var opts = [name], guard = 0;
     while (opts.length < 4 && guard++ < 200) {
-      var cand = COUNTRIES[Math.floor(Math.random() * COUNTRIES.length)][1];
+      var cand = COUNTRIES[Math.floor(rand() * COUNTRIES.length)][1];
       if (opts.indexOf(cand) === -1) opts.push(cand);
     }
-    Laabna.shuffle(opts);
+    shuf(opts);
     choicesEl.innerHTML = '';
     opts.forEach(function(label){
       var b = document.createElement('button');
@@ -159,6 +166,15 @@
     running = false;
     var rec = Laabna.saveBest('flag', score);
     if (Laabna.lb) Laabna.lb.offer('flag', score);
+    if (DAILY && D) {
+      var st = D.record('flag', score);
+      if (Laabna.share) Laabna.share.round('flag', score, { daily: true });
+      msg.className = 'msg ' + (score >= 7 ? 'win' : 'lose');
+      msg.textContent = 'تحدي ' + D.label() + ': جبت ' + ar(score) + ' من ' + ar(TOTAL) + '. سلسلتك بقت ' + ar(st.streak) + ' يوم.';
+      dailyNote.textContent = 'خلصت تحدي النهارده — استنى بكرة للجولة الجديدة. سلسلتك: ' + ar(st.streak) + ' يوم.';
+      choicesEl.innerHTML = ''; startBtn.disabled = false; startBtn.textContent = 'العّب تاني'; showBest();
+      return;
+    }
     if (Laabna.share) Laabna.share.round('flag', score);
     msg.className = 'msg ' + (score >= 7 ? 'win' : 'lose');
     msg.textContent = 'خلصت. جبت ' + ar(score) + ' من ' + ar(TOTAL) + '.' + (rec ? ' دي أحسن نتيجة ليك!' : ' أفضل نتيجة عندك ' + ar(Laabna.best('flag')) + '.');
@@ -167,15 +183,31 @@
     showBest();
   }
   function start(){
-    queue = Laabna.shuffle(COUNTRIES.slice()).slice(0, TOTAL);
+    queue = shuf(COUNTRIES.slice()).slice(0, TOTAL);
     preload(queue);
     idx = 0; score = 0; locked = false; running = true;
+    if (DAILY && D) dailyIntro();
     scoreEl.textContent = '٠'; numEl.textContent = '١'; msg.textContent = ''; msg.className = 'msg';
     startBtn.disabled = true;
     question();
   }
+  function dailyIntro(){
+    if (!(DAILY && D)) return;
+    document.title = 'خمن العلم اليومي — ' + D.label() + ' | لعبنا';
+    var leadEl = document.querySelector('.lead');
+    if (leadEl) leadEl.textContent = 'تحدي النهارده: ١٠ أعلام من غير وقت. كل الناس بتشوف نفس الأعلام وبنفس الترتيب النهارده، ونتيجتك هي عدد الإجابات الصح من ١٠.';
+    var run = D.streak('flag');
+    dailyNote.hidden = false;
+    if (D.playedToday('flag') !== null) {
+      dailyNote.textContent = 'خلصت تحدي النهارده ب' + ar(D.playedToday('flag')) + ' من ' + ar(TOTAL) + ' — سلسلتك ' + ar(run) + ' يوم. تقدر تلعب تاني للتمرين، ونتيجتك الأحسن هي اللي بتتحسب.';
+    } else {
+      dailyNote.textContent = 'تحدي ' + D.label() + ' — ١٠ أعلام، نفس الأسئلة وبنفس الترتيب لكل الناس النهارده. ' +
+        (run ? 'سلسلتك: ' + ar(run) + ' يوم.' : 'لسه مفيش سلسلة.');
+    }
+  }
   startBtn.addEventListener('click', start);
   showBest();
+  dailyIntro();
 })();
 </script>
 <script src="/games/assets/pwa.js"></script>

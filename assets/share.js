@@ -30,7 +30,8 @@
       dir: 'high', emoji: '➗',
       mine: function (v) { return 'جبت ' + cnt(v, 'إجابة', 'إجابات') + ' صح في تحدي الحساب'; },
       theirs: function (v) { return 'جاب ' + cnt(v, 'إجابة', 'إجابات') + ' صح في تحدي الحساب'; },
-      what: function (v) { return cnt(v, 'إجابة', 'إجابات') + ' صح'; }
+      what: function (v) { return cnt(v, 'إجابة', 'إجابات') + ' صح'; },
+      day: function (v) { return 'جبت ' + ar(v) + ' من ٢٠ إجابة صح في تحدي الحساب'; }
     },
     snake: {
       dir: 'high', emoji: '🐍',
@@ -84,11 +85,17 @@
     return GAMES[game].dir === 'high' ? value > ref : value < ref;
   }
   function link(game, value) { return SITE + game + '/?beat=' + value; }
-  function message(game, value, ref) {
+  function message(game, value, ref, daily) {
     var g = GAMES[game];
     var head = g.mine(value);
     if (ref && beats(game, value, ref)) head = 'كسرت التحدي 💪 ' + head;
-    return head + ' على ' + BRAND + ' ' + g.emoji + '\nاكسرني: ' + link(game, value);
+    var D = window.Laabna && window.Laabna.daily ? window.Laabna.daily : null;
+    var url = link(game, value);
+    if (daily && D) {
+      head = 'تحدي ' + D.label() + ' اليومي: ' + (g.day ? g.day(value) : head);
+      url = SITE + game + '/?daily=1&beat=' + value + '&d=' + D.key().replace(/-/g, '');
+    }
+    return head + ' على ' + BRAND + ' ' + g.emoji + '\nاكسرني: ' + url;
   }
   function track(name, params) {
     try { if (window.gtag) window.gtag('event', name, params); } catch (e) {}
@@ -137,7 +144,7 @@
     });
     cp.addEventListener('click', function () {
       if (!current) return;
-      copyText(message(current.game, current.value, refFor(current.game)), cp);
+      copyText(message(current.game, current.value, refFor(current.game), current.daily), cp);
       track('share_result', { game: current.game, value: current.value, method: 'copy' });
     });
     return bar;
@@ -146,15 +153,15 @@
   function refFor(game) { return target && target.game === game ? target.value : null; }
 
   /* تنادى في آخر كل جولة: Laabna.share.round('snake', score) */
-  function round(game, value) {
+  function round(game, value, opts) {
     value = Math.round(Number(value));
     if (!GAMES[game] || !isFinite(value) || value <= 0) return;
-    current = { game: game, value: value };
+    current = { game: game, value: value, daily: !!(opts && opts.daily) };
     var b = bar || buildBar();
     if (!b) return;
     var ref = refFor(game), g = GAMES[game], won = ref ? beats(game, value, ref) : false;
-    note.textContent = g.mine(value) + (ref ? (won ? ' — كسرت التحدي 💪' : ' — التحدي كان ' + g.what(ref)) : '');
-    wa.href = 'https://wa.me/?text=' + encodeURIComponent(message(game, value, ref));
+    note.textContent = g.mine(value) + (current.daily ? ' — تحدي اليوم' : '') + (ref ? (won ? ' — كسرت التحدي 💪' : ' — التحدي كان ' + g.what(ref)) : '');
+    wa.href = 'https://wa.me/?text=' + encodeURIComponent(message(game, value, ref, current.daily));
     b.hidden = false;
     if (ref) {
       track(won ? 'challenge_beaten' : 'challenge_missed', { game: game, value: value, target: ref });
@@ -176,6 +183,8 @@
   function readTarget(game) {
     var m = /[?&]beat=(\d{1,6})/.exec(location.search);
     if (!m) return null;
+    var dm = /[?&]d=(\d{8})/.exec(location.search);
+    if (dm && window.Laabna && window.Laabna.daily && dm[1] !== window.Laabna.daily.key().replace(/-/g, '')) return null;
     var v = parseInt(m[1], 10);
     return v > 0 && isFinite(v) ? v : null;
   }

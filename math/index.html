@@ -40,6 +40,7 @@
 <section class="card">
 <div class="stats"><span>النتيجة: <b id="score">٠</b></span><span>الوقت: <b id="time">٦٠</b></span><span>أفضل نتيجة: <b id="best">—</b></span></div>
 <div class="bar"><i id="bar"></i></div>
+<p class="note" id="dailyNote" hidden style="margin:10px 0 0"></p>
 <div class="q" id="q">دوس ابدأ</div>
 <div class="answers" id="answers">
 <button type="button" disabled>—</button><button type="button" disabled>—</button>
@@ -78,16 +79,30 @@
 <script src="/games/assets/app.js"></script>
 <script src="/games/assets/leaderboard.js"></script>
 <script src="/games/assets/share.js"></script>
+<script src="/games/assets/daily.js"></script>
 <script>
 (function(){
   var qEl = document.getElementById('q'), ansEl = document.getElementById('answers'), scoreEl = document.getElementById('score'),
       timeEl = document.getElementById('time'), bestEl = document.getElementById('best'), msg = document.getElementById('msg'),
       startBtn = document.getElementById('start'), bar = document.getElementById('bar');
   var score = 0, left = 60, running = false, tick = null, answer = 0, level = 1, locked = false;
+  var DAILY = /[?&]daily=1/.test(location.search);
+  var D = (window.Laabna && Laabna.daily) ? Laabna.daily : null;
+  var rand = (DAILY && D) ? D.rng(D.seed()) : Math.random;
+  var DAILY_TOTAL = 20, qIdx = 0;
+  var dailyNote = document.getElementById('dailyNote');
+  function shuf(a){ return (DAILY && D) ? D.shuffle(a, rand) : Laabna.shuffle(a); }
   var ar = function(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
   function showBest(){ var b = Laabna.best('math'); bestEl.textContent = b ? ar(b) : '—'; }
-  function rnd(a, b){ return Math.floor(Math.random() * (b - a + 1)) + a; }
+  function rnd(a, b){ return Math.floor(rand() * (b - a + 1)) + a; }
   function makeQuestion(){
+    if (DAILY && D) {
+      qIdx++;
+      if (qIdx > DAILY_TOTAL) { end(); return; }
+      level = Math.min(10, 1 + Math.floor((qIdx - 1) / 2));
+      timeEl.textContent = ar(qIdx) + ' / ' + ar(DAILY_TOTAL);
+      bar.style.width = ((DAILY_TOTAL - qIdx + 1) / DAILY_TOTAL * 100) + '%';
+    }
     var a, b, op, text;
     if (level <= 2) { a = rnd(3, 19); b = rnd(2, 19); op = '+'; text = a + ' + ' + b; answer = a + b; }
     else if (level <= 4) { a = rnd(15, 60); b = rnd(3, 25); op = '-'; text = a + ' − ' + b; answer = a - b; }
@@ -102,7 +117,7 @@
       opts.push(cand);
     }
     while (opts.length < 4) opts.push(answer + opts.length + 1);
-    Laabna.shuffle(opts);
+    shuf(opts);
     qEl.textContent = text + ' = ?';
     qEl.style.direction = 'ltr';
     ansEl.innerHTML = '';
@@ -126,30 +141,64 @@
   }
   function end(){
     running = false; clearInterval(tick);
+    ansEl.innerHTML = '';
+    showBest();
+    if (DAILY && D) {
+      var st = D.record('math', score);
+      if (Laabna.share) Laabna.share.round('math', score, { daily: true });
+      qEl.textContent = 'خلص التحدي';
+      startBtn.disabled = false; startBtn.textContent = 'العّب تاني';
+      msg.className = 'msg win';
+      msg.textContent = 'تحدي ' + D.label() + ': جبت ' + ar(score) + ' من ' + ar(DAILY_TOTAL) + '. سلسلتك بقت ' + ar(st.streak) + ' يوم.';
+      dailyNote.textContent = 'خلصت تحدي النهارده — استنى بكرة للجولة الجديدة. سلسلتك: ' + ar(st.streak) + ' يوم.';
+      return;
+    }
     var rec = Laabna.saveBest('math', score);
     if (Laabna.lb) Laabna.lb.offer('math', score);
     if (Laabna.share) Laabna.share.round('math', score);
     qEl.textContent = 'خلص الوقت';
     msg.className = 'msg ' + (rec ? 'win' : '');
     msg.textContent = 'نتيجتك ' + ar(score) + ' إجابة صح.' + (rec ? ' دي أحسن نتيجة ليك!' : ' أفضل نتيجة عندك ' + ar(Laabna.best('math')) + '.');
-    ansEl.innerHTML = '';
     startBtn.disabled = false; startBtn.textContent = 'العّب تاني';
-    showBest();
   }
   function start(){
     score = 0; left = 60; level = 1; locked = false; running = true;
     scoreEl.textContent = '٠'; timeEl.textContent = '٦٠'; msg.textContent = ''; msg.className = 'msg';
+    clearInterval(tick);
+    if (DAILY && D) {
+      qIdx = 0;
+      timeEl.parentNode.firstChild.nodeValue = 'السؤال: ';
+      dailyIntro();
+      startBtn.disabled = true;
+      makeQuestion();
+      return;
+    }
     bar.style.width = '100%'; startBtn.disabled = true;
     makeQuestion();
-    clearInterval(tick);
     tick = setInterval(function(){
       left--; timeEl.textContent = ar(Math.max(0, left));
       bar.style.width = (Math.max(0, left) / 60 * 100) + '%';
       if (left <= 0) end();
     }, 1000);
   }
+  function dailyIntro(){
+    if (!(DAILY && D)) return;
+    timeEl.parentNode.firstChild.nodeValue = 'السؤال: ';
+    document.title = 'تحدي الحساب اليومي — ' + D.label() + ' | لعبنا';
+    var leadEl = document.querySelector('.lead');
+    if (leadEl) leadEl.textContent = 'تحدي النهارده: ٢٠ سؤال من الأسهل للأصعب، من غير مؤقت. كل الناس بتلعب نفس الأسئلة وبنفس الترتيب النهارده، ونتيجتك هي عدد الإجابات الصح من ٢٠.';
+    var run = D.streak('math');
+    dailyNote.hidden = false;
+    if (D.playedToday('math') !== null) {
+      dailyNote.textContent = 'خلصت تحدي النهارده ب' + ar(D.playedToday('math')) + ' من ' + ar(DAILY_TOTAL) + ' — سلسلتك ' + ar(run) + ' يوم. تقدر تلعب تاني للتمرين، ونتيجتك الأحسن هي اللي بتتحسب.';
+    } else {
+      dailyNote.textContent = 'تحدي ' + D.label() + ' — ٢٠ سؤال، نفس الأسئلة وبنفس الترتيب لكل الناس النهارده. ' +
+        (run ? 'سلسلتك: ' + ar(run) + ' يوم.' : 'لسه مفيش سلسلة.');
+    }
+  }
   startBtn.addEventListener('click', start);
   showBest();
+  dailyIntro();
 })();
 </script>
 <script src="/games/assets/pwa.js"></script>
