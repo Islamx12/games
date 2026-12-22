@@ -43,7 +43,10 @@
 <div class="result" id="result" hidden>
 <div class="rbig"><b id="rval">٠</b><span id="runit"></span></div>
 <p class="rline" id="rline"></p>
+<div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap">
 <button class="btn" id="ragain" type="button">العّب تاني</button>
+<button class="btn ghost" id="rladder" type="button" hidden>سجّل في الترتيب</button>
+</div>
 </div>
 <div class="msg" id="msg" role="status" aria-live="polite"></div>
 <div class="row" style="margin-top:10px;justify-content:center">
@@ -108,7 +111,8 @@
   var ar = function(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
   var resultEl = document.getElementById('result'), rvalEl = document.getElementById('rval'),
       runitEl = document.getElementById('runit'), rlineEl = document.getElementById('rline'),
-      againBtn = document.getElementById('ragain');
+      againBtn = document.getElementById('ragain'), ladderBtn = document.getElementById('rladder');
+  var ladderVal = 0, ladderGame = 'anagram';
   function showResult(big, unit, line){
     resultEl.hidden = false;
     rvalEl.textContent = ar(big);
@@ -117,6 +121,11 @@
     resultEl.classList.remove('pop'); void resultEl.offsetWidth; resultEl.classList.add('pop');
   }
   function hideResult(){ resultEl.hidden = true; }
+  function offerLadder(game, val){
+    ladderBtn.hidden = true;
+    ladderVal = val; ladderGame = game;
+    if (val > 0) ladderBtn.hidden = false;
+  }
 
   function fmt(s){ return ar(Math.floor(s/60)) + ':' + ar(('0' + (s%60)).slice(-2)); }
   function showBest(){ var b = Laabna.best('anagram'); bestEl.textContent = b ? fmt(b) : '—'; }
@@ -192,7 +201,7 @@
   function finish(){
     running = false; clearInterval(tick);
     var rec = Laabna.saveBest('anagram', seconds);
-    if (Laabna.lb) Laabna.lb.offer('anagram', seconds);
+    offerLadder('anagram', seconds);
     if (Laabna.share) Laabna.share.round('anagram', seconds);
     msg.className = 'msg ' + (rec ? 'win' : '');
     msg.textContent = 'خلصت العشر كلمات في ' + fmt(seconds) + '.' + (rec ? ' دي أحسن جولة ليك!' : ' أفضل جولة عندك ' + fmt(Laabna.best('anagram')) + '.');
@@ -205,6 +214,7 @@
   }
   startBtn.addEventListener('click', newRound);
   againBtn.addEventListener('click', newRound);
+  ladderBtn.addEventListener('click', function(){ if (Laabna.lb) Laabna.lb.offer(ladderGame, ladderVal); ladderBtn.hidden = true; });
   document.getElementById('clear').addEventListener('click', function(){
     if (!running) return;
     picked = []; pool.forEach(function(t){ t.used = false; }); draw();

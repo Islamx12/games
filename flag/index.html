@@ -50,7 +50,10 @@
 <div class="result" id="result" hidden>
 <div class="rbig"><b id="rval">٠</b><span id="runit"></span></div>
 <p class="rline" id="rline"></p>
+<div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap">
 <button class="btn" id="ragain" type="button">العّب تاني</button>
+<button class="btn ghost" id="rladder" type="button" hidden>سجّل في الترتيب</button>
+</div>
 </div>
 <div class="msg" id="msg" role="status" aria-live="polite"></div>
 <div class="row" style="margin-top:12px;justify-content:center"><button class="btn" id="start" type="button">ابدأ</button></div>
@@ -122,7 +125,8 @@
   var ar = function(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
   var resultEl = document.getElementById('result'), rvalEl = document.getElementById('rval'),
       runitEl = document.getElementById('runit'), rlineEl = document.getElementById('rline'),
-      againBtn = document.getElementById('ragain');
+      againBtn = document.getElementById('ragain'), ladderBtn = document.getElementById('rladder');
+  var ladderVal = 0, ladderGame = 'flag';
   function showResult(big, unit, line){
     resultEl.hidden = false;
     rvalEl.textContent = ar(big);
@@ -131,6 +135,11 @@
     resultEl.classList.remove('pop'); void resultEl.offsetWidth; resultEl.classList.add('pop');
   }
   function hideResult(){ resultEl.hidden = true; }
+  function offerLadder(game, val){
+    ladderBtn.hidden = true;
+    ladderVal = val; ladderGame = game;
+    if (val > 0) ladderBtn.hidden = false;
+  }
 
   var url = function(code){ return 'https://flagcdn.com/w320/' + code + '.png'; };
   function showBest(){ var b = Laabna.best('flag'); bestEl.textContent = b ? ar(b) : '—'; }
@@ -224,7 +233,7 @@
   function end(){
     running = false;
     var rec = Laabna.saveBest('flag', score);
-    if (Laabna.lb) Laabna.lb.offer('flag', score);
+    offerLadder('flag', score);
     if (DAILY && D) {
       var st = D.record('flag', score);
       if (Laabna.share) Laabna.share.round('flag', score, { daily: true });
@@ -274,6 +283,7 @@
   }
   startBtn.addEventListener('click', start);
   againBtn.addEventListener('click', start);
+  ladderBtn.addEventListener('click', function(){ if (Laabna.lb) Laabna.lb.offer(ladderGame, ladderVal); ladderBtn.hidden = true; });
   showBest();
   dailyIntro();
 })();
