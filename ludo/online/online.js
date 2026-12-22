@@ -291,7 +291,7 @@
     el('chatinput').value = '';
     rpc('ludo_send_chat', {p_token: state.token, p_room: state.code, p_body: body}).then(function(res){
       if (!res || !res.ok) {
-        var m = { word: 'الرسالة فيها كلام مش مناسب.', len: 'الرسالة طويلة أو فاضية.', auth: 'سجّل دخولك تاني.', not_in_room: 'إنت مش في الغرفة.' };
+        var m = { word: 'الرسالة فيها كلام مش مناسب.', len: 'الرسالة طويلة أو فاضية.', auth: 'سجّل دخولك تاني.', not_in_room: 'إنت مش في الغرفة.', rate: 'استنى شوية — مينفعش تبعت أكتر من ١٠ رسايل في الدقيقة.' };
         el('chatNote').textContent = m[res && res.error] || 'مش قادر أبعت دلوقتي.';
         el('chatinput').value = body;
         return;
