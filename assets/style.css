@@ -101,3 +101,11 @@ th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:start}
 .challenge-bar{margin:0 0 14px;padding:11px 14px;border-radius:14px;border:1px solid var(--accent);background:rgba(242,163,60,.16);font-weight:700;font-size:15px;line-height:1.7}
 .challenge-bar.won{border-color:var(--brand);background:rgba(18,112,92,.12);color:var(--brand)}
 .ch-ico{margin-inline-end:4px}
+
+/* زرار تنزيل التطبيق */
+.install-btn{display:inline-flex;align-items:center;gap:6px;background:var(--brand);color:#fff;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700;line-height:1.4}
+.install-btn:hover{background:var(--brand-2);color:#fff;text-decoration:none}
+.install-btn[hidden]{display:none}
+.ios-tip{background:var(--card);border-bottom:1px solid var(--line);padding:11px 16px;font-size:14px;color:var(--ink);display:flex;gap:8px;align-items:flex-start;justify-content:center;flex-wrap:wrap}
+.ios-tip[hidden]{display:none}
+.ios-tip-x{background:transparent;border:0;color:var(--muted);font-size:20px;line-height:1;cursor:pointer;padding:0 4px}
