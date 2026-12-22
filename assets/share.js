@@ -62,6 +62,12 @@
       theirs: function (v) { return 'حل لغز الترتيب في ' + cnt(v, 'حركة', 'حركات'); },
       what: function (v) { return cnt(v, 'حركة', 'حركات'); }
     },
+    flag: {
+      dir: 'high', emoji: '🌍',
+      mine: function (v) { return 'جبت ' + cnt(v, 'إجابة', 'إجابات') + ' صح من ١٠ في خمن العلم'; },
+      theirs: function (v) { return 'جاب ' + cnt(v, 'إجابة', 'إجابات') + ' صح من ١٠ في خمن العلم'; },
+      what: function (v) { return cnt(v, 'إجابة', 'إجابات') + ' صح من ١٠'; }
+    },
     breakout: {
       dir: 'high', emoji: '🧱',
       mine: function (v) { return 'جبت ' + cnt(v, 'نقطة', 'نقاط') + ' في الطوب'; },
