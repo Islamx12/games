@@ -130,14 +130,14 @@
     dialog.innerHTML =
       '<div class="lb-box">' +
         '<div class="lb-score">نتيجتك: <b>' + esc(fmtValue(game, value)) + '</b></div>' +
-        '<p class="lb-prompt">تحب اسمك يبان في لوحة الترتيب؟ الاسم هيتحفظ ويظهر لكل اللي بيلعب.</p>' +
-        '<input class="lb-name" type="text" maxlength="16" placeholder="اسمك (من ٢ لـ ١٦ حرف)" autocomplete="off" aria-label="اسمك">' +
+        '<p class="lb-prompt">تحب اسمك يبان في لوحة الترتيب؟ ده اختياري خالص — لو مش عايز، دوس «بعدين» ونتيجتك هتتحفظ على جهازك بس.</p>' +
+        '<input class="lb-name" type="text" maxlength="16" placeholder="اسم أو لقب (من ٢ لـ ١٦ حرف)" autocomplete="off" aria-label="اسمك أو لقبك">' +
         '<p class="lb-err" role="alert"></p>' +
         '<div class="row">' +
           '<button type="button" class="btn lb-save">احفظ نتيجتي</button>' +
           '<button type="button" class="btn ghost lb-skip">بعدين</button>' +
         '</div>' +
-        '<p class="lb-fine">متكتبش اسمك الكامل ولا رقم تليفونك. الاسم بس، ولو غلطت اقدر تلعب تاني وتسجّل اسم تاني.</p>' +
+        '<p class="lb-fine">أي لقب ينفع — متكتبش اسمك الكامل ولا رقم تليفونك. والاسم اللي هتكتبه هيظهر لكل اللي بيلعب، وتقدر تسجّل باسم تاني بعدين لو غيّرت رأيك.</p>' +
       '</div>';
     document.body.appendChild(dialog);
     var input = dialog.querySelector('.lb-name');
