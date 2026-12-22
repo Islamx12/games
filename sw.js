@@ -3,7 +3,7 @@ var CACHE = 'laabna-v3';
 var SHELL = [
   './', './all/', './ludo/', './flag/', './memory/', './rps/', './math/', './snake/', './breakout/',
   './puzzle/', './anagram/', './simon/', './reaction/', './leaderboard/',
-  './assets/style.css', './assets/app.js', './assets/leaderboard.js', './assets/share.js', './assets/pwa.js',
+  './ludo/game.js', './assets/style.css', './assets/app.js', './assets/leaderboard.js', './assets/share.js', './assets/pwa.js',
   './favicon.svg', './assets/icon-192.png', './assets/icon-512.png'
 ];
 
