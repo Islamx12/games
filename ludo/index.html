@@ -170,6 +170,18 @@ svg.board .tk-body{transition:transform .08s linear}
   var setupSec = el('setup'), gameSec = el('game');
   var ar = function(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
 
+  var timers = [], rollIv = null;
+  function later(fn, ms){
+    var id = setTimeout(function(){ timers = timers.filter(function(t){ return t !== id; }); fn(); }, ms);
+    timers.push(id);
+    return id;
+  }
+  function clearTimers(){
+    timers.forEach(function(t){ clearTimeout(t); });
+    timers = [];
+    if (rollIv) { clearInterval(rollIv); rollIv = null; diceBtn.classList.remove('rolling'); }
+  }
+
   var state = {
     humans: 1,
     players: [],
@@ -388,7 +400,7 @@ svg.board .tk-body{transition:transform .08s linear}
     updateTurnBar();
     diceBtn.disabled = !isHumanTurn();
     if (!isHumanTurn()) {
-      setTimeout(function(){ if (!state.over && !isHumanTurn()) rollDice(); }, 750);
+      later(function(){ if (!state.over && !isHumanTurn()) rollDice(); }, 750);
     }
   }
 
@@ -398,10 +410,11 @@ svg.board .tk-body{transition:transform .08s linear}
     diceBtn.disabled = true;
     diceBtn.classList.add('rolling');
     var ticks = 0;
-    var iv = setInterval(function(){
+    var iv = rollIv = setInterval(function(){
       renderDice(1 + Math.floor(Math.random() * 6));
       if (++ticks >= 7) {
         clearInterval(iv);
+        rollIv = null;
         diceBtn.classList.remove('rolling');
         finishRoll(1 + Math.floor(Math.random() * 6));
       }
@@ -419,14 +432,14 @@ svg.board .tk-body{transition:transform .08s linear}
     if (state.sixStreak === 3) {
       setMsg('تلات ستات ورا بعض — الدور راح.', 'lose');
       state.sixStreak = 0;
-      setTimeout(function(){ nextTurn(); }, 900);
+      later(function(){ nextTurn(); }, 900);
       return;
     }
 
     var moves = legalMoves(pi, d);
     if (!moves.length) {
       setMsg('جبت ' + ar(d) + ' ومفيش حركة ممكنة. الدور بيعدّي.', 'lose');
-      setTimeout(function(){ nextTurn(); }, 950);
+      later(function(){ nextTurn(); }, 950);
       return;
     }
     state.movable = moves;
@@ -435,12 +448,12 @@ svg.board .tk-body{transition:transform .08s linear}
 
     if (moves.length === 1) {
       setMsg('جبت ' + ar(d) + '. فيه حركة واحدة بس، بمشيها.');
-      setTimeout(function(){ doMove(moves[0]); }, 550);
+      later(function(){ doMove(moves[0]); }, 550);
       return;
     }
     if (!state.players[pi].isHuman) {
       setMsg('الكمبيوتر جاب ' + ar(d) + '…');
-      setTimeout(function(){ doMove(aiPick(pi, moves, d)); }, 650);
+      later(function(){ doMove(aiPick(pi, moves, d)); }, 650);
       return;
     }
     setMsg('جبت ' + ar(d) + '. دوس على القطعة اللي عايز تحرّكها.', 'win');
@@ -470,7 +483,7 @@ svg.board .tk-body{transition:transform .08s linear}
       step++;
       tok.pos = step;
       renderTokens();
-      setTimeout(walk, 80);
+      later(walk, 80);
     }
     walk();
 
@@ -509,10 +522,10 @@ svg.board .tk-body{transition:transform .08s linear}
         renderTokens();
         updateTurnBar();
         diceBtn.disabled = !isHumanTurn();
-        if (!isHumanTurn()) setTimeout(function(){ if (!state.over) rollDice(); }, 700);
+        if (!isHumanTurn()) later(function(){ if (!state.over) rollDice(); }, 700);
         else setMsg(msg.textContent + ' ليك رمية كمان.');
       } else {
-        setTimeout(nextTurn, 520);
+        later(nextTurn, 520);
       }
     }
   }
@@ -595,6 +608,7 @@ svg.board .tk-body{transition:transform .08s linear}
   }
 
   function startGame(){
+    clearTimers();
     state.players = seatPlan(state.humans).map(function(s){
       return {
         isHuman: s.human,
