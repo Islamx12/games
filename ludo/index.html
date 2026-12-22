@@ -25,10 +25,10 @@
 svg.board{display:block;width:100%;height:auto;border-radius:14px;background:#faf7f0;box-shadow:0 4px 18px rgba(18,33,28,.10);border:1px solid var(--line)}
 svg.board .cell{fill:#ffffff;stroke:#d3cab6;stroke-width:1}
 svg.board .cell.safe{fill:#f3efe3}
-svg.board .cell.start-red{fill:#d64545}
-svg.board .cell.start-green{fill:#2e8b57}
-svg.board .cell.start-yellow{fill:#e0a800}
-svg.board .cell.start-blue{fill:#2f6fb5}
+svg.board .cell.start-red{fill:#f7dcdc;stroke:#d64545;stroke-width:2}
+svg.board .cell.start-green{fill:#dcefe4;stroke:#2e8b57;stroke-width:2}
+svg.board .cell.start-yellow{fill:#fbeec8;stroke:#e0a800;stroke-width:2}
+svg.board .cell.start-blue{fill:#dde8f5;stroke:#2f6fb5;stroke-width:2}
 svg.board .homerow{stroke-width:1}
 svg.board .yard{stroke-width:2}
 svg.board .token{cursor:default}
@@ -253,8 +253,8 @@ svg.board .tk-body{transition:transform .08s linear}
       return [px(y[0]), px(y[1])];
     }
     if (pos === 56) {
-      var o = [[-6,-6],[6,-6],[-6,6],[6,6]][ti];
-      return [px(7.5) + p.homeOff[0] + o[0], px(7.5) + p.homeOff[1] + o[1]];
+      var o = [[-10,-10],[10,-10],[-10,10],[10,10]][ti];
+      return [px(7.5) + p.homeOff[0] * 1.9 + o[0], px(7.5) + p.homeOff[1] * 1.9 + o[1]];
     }
     var cell;
     if (pos <= 50) cell = RING[(p.start + pos) % 52];
@@ -307,7 +307,9 @@ svg.board .tk-body{transition:transform .08s linear}
       pl.tokens.forEach(function(tk, ti){
         var xy = tokenXY(pi, ti);
         var g = tokenEls[pi][ti];
-        g.setAttribute('transform', 'translate(' + xy[0].toFixed(1) + ',' + xy[1].toFixed(1) + ')');
+        var tr = 'translate(' + xy[0].toFixed(1) + ',' + xy[1].toFixed(1) + ')';
+        if (tk.pos === 56) tr += ' scale(0.62)';
+        g.setAttribute('transform', tr);
         var canMove = !state.busy && state.movable.some(function(m){ return m.pi === pi && m.ti === ti; }) && isHumanTurn();
         g.setAttribute('class', 'token' + (canMove ? ' can' : ''));
         g.style.cursor = canMove ? 'pointer' : 'default';
