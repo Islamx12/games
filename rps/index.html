@@ -76,6 +76,7 @@
 </div></footer>
 <script src="/games/assets/app.js"></script>
 <script src="/games/assets/leaderboard.js"></script>
+<script src="/games/assets/share.js"></script>
 <script>
 (function(){
   var MOVES = { rock:{e:'✊',n:'حجر'}, paper:{e:'✋',n:'ورقة'}, scissors:{e:'✌️',n:'مقص'} };
@@ -99,7 +100,11 @@
       over = true;
       msg.textContent = you === 5 ? 'كسبت الماتش ' + ar(you) + '–' + ar(cpu) + '.' : 'الكمبيوتر كسب الماتش ' + ar(cpu) + '–' + ar(you) + '. جرّب تاني.';
       msg.className = 'msg ' + (you === 5 ? 'win' : 'lose');
-      if (you === 5 && Laabna.lb) Laabna.lb.offer('rps', Math.max(1, Math.round((Date.now() - startedAt) / 1000)));
+      if (you === 5) {
+        var secs = Math.max(1, Math.round((Date.now() - startedAt) / 1000));
+        if (Laabna.lb) Laabna.lb.offer('rps', secs);
+        if (Laabna.share) Laabna.share.round('rps', secs);
+      }
     }
   }
   document.querySelectorAll('.picks button').forEach(function(b){ b.addEventListener('click', function(){ play(b.getAttribute('data-move')); }); });

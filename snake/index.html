@@ -74,6 +74,7 @@ canvas{width:100%;height:auto;display:block;border-radius:16px;background:#0b2b2
 </div></footer>
 <script src="/games/assets/app.js"></script>
 <script src="/games/assets/leaderboard.js"></script>
+<script src="/games/assets/share.js"></script>
 <script>
 (function(){
   var cv = document.getElementById('cv'), ctx = cv.getContext('2d');
@@ -141,6 +142,7 @@ canvas{width:100%;height:auto;display:block;border-radius:16px;background:#0b2b2
     alive = false; cancelAnimationFrame(raf); raf = null; lastMove = 0;
     var rec = Laabna.saveBest('snake', score);
     if (Laabna.lb) Laabna.lb.offer('snake', score);
+    if (Laabna.share) Laabna.share.round('snake', score);
     msg.className = 'msg lose';
     msg.textContent = 'خلصت. أكلت ' + ar(score) + ' تفاحة.' + (rec ? ' دي أحسن نتيجة ليك!' : ' أفضل نتيجة عندك ' + ar(Laabna.best('snake')) + '.');
     startBtn.disabled = false; startBtn.textContent = 'العّب تاني';

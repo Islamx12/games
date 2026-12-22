@@ -85,6 +85,7 @@
 </div></footer>
 <script src="/games/assets/app.js"></script>
 <script src="/games/assets/leaderboard.js"></script>
+<script src="/games/assets/share.js"></script>
 <script>
 (function(){
   var WORDS = [
@@ -232,6 +233,7 @@
       msg.className = 'msg win';
       msg.textContent = 'صح! الكلمة هي «' + TARGET + '». خلصتها في ' + ar(guesses.length) + ' محاولة.';
       if (Laabna.lb) Laabna.lb.offer('word', guesses.length);
+      if (Laabna.share) Laabna.share.round('word', guesses.length);
     } else if (guesses.length >= 6) {
       over = true;
       msg.className = 'msg lose';

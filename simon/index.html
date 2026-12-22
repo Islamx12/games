@@ -76,6 +76,7 @@
 </div></footer>
 <script src="/games/assets/app.js"></script>
 <script src="/games/assets/leaderboard.js"></script>
+<script src="/games/assets/share.js"></script>
 <script>
 (function(){
   var pads = Array.prototype.slice.call(document.querySelectorAll('.pads button'));
@@ -128,6 +129,7 @@
     var reached = seq.length - 1;
     var rec = Laabna.saveBest('simon', reached);
     if (Laabna.lb) Laabna.lb.offer('simon', reached);
+    if (Laabna.share) Laabna.share.round('simon', reached);
     msg.className = 'msg lose';
     msg.textContent = 'غلط. وصلت لتسلسل من ' + ar(reached) + ' خطوة.' + (rec ? ' دي أحسن نتيجة ليك!' : '');
     turnEl.textContent = 'خلصت';

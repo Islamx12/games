@@ -77,6 +77,7 @@
 </div></footer>
 <script src="/games/assets/app.js"></script>
 <script src="/games/assets/leaderboard.js"></script>
+<script src="/games/assets/share.js"></script>
 <script>
 (function(){
   var qEl = document.getElementById('q'), ansEl = document.getElementById('answers'), scoreEl = document.getElementById('score'),
@@ -127,6 +128,7 @@
     running = false; clearInterval(tick);
     var rec = Laabna.saveBest('math', score);
     if (Laabna.lb) Laabna.lb.offer('math', score);
+    if (Laabna.share) Laabna.share.round('math', score);
     qEl.textContent = 'خلص الوقت';
     msg.className = 'msg ' + (rec ? 'win' : '');
     msg.textContent = 'نتيجتك ' + ar(score) + ' إجابة صح.' + (rec ? ' دي أحسن نتيجة ليك!' : ' أفضل نتيجة عندك ' + ar(Laabna.best('math')) + '.');

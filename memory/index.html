@@ -71,6 +71,7 @@
 </div></footer>
 <script src="/games/assets/app.js"></script>
 <script src="/games/assets/leaderboard.js"></script>
+<script src="/games/assets/share.js"></script>
 <script>
 (function(){
   var ICONS = ['🍎','🚗','🌙','⚽','🦁','🌸','🚀','🐟'];
@@ -119,6 +120,7 @@
     clearInterval(timer);
     var record = Laabna.saveBest('memory', moves) || !Laabna.best('memory');
     if (Laabna.lb) Laabna.lb.offer('memory', moves);
+    if (Laabna.share) Laabna.share.round('memory', moves);
     msgEl.className = 'msg win';
     msgEl.textContent = 'خلصتها في ' + ar(moves) + ' محاولة و' + fmt(seconds) + '. ' + (record ? 'دي أحسن نتيجة ليك!' : 'أفضل نتيجة عندك: ' + ar(Laabna.best('memory')) + ' محاولة.');
     showBest();

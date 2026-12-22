@@ -67,6 +67,7 @@
 </div></footer>
 <script src="/games/assets/app.js"></script>
 <script src="/games/assets/leaderboard.js"></script>
+<script src="/games/assets/share.js"></script>
 <script>
 (function(){
   var grid = document.getElementById('grid'), movesEl = document.getElementById('moves'), timeEl = document.getElementById('time'),
@@ -108,6 +109,7 @@
     solved = true; clearInterval(tick);
     var rec = Laabna.saveBest('puzzle', moves);
     if (Laabna.lb) Laabna.lb.offer('puzzle', moves);
+    if (Laabna.share) Laabna.share.round('puzzle', moves);
     msg.className = 'msg win';
     msg.textContent = 'حليتها في ' + ar(moves) + ' حركة و' + fmt(seconds) + '.' + (rec ? ' دي أقل حركات ليك!' : ' أقل حركات عندك ' + ar(Laabna.best('puzzle')) + '.');
     showBest();
