@@ -44,3 +44,6 @@ svg.board .tk-body{transition:transform .08s linear}
   .dice{width:66px;height:66px;padding:9px}
   .turnbar .hint{width:100%;margin-inline-start:0}
 }
+
+/* العناصر اللي بتتخفي بـ hidden ما تظهرش حتى لو ليها display */
+[hidden]{display:none !important}
