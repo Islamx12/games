@@ -170,7 +170,7 @@
     el('startOnline').hidden = !(isHost && !state.started);
     el('startOnline').disabled = occ.length < 2;
     if (isHost && !state.started) {
-      el('startOnline').textContent = occ.length < 2 ? 'مستني حد تاني يدخل' : 'ابدأ اللعبة (' + occ.length + ' لاعبين)';
+      el('startOnline').textContent = occ.length < 2 ? 'مستني حد تاني يدخل' : 'ابدأ اللعبة (' + String(occ.length).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }) + ' لاعبين)';
     }
   }
 
