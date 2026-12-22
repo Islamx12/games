@@ -1,7 +1,7 @@
 /* عامل الخدمة — لعبنا: بيخلي الموقع يفتح من غير نت */
-var CACHE = 'laabna-v1';
+var CACHE = 'laabna-v2';
 var SHELL = [
-  './', './all/', './flag/', './memory/', './rps/', './math/', './snake/', './breakout/',
+  './', './all/', './ludo/', './flag/', './memory/', './rps/', './math/', './snake/', './breakout/',
   './puzzle/', './anagram/', './simon/', './reaction/', './leaderboard/',
   './assets/style.css', './assets/app.js', './assets/leaderboard.js', './assets/share.js', './assets/pwa.js',
   './favicon.svg', './assets/icon-192.png', './assets/icon-512.png'

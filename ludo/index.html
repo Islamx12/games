@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لودو أونلاين — العب لودو مع الكمبيوتر أو مع أصحابك | لعبنا</title>
+<meta name="description" content="لودو أونلاين مجانية بالعربي: بورد حقيقي، أربع قطع لكل لاعب، وزهر بتدوس عليه. العب لوحدك ضد الكمبيوتر أو مع أصحابك على نفس الموبايل. من غير تحميل ولا تسجيل.">
+<link rel="canonical" href="https://islamx12.github.io/games/ludo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="لودو أونلاين — لعبنا">
+<meta property="og:description" content="لودو بالعربي على الموبايل: ضد الكمبيوتر أو ٤ لاعبين على نفس الجهاز.">
+<meta property="og:url" content="https://islamx12.github.io/games/ludo/">
+<link rel="icon" href="/games/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/games/assets/style.css">
+<style>
+.ludo-card{padding:14px}
+.turnbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 12px;font-weight:700}
+.turnbar .dot{width:16px;height:16px;border-radius:50%;background:var(--muted);flex:0 0 auto;box-shadow:0 0 0 3px rgba(0,0,0,.06)}
+.turnbar .who{font-size:17px}
+.turnbar .hint{margin-inline-start:auto;font-weight:600;font-size:14px;color:var(--muted)}
+.board-hold{max-width:520px;margin:0 auto}
+svg.board{display:block;width:100%;height:auto;border-radius:14px;background:#faf7f0;box-shadow:0 4px 18px rgba(18,33,28,.10);border:1px solid var(--line)}
+svg.board .cell{fill:#ffffff;stroke:#d3cab6;stroke-width:1}
+svg.board .cell.safe{fill:#f3efe3}
+svg.board .cell.start-red{fill:#d64545}
+svg.board .cell.start-green{fill:#2e8b57}
+svg.board .cell.start-yellow{fill:#e0a800}
+svg.board .cell.start-blue{fill:#2f6fb5}
+svg.board .homerow{stroke-width:1}
+svg.board .yard{stroke-width:2}
+svg.board .token{cursor:default}
+svg.board .token.can{cursor:pointer}
+svg.board .token.can .tk-body{filter:drop-shadow(0 0 0 #fff)}
+svg.board .token.can .tk-ring{animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+svg.board .tk-body{transition:transform .08s linear}
+.token-g{transition:transform .09s linear}
+.dice-row{display:flex;align-items:center;gap:14px;margin:14px 0 0;flex-wrap:wrap;justify-content:center}
+.dice{width:74px;height:74px;border-radius:18px;border:2px solid var(--brand);background:#fff;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:4px;padding:11px;cursor:pointer;box-shadow:0 4px 12px rgba(18,33,28,.12)}
+.dice:disabled{opacity:.55;cursor:not-allowed}
+.dice.rolling{animation:shake .12s infinite}
+@keyframes shake{0%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}100%{transform:rotate(-4deg)}}
+.pip{width:100%;height:100%;border-radius:50%;background:transparent}
+.pip.on{background:var(--brand)}
+.pip.on.dark{background:var(--ink)}
+.pip.on.dim{background:var(--muted);opacity:.3}
+.dice-cap{font-size:14px;color:var(--muted);font-weight:600;text-align:center;line-height:1.5}
+#msg{min-height:30px;text-align:center;font-weight:700;margin-top:12px;font-size:16px}
+.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:420px;margin:14px 0}
+.seats button{font:inherit;font-size:20px;font-weight:800;padding:14px 0;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.seats button[aria-pressed="true"]{border-color:var(--brand);background:var(--brand);color:#fff}
+.seatlist{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.seat{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:700;background:var(--bg)}
+.seat i{width:13px;height:13px;border-radius:50%;display:inline-block}
+.win-box{margin-top:14px;border:2px solid var(--brand);background:rgba(18,112,92,.08);border-radius:16px;padding:16px;text-align:center;font-weight:800;font-size:18px}
+.win-box[hidden]{display:none}
+@media (max-width:520px){
+  .dice{width:66px;height:66px;padding:9px}
+  .turnbar .hint{width:100%;margin-inline-start:0}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"لودو أونلاين","url":"https://islamx12.github.io/games/ludo/","inLanguage":"ar","applicationCategory":"Game","gamePlatform":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}</script>
+<script defer src="/games/assets/ga.js"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/games/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#12705c"/><circle cx="22" cy="22" r="7" fill="#f2a33c"/><circle cx="42" cy="22" r="7" fill="#fff" opacity=".9"/><circle cx="22" cy="42" r="7" fill="#fff" opacity=".9"/><circle cx="42" cy="42" r="7" fill="#f2a33c"/></svg><span>لعبنا</span></a>
+<nav class="main"><a href="/games/all/">الألعاب</a><a href="/games/leaderboard/">الترتيب</a><a href="/games/articles/">مقالات</a><a href="/games/about/">عن الموقع</a></nav>
+</div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="/games/">الرئيسية</a> / <a href="/games/all/">الألعاب</a> / لودو</nav>
+<h1>لودو أونلاين</h1>
+<p class="lead">البورد اللي كبرنا عليه. أربع قطع لكل لاعب، زهر بتدوس عليه، وأول واحد يوصّل قطعه الأربعة للبيت يكسب. العب لوحدك ضد الكمبيوتر، أو مع أصحابك على نفس الموبايل.</p>
+
+<section class="card" id="setup">
+<h2>ابدأ لعبة</h2>
+<p>كام واحد هيلعب من على الجهاز ده؟ باقي الكراسي هيتقفلها الكمبيوتر.</p>
+<div class="seats" id="seats" role="group" aria-label="عدد اللاعبين">
+<button type="button" data-h="1" aria-pressed="true">١</button>
+<button type="button" data-h="2" aria-pressed="false">٢</button>
+<button type="button" data-h="3" aria-pressed="false">٣</button>
+<button type="button" data-h="4" aria-pressed="false">٤</button>
+</div>
+<div class="seatlist" id="seatlist"></div>
+<div class="row" style="margin-top:14px"><button class="btn" id="startGame" type="button">ابدأ اللعب</button></div>
+</section>
+
+<section class="card ludo-card" id="game" hidden>
+<div class="turnbar">
+<span class="dot" id="turnDot"></span>
+<span class="who" id="turnName">—</span>
+<span class="hint" id="turnHint">دوس على الزهر</span>
+</div>
+<div class="board-hold"><svg class="board" id="board" viewBox="0 0 600 600" role="img" aria-label="بورد لودو"></svg></div>
+<div class="dice-row">
+<button class="dice" id="dice" type="button" aria-label="ارمي الزهر">
+<span class="pip"></span><span class="pip"></span><span class="pip"></span>
+<span class="pip"></span><span class="pip"></span><span class="pip"></span>
+<span class="pip"></span><span class="pip"></span><span class="pip"></span>
+</button>
+<div class="dice-cap" id="diceCap">الزهر</div>
+</div>
+<div id="msg" role="status" aria-live="polite"></div>
+<div class="win-box" id="winBox" hidden></div>
+<div class="row" style="margin-top:14px;justify-content:center">
+<button class="btn ghost" id="again" type="button">لعبة جديدة</button>
+<button class="btn ghost" id="changeSeats" type="button">غيّر اللاعبين</button>
+</div>
+</section>
+
+<h2>طريقة اللعب</h2>
+<ol>
+<li>كل لاعب عنده ٤ قطع في بيته. عشان القطعة تنزل البورد لازم تجيب <b>٦</b>.</li>
+<li>دوس على الزهر، وبعدين دوس على القطعة اللي عايز تحرّكها. لو فيه حركة واحدة بس اللعبة بتحرّكها لوحدها، ولو مفيش أي حركة الدور بيعدّي.</li>
+<li>لو نزلت على مربع فيه قطعة خصم، وده مش مربع آمن، القطعة بترجع بيتها من الأول.</li>
+<li>المربعات الآمنة (مربعات البداية الملوّنة والمربعات اللي عليها نجمة) مفيش فيها أكل، وقطعك بتقف فوق بعضها عادي.</li>
+<li>بعد اللفة الكاملة بتدخل عمود لونك. لازم رقم مظبوط عشان القطعة توصل آخر العمود، والزيادة مش بتنفع.</li>
+<li>٦ بيديك رمية كمان، وكذلك لو أكلت قطعة أو وصّلت قطعة للبيت. تلات ستات ورا بعض في نفس الدور = الدور بيضيع.</li>
+<li>أول واحد يوصّل الأربع قطع للبيت هو اللي يكسب.</li>
+</ol>
+
+<h2>نصيحة</h2>
+<p>سيب قطعة واحدة ورا في نص البورد كـ«شرطة»: أي خصم بيعدّي من قصادها بتبقى فرصة تأكله وترجّعه من الأول. وكمان متحركش القطعة اللي على وشك تدخل البيت برقم غلط، لأن الرقم الزيادة مش بينفع، فبتقعد تستنى.</p>
+
+<section class="related">
+<h2>جرّب كمان</h2>
+<div class="grid">
+<a class="tile" href="/games/puzzle/"><span class="ico">🔢</span><b>لغز الترتيب أونلاين</b><span class="d">رتّب الأرقام ١–٨.</span></a>
+<a class="tile" href="/games/memory/"><span class="ico">🃏</span><b>لعبة الذاكرة أونلاين</b><span class="d">اقلب ووصّل الأزواج.</span></a>
+</div>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<span>© ٢٠٢٦ لعبنا — ألعاب عربية من صنعنا.</span>
+<span><a href="/games/all/">الألعاب</a> · <a href="/games/leaderboard/">الترتيب</a> · <a href="/games/articles/">مقالات</a> · <a href="/games/about/">عن الموقع</a> · <a href="/games/privacy/">الخصوصية</a> · <a href="/games/contact/">تواصل</a></span>
+</div></footer>
+<script src="/games/assets/app.js"></script>
+<script>
+(function(){
+  'use strict';
+  var CELL = 40, SIZE = 15;
+
+  /* مسار البورد: ٥٢ مربع بالترتيب */
+  var RING = [[6,13],[6,12],[6,11],[6,10],[6,9],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8],[0,7],[0,6],[1,6],[2,6],[3,6],[4,6],[5,6],[6,5],[6,4],[6,3],[6,2],[6,1],[6,0],[7,0],[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[9,6],[10,6],[11,6],[12,6],[13,6],[14,6],[14,7],[14,8],[13,8],[12,8],[11,8],[10,8],[9,8],[8,9],[8,10],[8,11],[8,12],[8,13],[8,14],[7,14],[6,14]];
+
+  var P = [
+    {name:'الأحمر', color:'#d64545', dark:'#a82f2f', light:'#fbe9e9', start:13,
+     home:[[1,7],[2,7],[3,7],[4,7],[5,7]], yard:[[1.5,1.5],[3.5,1.5],[1.5,3.5],[3.5,3.5]], homeOff:[-22,0]},
+    {name:'الأخضر', color:'#2e8b57', dark:'#1e6b41', light:'#e6f4ec', start:26,
+     home:[[7,1],[7,2],[7,3],[7,4],[7,5]], yard:[[10.5,1.5],[12.5,1.5],[10.5,3.5],[12.5,3.5]], homeOff:[0,-22]},
+    {name:'الأصفر', color:'#e0a800', dark:'#a97d00', light:'#fdf3d7', start:39,
+     home:[[13,7],[12,7],[11,7],[10,7],[9,7]], yard:[[10.5,10.5],[12.5,10.5],[10.5,12.5],[12.5,12.5]], homeOff:[22,0]},
+    {name:'الأزرق', color:'#2f6fb5', dark:'#1f4f86', light:'#e7eef8', start:0,
+     home:[[7,13],[7,12],[7,11],[7,10],[7,9]], yard:[[1.5,10.5],[3.5,10.5],[1.5,12.5],[3.5,12.5]], homeOff:[0,22]}
+  ];
+
+  var SAFE = {};
+  P.forEach(function(p){ SAFE[p.start] = true; SAFE[(p.start + 8) % 52] = true; });
+  var START_OWNER = {};
+  P.forEach(function(p, i){ START_OWNER[p.start] = i; });
+
+  var YARD_AT = [0, 9, 9, 0], YARD_Y = [0, 0, 9, 9];
+
+  var el = function(id){ return document.getElementById(id); };
+  var board = el('board'), diceBtn = el('dice'), msg = el('msg'), winBox = el('winBox');
+  var turnDot = el('turnDot'), turnName = el('turnName'), turnHint = el('turnHint');
+  var setupSec = el('setup'), gameSec = el('game');
+  var ar = function(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
+
+  var state = {
+    humans: 1,
+    players: [],
+    turn: 0,
+    dice: 0,
+    sixStreak: 0,
+    movable: [],
+    busy: false,
+    over: false,
+    started: false
+  };
+
+  /* ---------- رسم البورد ---------- */
+  var NS = 'http://www.w3.org/2000/svg';
+  function svg(tag, attrs){
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+  function px(n){ return n * CELL; }
+
+  var layerBoard, layerTokens;
+
+  function drawBoard(){
+    board.innerHTML = '';
+    layerBoard = svg('g', {});
+    layerTokens = svg('g', {});
+    board.appendChild(layerBoard);
+    board.appendChild(layerTokens);
+
+    /* البيوت */
+    P.forEach(function(p, i){
+      var x = px(YARD_AT[i]), y = px(YARD_Y[i]);
+      layerBoard.appendChild(svg('rect', {x:x+4, y:y+4, width:px(6)-8, height:px(6)-8, rx:18,
+        fill:p.light, stroke:p.color, 'class':'yard'}));
+      layerBoard.appendChild(svg('rect', {x:x+34, y:y+34, width:px(6)-68, height:px(6)-68, rx:12,
+        fill:'#ffffff', stroke:p.color, 'stroke-width':1.5, opacity:.9}));
+      p.yard.forEach(function(c){
+        layerBoard.appendChild(svg('circle', {cx:px(c[0]), cy:px(c[1]), r:16, fill:p.light, stroke:p.color, 'stroke-width':2}));
+      });
+    });
+
+    /* مربعات البورد */
+    RING.forEach(function(c, idx){
+      var cls = 'cell';
+      if (START_OWNER[idx] !== undefined) cls += ' start-' + ['red','green','yellow','blue'][START_OWNER[idx]];
+      else if (SAFE[idx]) cls += ' safe';
+      var attrs = {x:px(c[0])+1, y:px(c[1])+1, width:CELL-2, height:CELL-2, rx:4, 'class':cls};
+      layerBoard.appendChild(svg('rect', attrs));
+      if (SAFE[idx] && START_OWNER[idx] === undefined) {
+        var cx = px(c[0]) + CELL/2, cy = px(c[1]) + CELL/2;
+        layerBoard.appendChild(svg('path', {
+          d: 'M' + cx + ' ' + (cy-9) + 'l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.8z',
+          fill:'#b9b09a', opacity:.85
+        }));
+      }
+    });
+
+    /* أعمدة البيت */
+    P.forEach(function(p){
+      p.home.forEach(function(c){
+        layerBoard.appendChild(svg('rect', {x:px(c[0])+1, y:px(c[1])+1, width:CELL-2, height:CELL-2, rx:4,
+          fill:p.light, stroke:p.color, 'stroke-width':1.4, 'class':'homerow'}));
+      });
+    });
+
+    /* النص */
+    var cx0 = px(6), cy0 = px(6), s = px(3), mid = px(7.5);
+    layerBoard.appendChild(svg('rect', {x:cx0, y:cy0, width:s, height:s, fill:'#ffffff', stroke:'#ddd6c7'}));
+    layerBoard.appendChild(svg('path', {d:'M'+cx0+' '+cy0+'L'+(cx0+s)+' '+cy0+'L'+mid+' '+mid+'Z', fill:P[1].color, opacity:.92}));
+    layerBoard.appendChild(svg('path', {d:'M'+(cx0+s)+' '+cy0+'L'+(cx0+s)+' '+(cy0+s)+'L'+mid+' '+mid+'Z', fill:P[2].color, opacity:.92}));
+    layerBoard.appendChild(svg('path', {d:'M'+(cx0+s)+' '+(cy0+s)+'L'+cx0+' '+(cy0+s)+'L'+mid+' '+mid+'Z', fill:P[3].color, opacity:.92}));
+    layerBoard.appendChild(svg('path', {d:'M'+cx0+' '+(cy0+s)+'L'+cx0+' '+cy0+'L'+mid+' '+mid+'Z', fill:P[0].color, opacity:.92}));
+  }
+
+  /* مكان القطعة بالبكسل */
+  function tokenXY(pi, ti){
+    var p = P[pi], t = state.players[pi].tokens[ti], pos = t.pos;
+    if (pos < 0) {
+      var y = p.yard[ti];
+      return [px(y[0]), px(y[1])];
+    }
+    if (pos === 56) {
+      var o = [[-6,-6],[6,-6],[-6,6],[6,6]][ti];
+      return [px(7.5) + p.homeOff[0] + o[0], px(7.5) + p.homeOff[1] + o[1]];
+    }
+    var cell;
+    if (pos <= 50) cell = RING[(p.start + pos) % 52];
+    else cell = p.home[pos - 51];
+    var x = px(cell[0]) + CELL/2, y2 = px(cell[1]) + CELL/2;
+    /* وقوف فوق بعض */
+    var same = [];
+    state.players.forEach(function(pl, qi){
+      pl.tokens.forEach(function(tk, k){
+        if (tk.pos !== pos) return;
+        if (pos <= 50) {
+          if ((P[qi].start + tk.pos) % 52 !== (p.start + pos) % 52) return;
+        } else if (qi !== pi) return;
+        same.push([qi, k]);
+      });
+    });
+    if (same.length > 1) {
+      var idx = same.findIndex(function(s){ return s[0] === pi && s[1] === ti; });
+      var ang = (Math.PI * 2 / same.length) * idx - Math.PI/2;
+      var rad = same.length === 2 ? 8 : 9;
+      x += Math.cos(ang) * rad;
+      y2 += Math.sin(ang) * rad;
+    }
+    return [x, y2];
+  }
+
+  var tokenEls = [];
+  function buildTokens(){
+    layerTokens.innerHTML = '';
+    tokenEls = [];
+    state.players.forEach(function(pl, pi){
+      tokenEls[pi] = [];
+      pl.tokens.forEach(function(tk, ti){
+        var g = svg('g', {'class':'token'});
+        var body = svg('g', {'class':'token-g'});
+        body.appendChild(svg('circle', {cx:0, cy:0, r:15, fill:'#00000022'}));
+        body.appendChild(svg('circle', {cx:0, cy:-1, r:14, fill:P[pi].color, stroke:'#ffffff', 'stroke-width':3, 'class':'tk-body'}));
+        body.appendChild(svg('circle', {cx:0, cy:-1, r:5, fill:'#ffffff', opacity:.75, 'class':'tk-ring'}));
+        g.appendChild(body);
+        g.addEventListener('click', function(){ onTokenTap(pi, ti); });
+        layerTokens.appendChild(g);
+        tokenEls[pi][ti] = g;
+      });
+    });
+    renderTokens();
+  }
+
+  function renderTokens(){
+    state.players.forEach(function(pl, pi){
+      pl.tokens.forEach(function(tk, ti){
+        var xy = tokenXY(pi, ti);
+        var g = tokenEls[pi][ti];
+        g.setAttribute('transform', 'translate(' + xy[0].toFixed(1) + ',' + xy[1].toFixed(1) + ')');
+        var canMove = !state.busy && state.movable.some(function(m){ return m.pi === pi && m.ti === ti; }) && isHumanTurn();
+        g.setAttribute('class', 'token' + (canMove ? ' can' : ''));
+        g.style.cursor = canMove ? 'pointer' : 'default';
+        g.style.display = (tk.pos === 56) ? '' : '';
+      });
+    });
+  }
+
+  /* ---------- الزهر ---------- */
+  var PIPS = {1:[4], 2:[0,8], 3:[0,4,8], 4:[0,2,6,8], 5:[0,2,4,6,8], 6:[0,2,3,5,6,8]};
+  function renderDice(v){
+    var pips = diceBtn.querySelectorAll('.pip');
+    var show = v || 6;
+    for (var i = 0; i < 9; i++) {
+      var on = PIPS[show].indexOf(i) !== -1;
+      pips[i].className = 'pip' + (on ? ' on' : '') + (v ? '' : ' dim');
+    }
+    diceBtn.setAttribute('aria-label', v ? 'الزهر ' + ar(v) : 'ارمي الزهر');
+  }
+
+  /* ---------- منطق اللعب ---------- */
+  function isHumanTurn(){
+    return state.players[state.turn] && state.players[state.turn].isHuman;
+  }
+
+  function ringIndex(pi, pos){ return (P[pi].start + pos) % 52; }
+
+  function legalMoves(pi, d){
+    var moves = [];
+    state.players[pi].tokens.forEach(function(tk, ti){
+      if (tk.pos === 56) return;
+      if (tk.pos < 0) {
+        if (d === 6) moves.push({pi:pi, ti:ti, from:-1, to:0});
+        return;
+      }
+      var to = tk.pos + d;
+      if (to <= 56) moves.push({pi:pi, ti:ti, from:tk.pos, to:to});
+    });
+    return moves;
+  }
+
+  function opponentsAt(pi, ringIdx){
+    var hits = [];
+    state.players.forEach(function(pl, qi){
+      if (qi === pi) return;
+      pl.tokens.forEach(function(tk, k){
+        if (tk.pos >= 0 && tk.pos <= 50 && ringIndex(qi, tk.pos) === ringIdx) hits.push([qi, k]);
+      });
+    });
+    return hits;
+  }
+
+  function setMsg(text, kind){
+    msg.textContent = text || '';
+    msg.className = kind === 'win' ? 'win' : (kind === 'lose' ? 'lose' : '');
+  }
+
+  function updateTurnBar(){
+    var pl = state.players[state.turn];
+    if (!pl) return;
+    turnDot.style.background = P[state.turn].color;
+    turnName.textContent = 'دور ' + P[state.turn].name + (pl.isHuman ? (state.humans > 1 ? ' — دورك إنت' : ' — دورك') : ' — الكمبيوتر');
+    if (state.over) turnHint.textContent = 'خلصت';
+    else if (pl.isHuman) turnHint.textContent = state.dice ? 'اختار القطعة' : 'دوس على الزهر';
+    else turnHint.textContent = 'بيستنى…';
+  }
+
+  function beginTurn(){
+    if (state.over) return;
+    state.dice = 0;
+    state.movable = [];
+    state.busy = false;
+    renderDice(0);
+    renderTokens();
+    updateTurnBar();
+    diceBtn.disabled = !isHumanTurn();
+    if (!isHumanTurn()) {
+      setTimeout(function(){ if (!state.over && !isHumanTurn()) rollDice(); }, 750);
+    }
+  }
+
+  function rollDice(){
+    if (state.busy || state.over) return;
+    state.busy = true;
+    diceBtn.disabled = true;
+    diceBtn.classList.add('rolling');
+    var ticks = 0;
+    var iv = setInterval(function(){
+      renderDice(1 + Math.floor(Math.random() * 6));
+      if (++ticks >= 7) {
+        clearInterval(iv);
+        diceBtn.classList.remove('rolling');
+        finishRoll(1 + Math.floor(Math.random() * 6));
+      }
+    }, 55);
+  }
+
+  function finishRoll(d){
+    state.dice = d;
+    renderDice(d);
+    var pi = state.turn;
+    var p = P[pi];
+    if (d === 6) state.sixStreak++;
+    else state.sixStreak = 0;
+
+    if (state.sixStreak === 3) {
+      setMsg('تلات ستات ورا بعض — الدور راح.', 'lose');
+      state.sixStreak = 0;
+      setTimeout(function(){ nextTurn(); }, 900);
+      return;
+    }
+
+    var moves = legalMoves(pi, d);
+    if (!moves.length) {
+      setMsg('جبت ' + ar(d) + ' ومفيش حركة ممكنة. الدور بيعدّي.', 'lose');
+      setTimeout(function(){ nextTurn(); }, 950);
+      return;
+    }
+    state.movable = moves;
+    renderTokens();
+    updateTurnBar();
+
+    if (moves.length === 1) {
+      setMsg('جبت ' + ar(d) + '. فيه حركة واحدة بس، بمشيها.');
+      setTimeout(function(){ doMove(moves[0]); }, 550);
+      return;
+    }
+    if (!state.players[pi].isHuman) {
+      setMsg('الكمبيوتر جاب ' + ar(d) + '…');
+      setTimeout(function(){ doMove(aiPick(pi, moves, d)); }, 650);
+      return;
+    }
+    setMsg('جبت ' + ar(d) + '. دوس على القطعة اللي عايز تحرّكها.', 'win');
+    state.busy = false;
+    renderTokens();
+  }
+
+  function onTokenTap(pi, ti){
+    if (state.busy || state.over) return;
+    if (pi !== state.turn || !isHumanTurn()) return;
+    var m = state.movable.filter(function(x){ return x.pi === pi && x.ti === ti; })[0];
+    if (!m) return;
+    doMove(m);
+  }
+
+  function doMove(m){
+    if (!m) { nextTurn(); return; }
+    state.busy = true;
+    state.movable = [];
+    renderTokens();
+    var pi = m.pi, ti = m.ti;
+    var tok = state.players[pi].tokens[ti];
+    var from = tok.pos, to = m.to;
+    var step = from;
+    function walk(){
+      if (step >= to) { landed(); return; }
+      step++;
+      tok.pos = step;
+      renderTokens();
+      setTimeout(walk, 80);
+    }
+    walk();
+
+    function landed(){
+      var captured = 0;
+      if (to <= 50) {
+        var ri = ringIndex(pi, to);
+        if (!SAFE[ri]) {
+          opponentsAt(pi, ri).forEach(function(o){
+            state.players[o[0]].tokens[o[1]].pos = -1;
+            captured++;
+          });
+        }
+      }
+      renderTokens();
+      var finished = (to === 56);
+      if (finished) {
+        var left = state.players[pi].tokens.filter(function(t){ return t.pos !== 56; }).length;
+        setMsg(P[pi].name + ' وصّل قطعة للبيت' + (left ? ' (فاضل ' + ar(left) + ')' : '') + '.', 'win');
+      } else if (captured) {
+        setMsg(P[pi].name + ' أكل ' + (captured > 1 ? ar(captured) + ' قطع' : 'قطعة') + '! رمية كمان.', 'win');
+      } else {
+        setMsg(P[pi].name + ' لعب ' + ar(to - from) + '.');
+      }
+
+      var won = state.players[pi].tokens.every(function(t){ return t.pos === 56; });
+      if (won) { winGame(pi); return; }
+
+      var extra = (state.dice === 6) || captured > 0 || finished;
+      if (extra) {
+        if (captured || finished) state.sixStreak = 0;
+        state.busy = false;
+        state.dice = 0;
+        state.movable = [];
+        renderDice(0);
+        renderTokens();
+        updateTurnBar();
+        diceBtn.disabled = !isHumanTurn();
+        if (!isHumanTurn()) setTimeout(function(){ if (!state.over) rollDice(); }, 700);
+        else setMsg(msg.textContent + ' ليك رمية كمان.');
+      } else {
+        setTimeout(nextTurn, 520);
+      }
+    }
+  }
+
+  function nextTurn(){
+    if (state.over) return;
+    state.sixStreak = 0;
+    state.turn = (state.turn + 1) % state.players.length;
+    beginTurn();
+  }
+
+  function winGame(pi){
+    state.over = true;
+    state.busy = true;
+    diceBtn.disabled = true;
+    winBox.hidden = false;
+    winBox.style.borderColor = P[pi].color;
+    winBox.textContent = '🎉 ' + P[pi].name + ' كسب! وصّل الأربع قطع للبيت.';
+    setMsg(P[pi].name + ' كسب اللعبة.', 'win');
+    updateTurnBar();
+  }
+
+  /* ---------- الكمبيوتر ---------- */
+  function riskAt(pi, ri){
+    var risky = false;
+    state.players.forEach(function(pl, qi){
+      if (qi === pi) return;
+      pl.tokens.forEach(function(tk){
+        if (tk.pos < 0 || tk.pos > 50) return;
+        var d = (ri - ringIndex(qi, tk.pos) + 52) % 52;
+        if (d >= 1 && d <= 6) risky = true;
+      });
+    });
+    return risky;
+  }
+
+  function aiPick(pi, moves, d){
+    var best = moves[0], bestScore = -1e9;
+    moves.forEach(function(m){
+      var s = m.to * 0.2;
+      if (m.to === 56) s += 120;
+      else if (m.to >= 51) s += 48;
+      if (m.from < 0) s += 58;
+      if (m.to <= 50) {
+        var ri = ringIndex(pi, m.to);
+        if (!SAFE[ri]) {
+          var hits = opponentsAt(pi, ri);
+          if (hits.length) s += 95 * hits.length;
+          if (riskAt(pi, ri)) s -= 34;
+        } else s += 20;
+        /* خروج قطعة جديدة أحسن لو البيت فاضي */
+        if (m.from < 0) {
+          var inYard = state.players[pi].tokens.filter(function(t){ return t.pos < 0; }).length;
+          if (inYard >= 3) s += 20;
+        }
+      }
+      s += Math.random() * 5;
+      if (s > bestScore) { bestScore = s; best = m; }
+    });
+    return best;
+  }
+
+  /* ---------- شاشة البداية ---------- */
+  function seatPlan(humans){
+    return P.map(function(p, i){ return {i:i, human: i < humans}; });
+  }
+  function paintSeats(){
+    var plan = seatPlan(state.humans);
+    var box = el('seatlist');
+    box.innerHTML = '';
+    plan.forEach(function(s){
+      var d = document.createElement('span');
+      d.className = 'seat';
+      d.innerHTML = '<i style="background:' + P[s.i].color + '"></i>' + P[s.i].name + ' · ' + (s.human ? (state.humans > 1 ? 'لاعب' : 'إنت') : 'كمبيوتر');
+      box.appendChild(d);
+    });
+    Array.prototype.forEach.call(el('seats').children, function(b){
+      b.setAttribute('aria-pressed', String(Number(b.dataset.h) === state.humans));
+    });
+  }
+
+  function startGame(){
+    state.players = seatPlan(state.humans).map(function(s){
+      return {
+        isHuman: s.human,
+        tokens: [0,1,2,3].map(function(){ return {pos:-1}; })
+      };
+    });
+    state.turn = 0;
+    state.sixStreak = 0;
+    state.dice = 0;
+    state.movable = [];
+    state.busy = false;
+    state.over = false;
+    state.started = true;
+    winBox.hidden = true;
+    setMsg('');
+    setupSec.hidden = true;
+    gameSec.hidden = false;
+    drawBoard();
+    buildTokens();
+    beginTurn();
+  }
+
+  /* ---------- ربط الأزرار ---------- */
+  el('seats').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-h]');
+    if (!b) return;
+    state.humans = Number(b.dataset.h);
+    paintSeats();
+  });
+  el('startGame').addEventListener('click', startGame);
+  diceBtn.addEventListener('click', rollDice);
+  el('again').addEventListener('click', startGame);
+  el('changeSeats').addEventListener('click', function(){
+    gameSec.hidden = true;
+    setupSec.hidden = false;
+    state.over = true;
+    state.busy = true;
+    winBox.hidden = true;
+  });
+
+  paintSeats();
+  drawBoard();
+  renderDice(0);
+})();
+</script>
+<script src="/games/assets/pwa.js"></script>
+</body>
+</html>
