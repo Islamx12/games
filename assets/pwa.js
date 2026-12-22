@@ -33,15 +33,16 @@
 
   if (standalone) return;
 
-  var nav = document.querySelector('nav.main') || document.querySelector('header.site .wrap');
-  if (!nav) return;
+  var heroRow = document.querySelector('.hero .row');
+  var host = heroRow || document.querySelector('nav.main') || document.querySelector('header.site .wrap');
+  if (!host) return;
   var btn = document.createElement('a');
-  btn.className = 'install-btn';
+  btn.className = 'install-btn' + (heroRow ? ' install-btn-hero' : '');
   btn.href = '#';
   btn.setAttribute('role', 'button');
-  btn.textContent = 'نزّل التطبيق';
+  btn.innerHTML = '<span class="install-ico" aria-hidden="true">⬇</span><span>نزّل التطبيق</span>';
   btn.hidden = true;
-  nav.appendChild(btn);
+  host.appendChild(btn);
 
   var tip = null;
   function showTip() {
