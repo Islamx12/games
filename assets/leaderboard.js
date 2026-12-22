@@ -170,6 +170,8 @@
           if (e === 'name_blocked') err.textContent = 'الاسم ده مش مناسب، جرّب اسم تاني.';
           else if (e === 'name_short') err.textContent = 'الاسم قصير أوي، اكتب حرفين على الأقل.';
           else if (e === 'too_fast') err.textContent = 'استنى ثانية وجرّب تاني.';
+          else if (e === 'value_range') err.textContent = 'النتيجة دي مش ممكنة في اللعبة دي، فمش هنحفظها.';
+          else if (e === 'rate_limited') err.textContent = 'إنت بتحاول كتير ورا بعض. استنى شوية وجرّب تاني.';
           else err.textContent = 'مش عارف أحفظ دلوقتي. جرّب تاني بعد شوية.';
         }
       }).catch(function(){
