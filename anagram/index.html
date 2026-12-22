@@ -40,6 +40,11 @@
 <div class="note" id="hint">التلميح هيظهر بعد ١٥ ثانية على الكلمة.</div>
 <div class="slots" id="slots"></div>
 <div class="pool" id="pool"></div>
+<div class="result" id="result" hidden>
+<div class="rbig"><b id="rval">٠</b><span id="runit"></span></div>
+<p class="rline" id="rline"></p>
+<button class="btn" id="ragain" type="button">العّب تاني</button>
+</div>
 <div class="msg" id="msg" role="status" aria-live="polite"></div>
 <div class="row" style="margin-top:10px;justify-content:center">
 <button class="btn ghost" id="clear" type="button">امسح</button>
@@ -101,9 +106,22 @@
       hintEl = document.getElementById('hint'), startBtn = document.getElementById('start');
   var queue = [], idx = 0, word = '', pool = [], picked = [], seconds = 0, tick = null, running = false, hintTimer = null;
   var ar = function(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
+  var resultEl = document.getElementById('result'), rvalEl = document.getElementById('rval'),
+      runitEl = document.getElementById('runit'), rlineEl = document.getElementById('rline'),
+      againBtn = document.getElementById('ragain');
+  function showResult(big, unit, line){
+    resultEl.hidden = false;
+    rvalEl.textContent = ar(big);
+    runitEl.textContent = unit || '';
+    rlineEl.textContent = line || '';
+    resultEl.classList.remove('pop'); void resultEl.offsetWidth; resultEl.classList.add('pop');
+  }
+  function hideResult(){ resultEl.hidden = true; }
+
   function fmt(s){ return ar(Math.floor(s/60)) + ':' + ar(('0' + (s%60)).slice(-2)); }
   function showBest(){ var b = Laabna.best('anagram'); bestEl.textContent = b ? fmt(b) : '—'; }
   function newRound(){
+    hideResult();
     queue = Laabna.shuffle(WORDS.slice()).slice(0, ROUND);
     idx = 0; seconds = 0; running = true;
     timeEl.textContent = '٠:٠٠'; startBtn.disabled = true;
@@ -161,11 +179,14 @@
       idx++;
       msg.className = 'msg win'; msg.textContent = 'صح: «' + word + '»';
       Laabna.vibrate(10);
-      setTimeout(loadWord, 500);
+      slotsEl.classList.remove('pop'); void slotsEl.offsetWidth; slotsEl.classList.add('pop');
+      setTimeout(loadWord, 650);
     } else {
       msg.className = 'msg lose'; msg.textContent = 'مش صح. جرّب ترتيب تاني.';
+      Laabna.vibrate([20, 40, 20]);
+      slotsEl.classList.remove('shake'); void slotsEl.offsetWidth; slotsEl.classList.add('shake');
       picked = []; pool.forEach(function(t){ t.used = false; });
-      setTimeout(draw, 350);
+      setTimeout(function(){ slotsEl.classList.remove('shake'); draw(); }, 380);
     }
   }
   function finish(){
@@ -175,11 +196,15 @@
     if (Laabna.share) Laabna.share.round('anagram', seconds);
     msg.className = 'msg ' + (rec ? 'win' : '');
     msg.textContent = 'خلصت العشر كلمات في ' + fmt(seconds) + '.' + (rec ? ' دي أحسن جولة ليك!' : ' أفضل جولة عندك ' + fmt(Laabna.best('anagram')) + '.');
+    var bestT = Laabna.best('anagram');
+    showResult(fmt(seconds), 'وقت العشر كلمات',
+      rec ? 'أسرع جولة ليك لحد دلوقتي 🎉' : (bestT && bestT < seconds ? 'فاضلك ' + fmt(seconds - bestT) + ' عشان تعدّي أسرع جولة عندك (' + fmt(bestT) + ').' : 'ده أحسن وقت عندك بالظبط — جرّب تكمّله أسرع.'));
     startBtn.disabled = false; startBtn.textContent = 'جولة جديدة';
     slotsEl.innerHTML = ''; poolEl.innerHTML = ''; hintEl.textContent = '';
     showBest();
   }
   startBtn.addEventListener('click', newRound);
+  againBtn.addEventListener('click', newRound);
   document.getElementById('clear').addEventListener('click', function(){
     if (!running) return;
     picked = []; pool.forEach(function(t){ t.used = false; }); draw();

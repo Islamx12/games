@@ -46,6 +46,11 @@
 <button type="button" disabled>—</button><button type="button" disabled>—</button>
 <button type="button" disabled>—</button><button type="button" disabled>—</button>
 </div>
+<div class="result" id="result" hidden>
+<div class="rbig"><b id="rval">٠</b><span id="runit"></span></div>
+<p class="rline" id="rline"></p>
+<button class="btn" id="ragain" type="button">العّب تاني</button>
+</div>
 <div class="msg" id="msg" role="status" aria-live="polite"></div>
 <div class="row" style="margin-top:12px;justify-content:center"><button class="btn" id="start" type="button">ابدأ</button></div>
 </section>
@@ -93,6 +98,18 @@
   var dailyNote = document.getElementById('dailyNote');
   function shuf(a){ return (DAILY && D) ? D.shuffle(a, rand) : Laabna.shuffle(a); }
   var ar = function(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
+  var resultEl = document.getElementById('result'), rvalEl = document.getElementById('rval'),
+      runitEl = document.getElementById('runit'), rlineEl = document.getElementById('rline'),
+      againBtn = document.getElementById('ragain');
+  function showResult(big, unit, line){
+    resultEl.hidden = false;
+    rvalEl.textContent = ar(big);
+    runitEl.textContent = unit || '';
+    rlineEl.textContent = line || '';
+    resultEl.classList.remove('pop'); void resultEl.offsetWidth; resultEl.classList.add('pop');
+  }
+  function hideResult(){ resultEl.hidden = true; }
+
   function showBest(){ var b = Laabna.best('math'); bestEl.textContent = b ? ar(b) : '—'; }
   function rnd(a, b){ return Math.floor(rand() * (b - a + 1)) + a; }
   function makeQuestion(){
@@ -104,7 +121,7 @@
       bar.style.width = ((DAILY_TOTAL - qIdx + 1) / DAILY_TOTAL * 100) + '%';
     }
     var a, b, op, text;
-    if (level <= 2) { a = rnd(3, 19); b = rnd(2, 19); op = '+'; text = a + ' + ' + b; answer = a + b; }
+    if (level <= 2) { a = rnd(2, 9); b = rnd(2, 9); op = '+'; text = a + ' + ' + b; answer = a + b; }
     else if (level <= 4) { a = rnd(15, 60); b = rnd(3, 25); op = '-'; text = a + ' − ' + b; answer = a - b; }
     else if (level <= 6) { a = rnd(3, 12); b = rnd(2, 9); op = '×'; text = a + ' × ' + b; answer = a * b; }
     else if (level <= 8) { a = rnd(20, 90); b = rnd(10, 40); text = a + ' + ' + b; answer = a + b; }
@@ -133,10 +150,13 @@
     if (v === answer) {
       score++; level++; scoreEl.textContent = ar(score);
       btn.classList.add('ok'); locked = true; Laabna.vibrate(10);
-      setTimeout(function(){ locked = false; makeQuestion(); }, 180);
+      qEl.classList.remove('pop'); void qEl.offsetWidth; qEl.classList.add('pop');
+      setTimeout(function(){ locked = false; makeQuestion(); }, 200);
     } else {
-      btn.classList.add('no'); locked = true;
-      setTimeout(function(){ btn.classList.remove('no'); locked = false; }, 350);
+      btn.classList.add('no'); locked = true; Laabna.vibrate([20, 40, 20]);
+      level = Math.max(1, level - 1);
+      ansEl.classList.remove('shake'); void ansEl.offsetWidth; ansEl.classList.add('shake');
+      setTimeout(function(){ btn.classList.remove('no'); ansEl.classList.remove('shake'); locked = false; }, 380);
     }
   }
   function end(){
@@ -150,6 +170,7 @@
       startBtn.disabled = false; startBtn.textContent = 'العّب تاني';
       msg.className = 'msg win';
       msg.textContent = 'تحدي ' + D.label() + ': جبت ' + ar(score) + ' من ' + ar(DAILY_TOTAL) + '. سلسلتك بقت ' + ar(st.streak) + ' يوم.';
+      showResult(score, 'من ' + ar(DAILY_TOTAL) + ' في تحدي ' + D.label(), 'سلسلتك بقت ' + ar(st.streak) + ' يوم. استنى بكرة للجولة الجديدة.');
       dailyNote.textContent = 'خلصت تحدي النهارده — استنى بكرة للجولة الجديدة. سلسلتك: ' + ar(st.streak) + ' يوم.';
       return;
     }
@@ -158,11 +179,15 @@
     if (Laabna.share) Laabna.share.round('math', score);
     qEl.textContent = 'خلص الوقت';
     msg.className = 'msg ' + (rec ? 'win' : '');
-    msg.textContent = 'نتيجتك ' + ar(score) + ' إجابة صح.' + (rec ? ' دي أحسن نتيجة ليك!' : ' أفضل نتيجة عندك ' + ar(Laabna.best('math')) + '.');
+    var best = Laabna.best('math');
+    msg.textContent = 'نتيجتك ' + ar(score) + ' إجابة صح.' + (rec ? ' دي أحسن نتيجة ليك!' : ' أفضل نتيجة عندك ' + ar(best) + '.');
+    showResult(score, 'إجابة صح في ٦٠ ثانية',
+      rec ? 'دي أحسن نتيجة ليك لحد دلوقتي 🎉' : (best > score ? 'فاضلك ' + ar(best - score) + ' عشان تعدّي أحسن نتيجة عندك (' + ar(best) + ').' : 'نتيجتك زي أحسن نتيجة عندك بالظبط — جرّب تكسرها.'));
     startBtn.disabled = false; startBtn.textContent = 'العّب تاني';
   }
   function start(){
     score = 0; left = 60; level = 1; locked = false; running = true;
+    hideResult();
     scoreEl.textContent = '٠'; timeEl.textContent = '٦٠'; msg.textContent = ''; msg.className = 'msg';
     clearInterval(tick);
     if (DAILY && D) {
@@ -197,6 +222,7 @@
     }
   }
   startBtn.addEventListener('click', start);
+  againBtn.addEventListener('click', start);
   showBest();
   dailyIntro();
 })();

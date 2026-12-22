@@ -114,3 +114,21 @@ nav.main .install-btn .install-ico{font-size:15px}
 .ios-tip{background:var(--card);border-bottom:1px solid var(--line);padding:11px 16px;font-size:14px;color:var(--ink);display:flex;gap:8px;align-items:flex-start;justify-content:center;flex-wrap:wrap}
 .ios-tip[hidden]{display:none}
 .ios-tip-x{background:transparent;border:0;color:var(--muted);font-size:20px;line-height:1;cursor:pointer;padding:0 4px}
+
+/* رد فعل فوري + شاشة نتيجة (تحدي الحساب، فك الكلمة، خمن العلم) */
+.pop{animation:lb-pop .28s ease}
+@keyframes lb-pop{0%{transform:scale(1)}45%{transform:scale(1.1)}100%{transform:scale(1)}}
+.shake{animation:lb-shake .32s ease}
+@keyframes lb-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}60%{transform:translateX(7px)}80%{transform:translateX(-3px)}}
+.result{background:var(--bg);border:1.5px solid var(--line);border-radius:18px;padding:18px 16px 16px;margin:0 0 14px;text-align:center}
+.result[hidden]{display:none}
+.result .rbig b{display:block;font-size:46px;font-weight:800;color:var(--brand);line-height:1.05}
+.result .rbig span{display:block;font-size:15px;color:var(--muted);margin-top:2px}
+.result .rline{margin:10px 0 14px;font-size:15px;line-height:1.6}
+.result .btn{margin:0 auto}
+.flagbox{position:relative}
+.stamp{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:72px;font-weight:800;color:#fff;background:rgba(21,128,61,.55);animation:lb-pop .25s ease;pointer-events:none}
+.stamp.bad{background:rgba(185,28,28,.6)}
+.missed{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 12px}
+.missed figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;color:var(--muted)}
+.missed img{width:64px;height:43px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
