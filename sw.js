@@ -1,5 +1,5 @@
-/* عامل الخدمة — لعبنا: بيخلي الموقع يفتح من غير نت */
-var CACHE = 'laabna-v2';
+/* عامل الخدمة — لعبنا: بيخلي الموقع يفتح من غير نت، وبيجيب آخر نسخة أول ما النت موجود */
+var CACHE = 'laabna-v3';
 var SHELL = [
   './', './all/', './ludo/', './flag/', './memory/', './rps/', './math/', './snake/', './breakout/',
   './puzzle/', './anagram/', './simon/', './reaction/', './leaderboard/',
@@ -17,34 +17,38 @@ self.addEventListener('activate', function (e) {
   }).then(function () { return self.clients.claim(); }));
 });
 
+/* نفس الأصل: الشبكة الأول (عشان أي تعديل يوصل فورًا)، والكاش بديل لما النت يقطع */
+function networkFirst(req) {
+  return fetch(req).then(function (r) {
+    if (r && r.ok) {
+      var copy = r.clone();
+      caches.open(CACHE).then(function (c) { c.put(req, copy); });
+    }
+    return r;
+  }).catch(function () {
+    return caches.match(req).then(function (m) {
+      return m || (req.mode === 'navigate' ? caches.match('./') : Response.error());
+    });
+  });
+}
+
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin === self.location.origin) {
-    if (req.mode === 'navigate') {
-      e.respondWith(
-        fetch(req).then(function (r) {
-          var copy = r.clone();
-          caches.open(CACHE).then(function (c) { c.put(req, copy); });
-          return r;
-        }).catch(function () {
-          return caches.match(req).then(function (m) { return m || caches.match('./'); });
-        })
-      );
-      return;
-    }
-    e.respondWith(caches.match(req).then(function (m) {
-      return m || fetch(req).then(function (r) {
-        if (r.ok) { var copy = r.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy); }); }
-        return r;
-      });
-    }));
+    e.respondWith(networkFirst(req));
     return;
   }
   if (url.hostname === 'flagcdn.com') {
     e.respondWith(caches.match(req).then(function (m) {
-      return m || fetch(req).then(function (r) { var copy = r.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy); }); return r; });
+      return m || fetch(req).then(function (r) {
+        if (r && (r.ok || r.type === 'opaque')) {
+          var copy = r.clone();
+          caches.open(CACHE).then(function (c) { c.put(req, copy); });
+        }
+        return r;
+      });
     }).catch(function () { return caches.match(req); }));
   }
 });
