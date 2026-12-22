@@ -288,7 +288,7 @@ svg.board .tk-body{transition:transform .08s linear}
     state.players.forEach(function(pl, pi){
       tokenEls[pi] = [];
       pl.tokens.forEach(function(tk, ti){
-        var g = svg('g', {'class':'token'});
+        var g = svg('g', {'class':'token', 'role':'button', 'aria-label':'قطعة ' + P[pi].name + ' ' + ar(ti + 1)});
         var body = svg('g', {'class':'token-g'});
         body.appendChild(svg('circle', {cx:0, cy:0, r:15, fill:'#00000022'}));
         body.appendChild(svg('circle', {cx:0, cy:-1, r:14, fill:P[pi].color, stroke:'#ffffff', 'stroke-width':3, 'class':'tk-body'}));
@@ -313,6 +313,7 @@ svg.board .tk-body{transition:transform .08s linear}
         var canMove = !state.busy && state.movable.some(function(m){ return m.pi === pi && m.ti === ti; }) && isHumanTurn();
         g.setAttribute('class', 'token' + (canMove ? ' can' : ''));
         g.style.cursor = canMove ? 'pointer' : 'default';
+        g.setAttribute('aria-disabled', canMove ? 'false' : 'true');
         g.style.display = (tk.pos === 56) ? '' : '';
       });
     });
