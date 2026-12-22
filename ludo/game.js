@@ -51,7 +51,12 @@
     movable: [],
     busy: false,
     over: false,
-    started: false
+    started: false,
+    online: false,
+    mySeat: -1,
+    v: 0,
+    winner: null,
+    onChange: null
   };
 
   /* ---------- رسم البورد ---------- */
@@ -208,6 +213,20 @@
     return state.players[state.turn] && state.players[state.turn].isHuman;
   }
 
+  /* هل اللاعب اللي عليه الدور يقدر يلعب من الجهاز ده؟ */
+  function canAct(){
+    if (state.over || state.busy) return false;
+    var p = state.players[state.turn];
+    if (!p) return false;
+    return state.online ? !!p.isMe : !!p.isHuman;
+  }
+
+  function pushState(){
+    if (!state.online || !state.onChange) return;
+    state.v = (state.v || 0) + 1;
+    state.onChange(serialize());
+  }
+
   function ringIndex(pi, pos){ return (P[pi].start + pos) % 52; }
 
   function legalMoves(pi, d){
@@ -244,8 +263,13 @@
     var pl = state.players[state.turn];
     if (!pl) return;
     turnDot.style.background = P[state.turn].color;
-    turnName.textContent = 'دور ' + P[state.turn].name + (pl.isHuman ? (state.humans > 1 ? ' — دورك إنت' : ' — دورك') : ' — الكمبيوتر');
+    if (state.online) {
+      turnName.textContent = 'دور ' + P[state.turn].name + ' — ' + (pl.nick || 'لاعب') + (pl.isMe ? ' (إنت)' : '');
+    } else {
+      turnName.textContent = 'دور ' + P[state.turn].name + (pl.isHuman ? (state.humans > 1 ? ' — دورك إنت' : ' — دورك') : ' — الكمبيوتر');
+    }
     if (state.over) turnHint.textContent = 'خلصت';
+    else if (state.online) turnHint.textContent = pl.isMe ? (state.dice ? 'اختار القطعة' : 'دوس على الزهر') : 'مستنيين دوره';
     else if (pl.isHuman) turnHint.textContent = state.dice ? 'اختار القطعة' : 'دوس على الزهر';
     else turnHint.textContent = 'بيستنى…';
   }
@@ -258,14 +282,15 @@
     renderDice(0);
     renderTokens();
     updateTurnBar();
-    diceBtn.disabled = !isHumanTurn();
-    if (!isHumanTurn()) {
+    diceBtn.disabled = !canAct();
+    if (!state.online && !isHumanTurn()) {
       later(function(){ if (!state.over && !isHumanTurn()) rollDice(); }, 750);
     }
   }
 
   function rollDice(){
     if (state.busy || state.over) return;
+    if (state.online && !canAct()) return;
     state.busy = true;
     diceBtn.disabled = true;
     diceBtn.classList.add('rolling');
@@ -381,10 +406,12 @@
         renderDice(0);
         renderTokens();
         updateTurnBar();
-        diceBtn.disabled = !isHumanTurn();
-        if (!isHumanTurn()) later(function(){ if (!state.over) rollDice(); }, 700);
+        diceBtn.disabled = !canAct();
+        if (!state.online && !isHumanTurn()) later(function(){ if (!state.over) rollDice(); }, 700);
         else setMsg(msg.textContent + ' ليك رمية كمان.');
+        pushState();
       } else {
+        pushState();
         later(nextTurn, 520);
       }
     }
@@ -395,17 +422,24 @@
     state.sixStreak = 0;
     state.turn = (state.turn + 1) % state.players.length;
     beginTurn();
+    pushState();
   }
 
   function winGame(pi){
     state.over = true;
     state.busy = true;
+    state.winner = pi;
     diceBtn.disabled = true;
+    showWinner(pi);
+    updateTurnBar();
+    pushState();
+  }
+
+  function showWinner(pi){
     winBox.hidden = false;
     winBox.style.borderColor = P[pi].color;
     winBox.textContent = '🎉 ' + P[pi].name + ' كسب! وصّل الأربع قطع للبيت.';
     setMsg(P[pi].name + ' كسب اللعبة.', 'win');
-    updateTurnBar();
   }
 
   /* ---------- الكمبيوتر ---------- */
@@ -508,6 +542,82 @@
     state.busy = true;
     winBox.hidden = true;
   });
+
+  /* ---------- وضع الغرف أونلاين ---------- */
+  function serialize(){
+    return {
+      v: state.v || 0,
+      turn: state.turn,
+      dice: state.dice,
+      sixStreak: state.sixStreak,
+      over: state.over,
+      winner: state.winner,
+      status: state.over ? 'done' : (state.started ? 'playing' : 'waiting'),
+      tokens: state.players.map(function(p){ return p.tokens.map(function(t){ return t.pos; }); })
+    };
+  }
+
+  function startOnline(seats, mySeat){
+    state.online = true;
+    state.mySeat = mySeat;
+    state.humans = 4;
+    state.players = seats.map(function(seat, i){
+      return {
+        isHuman: true,
+        isMe: i === mySeat,
+        nick: seat.nick,
+        playerId: seat.player_id,
+        tokens: [0,1,2,3].map(function(){ return {pos:-1}; })
+      };
+    });
+    state.turn = 0; state.dice = 0; state.sixStreak = 0; state.movable = [];
+    state.busy = false; state.over = false; state.started = true;
+    state.v = 0; state.winner = null;
+    clearTimers();
+    winBox.hidden = true;
+    setMsg('');
+    if (setupSec) setupSec.hidden = true;
+    gameSec.hidden = false;
+    drawBoard();
+    buildTokens();
+    beginTurn();
+  }
+
+  function applyRemote(rem){
+    if (!rem || !state.players.length) return;
+    if (typeof rem.v === 'number' && rem.v < (state.v || 0)) return;
+    state.v = rem.v || 0;
+    if (rem.tokens) {
+      rem.tokens.forEach(function(row, pi){
+        if (!state.players[pi]) return;
+        row.forEach(function(pos, ti){
+          if (state.players[pi].tokens[ti]) state.players[pi].tokens[ti].pos = pos;
+        });
+      });
+    }
+    state.turn = rem.turn || 0;
+    state.dice = rem.dice || 0;
+    state.sixStreak = rem.sixStreak || 0;
+    state.over = !!rem.over;
+    state.winner = (typeof rem.winner === 'number') ? rem.winner : null;
+    state.movable = [];
+    state.busy = false;
+    clearTimers();
+    renderDice(state.dice);
+    renderTokens();
+    updateTurnBar();
+    diceBtn.disabled = !canAct();
+    if (state.over && state.winner !== null) showWinner(state.winner);
+  }
+
+  window.LudoGame = {
+    state: state,
+    startOnline: startOnline,
+    applyRemote: applyRemote,
+    serialize: serialize,
+    setChangeHandler: function(fn){ state.onChange = fn; },
+    isMyTurn: function(){ return state.players[state.turn] && state.players[state.turn].isMe; }
+  };
 
   paintSeats();
   drawBoard();
