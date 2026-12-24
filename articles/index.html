@@ -3,47 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مقالات — لعبنا</title>
-<meta name="description" content="مقالات عن الألعاب العربية على المتصفح: إيه تلعب الأول، ليه المواقع العربية نادرة، وإزاي تلعب شوية وتقوم من غير ما تسحبك الساعة.">
-<link rel="canonical" href="https://islamx12.github.io/games/articles/">
+<title>لعبنا — الموقع الرسمي بقى laabna.pages.dev</title>
+<link rel="canonical" href="https://laabna.pages.dev/articles/">
+<meta http-equiv="refresh" content="0; url=https://laabna.pages.dev/articles/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="مقالات — لعبنا">
-<meta property="og:description" content="مقالات عن الألعاب العربية وإزاي تلعب بذكاء.">
-<meta property="og:url" content="https://islamx12.github.io/games/articles/">
-<link rel="icon" href="/games/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/games/assets/style.css">
-<script defer src="/games/assets/ga.js"></script>
+<meta property="og:site_name" content="لعبنا">
+<meta property="og:title" content="لعبنا — ألعاب عربية مجانية من المتصفح">
+<meta property="og:url" content="https://laabna.pages.dev/articles/">
+<link rel="icon" href="https://laabna.pages.dev/favicon.svg" type="image/svg+xml">
+<script>
+(function () {
+  var target = "https://laabna.pages.dev/articles/" + location.search + location.hash;
+  try {
+    if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+      navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); });
+    }
+    if (window.caches && caches.keys) {
+      caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); });
+    }
+  } catch (e) {}
+  location.replace(target);
+})();
+</script>
 </head>
 <body>
-<header class="site"><div class="wrap">
-<a class="logo" href="/games/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#12705c"/><circle cx="22" cy="22" r="7" fill="#f2a33c"/><circle cx="42" cy="22" r="7" fill="#fff" opacity=".9"/><circle cx="22" cy="42" r="7" fill="#fff" opacity=".9"/><circle cx="42" cy="42" r="7" fill="#f2a33c"/></svg><span>لعبنا</span></a>
-<nav class="main"><a href="/games/all/">الألعاب</a><a href="/games/leaderboard/">الترتيب</a><a href="/games/articles/">مقالات</a><a href="/games/about/">عن الموقع</a></nav>
-</div></header>
-<main class="wrap">
-<nav class="crumbs"><a href="/games/">الرئيسية</a> / مقالات</nav>
-<h1>مقالات</h1>
-<p class="lead">نكتب عن الألعاب العربية على المتصفح، وعن إزاي تلعب من غير ما اللعبة تلعب بوقتك.</p>
-<div class="grid">
-<a class="tile" href="/games/articles/best-10-games/"><span class="ico">📋</span><b>إيه ألعب الأول؟</b><span class="d">دليل سريع للألعاب العشرة، وكل واحدة مناسبة لمين ووقتها كام.</span></a>
-<a class="tile" href="/games/articles/memory-focus-games/"><span class="ico">🧠</span><b>الذاكرة مش موهبة</b><span class="d">إزاي لعبة دقيقتين في اليوم بتفرق في تركيزك.</span></a>
-<a class="tile" href="/games/articles/word-games-language/"><span class="ico">🔤</span><b>ليه ألعاب الكلمات بتنمّي لغتك؟</b><span class="d">الفرق بين الحفظ والاسترجاع، وإزاي اللعب بيبني التاني.</span></a>
-<a class="tile" href="/games/articles/browser-games-kids/"><span class="ico">🛡️</span><b>ألعاب المتصفح وآمنة لأطفالك؟</b><span class="d">خمس أسئلة تفحص بيها أي لعبة قبل ما طفلك يلعبها.</span></a>
-<a class="tile" href="/games/articles/ludo-guide/"><span class="ico">🎲</span><b>دليل اللودو: إزاي تكسب بذكاء</b><span class="d">القرارات اللي بتفرق في اللودو، مش الزهر.</span></a>
-<a class="tile" href="/games/articles/fair-fun-games/"><span class="ico">⚖️</span><b>إيه اللي بيخلي اللعبة عادلة وممتعة؟</b><span class="d">خمس مكوّنات بتفرق بين لعبة تستاهل وقتك ولعبة بتسحبه.</span></a>
-<a class="tile" href="/games/articles/mental-math/"><span class="ico">➗</span><b>الحساب الذهني في الحياة اليومية</b><span class="d">تقنيات حساب سريع، وتمرين يومي بيبنيها.</span></a>
-<a class="tile" href="/games/articles/pass-and-play/"><span class="ico">📱</span><b>إزاي تلعب مع أصحابك على موبايل واحد</b><span class="d">أربع طرق للعب بالتبادل من غير نت.</span></a>
-<a class="tile" href="/games/articles/flags-geography/"><span class="ico">🌍</span><b>إزاي تحفظ أعلام الدول من غير ما تحفظ</b><span class="d">منطق الأعلام بدل التكرار الأعمى.</span></a>
-<a class="tile" href="/games/articles/why-arabic-games/"><span class="ico">🧭</span><b>ليه الألعاب العربية نادرة؟</b><span class="d">حكاية سوق المتصفح العربي، وإحنا بنعمل إيه مختلف.</span></a>
-<a class="tile" href="/games/articles/play-10-minutes/"><span class="ico">⏱️</span><b>١٠ دقايق من غير ما تسحبك الساعة</b><span class="d">طرق عملية عشان تلعب شوية وتقوم.</span></a>
-</div>
-</main>
-<footer class="site"><div class="wrap">
-<span>© ٢٠٢٦ لعبنا — ألعاب عربية من صنعنا.</span>
-<span><a href="/games/all/">الألعاب</a> · <a href="/games/leaderboard/">الترتيب</a> · <a href="/games/articles/">مقالات</a> · <a href="/games/about/">عن الموقع</a> · <a href="/games/privacy/">الخصوصية</a> · <a href="/games/contact/">تواصل</a></span>
-</div></footer>
-<script src="/games/assets/pwa.js"></script>
+<p>الموقع بقى على <a href="https://laabna.pages.dev/articles/">laabna.pages.dev/articles/</a>. لو مش اتنقلت لوحدك، دوس على اللينك.</p>
 </body>
 </html>

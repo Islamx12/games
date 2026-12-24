@@ -3,97 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>لودو أونلاين — العب لودو مع الكمبيوتر أو مع أصحابك | لعبنا</title>
-<meta name="description" content="لودو أونلاين مجانية بالعربي: بورد حقيقي، أربع قطع لكل لاعب، وزهر بتدوس عليه. العب لوحدك ضد الكمبيوتر أو مع أصحابك على نفس الموبايل. من غير تحميل ولا تسجيل.">
-<link rel="canonical" href="https://islamx12.github.io/games/ludo/">
+<title>لعبنا — الموقع الرسمي بقى laabna.pages.dev</title>
+<link rel="canonical" href="https://laabna.pages.dev/ludo/">
+<meta http-equiv="refresh" content="0; url=https://laabna.pages.dev/ludo/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="لودو أونلاين — لعبنا">
-<meta property="og:description" content="لودو بالعربي على الموبايل: ضد الكمبيوتر أو ٤ لاعبين على نفس الجهاز.">
-<meta property="og:url" content="https://islamx12.github.io/games/ludo/">
-<link rel="icon" href="/games/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/games/assets/style.css">
-<link rel="stylesheet" href="/games/ludo/game.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"لودو أونلاين","url":"https://islamx12.github.io/games/ludo/","inLanguage":"ar","applicationCategory":"Game","gamePlatform":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}</script>
-<script defer src="/games/assets/ga.js"></script>
+<meta property="og:site_name" content="لعبنا">
+<meta property="og:title" content="لعبنا — ألعاب عربية مجانية من المتصفح">
+<meta property="og:url" content="https://laabna.pages.dev/ludo/">
+<link rel="icon" href="https://laabna.pages.dev/favicon.svg" type="image/svg+xml">
+<script>
+(function () {
+  var target = "https://laabna.pages.dev/ludo/" + location.search + location.hash;
+  try {
+    if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+      navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); });
+    }
+    if (window.caches && caches.keys) {
+      caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); });
+    }
+  } catch (e) {}
+  location.replace(target);
+})();
+</script>
 </head>
 <body>
-<header class="site"><div class="wrap">
-<a class="logo" href="/games/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#12705c"/><circle cx="22" cy="22" r="7" fill="#f2a33c"/><circle cx="42" cy="22" r="7" fill="#fff" opacity=".9"/><circle cx="22" cy="42" r="7" fill="#fff" opacity=".9"/><circle cx="42" cy="42" r="7" fill="#f2a33c"/></svg><span>لعبنا</span></a>
-<nav class="main"><a href="/games/all/">الألعاب</a><a href="/games/leaderboard/">الترتيب</a><a href="/games/articles/">مقالات</a><a href="/games/about/">عن الموقع</a></nav>
-</div></header>
-<main class="wrap">
-<nav class="crumbs"><a href="/games/">الرئيسية</a> / <a href="/games/all/">الألعاب</a> / لودو</nav>
-<h1>لودو أونلاين</h1>
-<p class="row" style="margin:0 0 14px"><a class="btn" href="/games/ludo/online/">العب مع أصحابك أونلاين</a></p>
-<p class="lead">البورد اللي كبرنا عليه. أربع قطع لكل لاعب، زهر بتدوس عليه، وأول واحد يوصّل قطعه الأربعة للبيت يكسب. العب لوحدك ضد الكمبيوتر، أو مع أصحابك على نفس الموبايل.</p>
-
-<section class="card" id="setup">
-<h2>ابدأ لعبة</h2>
-<p>كام واحد هيلعب من على الجهاز ده؟ باقي الكراسي هيتقفلها الكمبيوتر.</p>
-<div class="seats" id="seats" role="group" aria-label="عدد اللاعبين">
-<button type="button" data-h="1" aria-pressed="true">١</button>
-<button type="button" data-h="2" aria-pressed="false">٢</button>
-<button type="button" data-h="3" aria-pressed="false">٣</button>
-<button type="button" data-h="4" aria-pressed="false">٤</button>
-</div>
-<div class="seatlist" id="seatlist"></div>
-<div class="row" style="margin-top:14px"><button class="btn" id="startGame" type="button">ابدأ اللعب</button></div>
-</section>
-
-<section class="card ludo-card" id="game" hidden>
-<div class="turnbar">
-<span class="dot" id="turnDot"></span>
-<span class="who" id="turnName">—</span>
-<span class="hint" id="turnHint">دوس على الزهر</span>
-</div>
-<div class="board-hold"><svg class="board" id="board" viewBox="0 0 600 600" role="img" aria-label="بورد لودو"></svg></div>
-<div class="dice-row">
-<button class="dice" id="dice" type="button" aria-label="ارمي الزهر">
-<span class="pip"></span><span class="pip"></span><span class="pip"></span>
-<span class="pip"></span><span class="pip"></span><span class="pip"></span>
-<span class="pip"></span><span class="pip"></span><span class="pip"></span>
-</button>
-<div class="dice-cap" id="diceCap">الزهر</div>
-</div>
-<div id="msg" role="status" aria-live="polite"></div>
-<div class="win-box" id="winBox" hidden></div>
-<div class="row" style="margin-top:14px;justify-content:center">
-<button class="btn ghost" id="again" type="button">لعبة جديدة</button>
-<button class="btn ghost" id="changeSeats" type="button">غيّر اللاعبين</button>
-</div>
-</section>
-
-<h2>طريقة اللعب</h2>
-<ol>
-<li>كل لاعب عنده ٤ قطع في بيته. عشان القطعة تنزل البورد لازم تجيب <b>٦</b>.</li>
-<li>دوس على الزهر، وبعدين دوس على القطعة اللي عايز تحرّكها. لو فيه حركة واحدة بس اللعبة بتحرّكها لوحدها، ولو مفيش أي حركة الدور بيعدّي.</li>
-<li>لو نزلت على مربع فيه قطعة خصم، وده مش مربع آمن، القطعة بترجع بيتها من الأول.</li>
-<li>المربعات الآمنة (مربعات البداية الملوّنة والمربعات اللي عليها نجمة) مفيش فيها أكل، وقطعك بتقف فوق بعضها عادي.</li>
-<li>بعد اللفة الكاملة بتدخل عمود لونك. لازم رقم مظبوط عشان القطعة توصل آخر العمود، والزيادة مش بتنفع.</li>
-<li>٦ بيديك رمية كمان، وكذلك لو أكلت قطعة أو وصّلت قطعة للبيت. تلات ستات ورا بعض في نفس الدور = الدور بيضيع.</li>
-<li>أول واحد يوصّل الأربع قطع للبيت هو اللي يكسب.</li>
-</ol>
-
-<h2>نصيحة</h2>
-<p>سيب قطعة واحدة ورا في نص البورد كـ«شرطة»: أي خصم بيعدّي من قصادها بتبقى فرصة تأكله وترجّعه من الأول. وكمان متحركش القطعة اللي على وشك تدخل البيت برقم غلط، لأن الرقم الزيادة مش بينفع، فبتقعد تستنى.</p>
-
-<section class="related">
-<h2>جرّب كمان</h2>
-<div class="grid">
-<a class="tile" href="/games/puzzle/"><span class="ico">🔢</span><b>لغز الترتيب أونلاين</b><span class="d">رتّب الأرقام ١–٨.</span></a>
-<a class="tile" href="/games/memory/"><span class="ico">🃏</span><b>لعبة الذاكرة أونلاين</b><span class="d">اقلب ووصّل الأزواج.</span></a>
-</div>
-</section>
-</main>
-<footer class="site"><div class="wrap">
-<span>© ٢٠٢٦ لعبنا — ألعاب عربية من صنعنا.</span>
-<span><a href="/games/all/">الألعاب</a> · <a href="/games/leaderboard/">الترتيب</a> · <a href="/games/articles/">مقالات</a> · <a href="/games/about/">عن الموقع</a> · <a href="/games/privacy/">الخصوصية</a> · <a href="/games/contact/">تواصل</a></span>
-</div></footer>
-<script src="/games/assets/app.js"></script>
-<script src="/games/ludo/game.js"></script>
-<script src="/games/assets/pwa.js"></script>
+<p>الموقع بقى على <a href="https://laabna.pages.dev/ludo/">laabna.pages.dev/ludo/</a>. لو مش اتنقلت لوحدك، دوس على اللينك.</p>
 </body>
 </html>

@@ -3,134 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>لغز الترتيب أونلاين — رتّب الأرقام من ١ لـ ٨ | لعبنا</title>
-<meta name="description" content="لغز الترتيب أونلاين: تسع خانات، ثمانية أرقام وخانة فاضية. حرّك المربعات لحد ما ترتّب الأرقام من ١ لـ ٨ في أقل عدد حركات.">
-<link rel="canonical" href="https://islamx12.github.io/games/puzzle/">
+<title>لعبنا — الموقع الرسمي بقى laabna.pages.dev</title>
+<link rel="canonical" href="https://laabna.pages.dev/puzzle/">
+<meta http-equiv="refresh" content="0; url=https://laabna.pages.dev/puzzle/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="لغز الترتيب أونلاين — لعبنا">
-<meta property="og:description" content="حرّك المربعات ورتّب الأرقام من ١ لـ ٨.">
-<meta property="og:url" content="https://islamx12.github.io/games/puzzle/">
-<link rel="icon" href="/games/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/games/assets/style.css">
-<style>
-.puz{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:330px;margin:0 auto}
-.puz button{aspect-ratio:1;font:inherit;font-size:30px;font-weight:800;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;cursor:pointer}
-.puz button:hover{border-color:var(--brand)}
-.puz .blank{background:transparent;border:1px dashed var(--line);cursor:default}
-</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"لغز الترتيب أونلاين","url":"https://islamx12.github.io/games/puzzle/","inLanguage":"ar","applicationCategory":"Game","gamePlatform":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}</script>
-<script defer src="/games/assets/ga.js"></script>
-</head>
-<body>
-<header class="site"><div class="wrap">
-<a class="logo" href="/games/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#12705c"/><circle cx="22" cy="22" r="7" fill="#f2a33c"/><circle cx="42" cy="22" r="7" fill="#fff" opacity=".9"/><circle cx="22" cy="42" r="7" fill="#fff" opacity=".9"/><circle cx="42" cy="42" r="7" fill="#f2a33c"/></svg><span>لعبنا</span></a>
-<nav class="main"><a href="/games/all/">الألعاب</a><a href="/games/leaderboard/">الترتيب</a><a href="/games/articles/">مقالات</a><a href="/games/about/">عن الموقع</a></nav>
-</div></header>
-<main class="wrap">
-<nav class="crumbs"><a href="/games/">الرئيسية</a> / <a href="/games/all/">الألعاب</a> / لغز الترتيب</nav>
-<h1>لغز الترتيب أونلاين</h1>
-<p class="lead">تسع خانات، ثمانية أرقام وخانة واحدة فاضية. دوس على أي مربع جنب الخانة الفاضية عشان يتحرك مكانها، ورتّب الأرقام من ١ لـ ٨.</p>
-<section class="card">
-<div class="stats"><span>الحركات: <b id="moves">٠</b></span><span>الوقت: <b id="time">٠:٠٠</b></span><span>أقل حركات ليك: <b id="best">—</b></span></div>
-<div class="puz" id="grid"></div>
-<div class="msg" id="msg" role="status" aria-live="polite"></div>
-<div class="row" style="margin-top:12px;justify-content:center"><button class="btn ghost" id="shuffle" type="button">لغز جديد</button></div>
-</section>
-<section class="card" data-lb="puzzle">
-<h2>لوحة الترتيب</h2>
-<p class="lb-sub">أقل عدد حركات لحل اللغز.</p>
-<div class="lb-body"><p class="lb-empty">بيتحمّل…</p></div>
-<p class="lb-fine">الاسم بيتحفظ على سيرفر ويظهر لكل اللاعبين. من غير تسجيل ولا إيميل ولا تتبّع.</p>
-</section>
-<h2>طريقة اللعب</h2>
-<ol>
-<li>دوس على مربع مجاور للخانة الفاضية، وهو بيتحرك مكانها.</li>
-<li>رتّب الأرقام: ١ ٢ ٣ في الصف الأول، ٤ ٥ ٦ في التاني، ٧ ٨ في التالت، والخانة الفاضية في آخر الصف.</li>
-<li>العداد بيحسب حركاتك ووقتك، وأقل عدد حركات بيتحفظ لو كان أحسن من اللي قبله.</li>
-</ol>
-<h2>إزاي تحلها بسرعة</h2>
-<p>ابدأ بالصف الأول وخلّيه ثابت. أول ما ١ و٢ و٣ يبقوا في مكانهم، متلمسهمش تاني. بعدين رتّب ٤ و٧ في العمود الأول، وبعدها ٥ و٦ و٨. الحيلة إنك تشتغل عمودين في نفس الوقت مش مربع مربع.</p>
-<section class="related">
-<h2>جرّب كمان</h2>
-<div class="grid">
-<a class="tile" href="/games/memory/"><span class="ico">🃏</span><b>لعبة الذاكرة أونلاين</b><span class="d">وصّل الأزواج.</span></a>
-<a class="tile" href="/games/math/"><span class="ico">➗</span><b>تحدي الحساب أونلاين</b><span class="d">٦٠ ثانية حساب.</span></a>
-</div>
-</section>
-</main>
-<footer class="site"><div class="wrap">
-<span>© ٢٠٢٦ لعبنا — ألعاب عربية من صنعنا.</span>
-<span><a href="/games/all/">الألعاب</a> · <a href="/games/leaderboard/">الترتيب</a> · <a href="/games/articles/">مقالات</a> · <a href="/games/about/">عن الموقع</a> · <a href="/games/privacy/">الخصوصية</a> · <a href="/games/contact/">تواصل</a></span>
-</div></footer>
-<script src="/games/assets/app.js"></script>
-<script src="/games/assets/leaderboard.js"></script>
-<script src="/games/assets/share.js"></script>
+<meta property="og:site_name" content="لعبنا">
+<meta property="og:title" content="لعبنا — ألعاب عربية مجانية من المتصفح">
+<meta property="og:url" content="https://laabna.pages.dev/puzzle/">
+<link rel="icon" href="https://laabna.pages.dev/favicon.svg" type="image/svg+xml">
 <script>
-(function(){
-  var grid = document.getElementById('grid'), movesEl = document.getElementById('moves'), timeEl = document.getElementById('time'),
-      bestEl = document.getElementById('best'), msg = document.getElementById('msg'), shuffleBtn = document.getElementById('shuffle');
-  var tiles = [], moves = 0, seconds = 0, tick = null, started = false, solved = false;
-  var ar = function(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
-  function fmt(s){ return ar(Math.floor(s/60)) + ':' + ar(('0' + (s%60)).slice(-2)); }
-  function showBest(){ var b = Laabna.best('puzzle'); bestEl.textContent = b ? (ar(b) + ' حركة') : '—'; }
-  function isSolved(){ for (var i = 0; i < 8; i++) if (tiles[i] !== i + 1) return false; return tiles[8] === 0; }
-  function draw(){
-    grid.innerHTML = '';
-    tiles.forEach(function(v, i){
-      var b = document.createElement('button');
-      b.type = 'button';
-      if (v === 0) { b.className = 'blank'; b.disabled = true; b.setAttribute('aria-label','خانة فاضية'); }
-      else { b.textContent = ar(v); b.addEventListener('click', function(){ tap(i); }); }
-      grid.appendChild(b);
-    });
-    movesEl.textContent = ar(moves);
-  }
-  function neighbours(i){
-    var x = i % 3, y = Math.floor(i / 3), out = [];
-    if (x > 0) out.push(i - 1);
-    if (x < 2) out.push(i + 1);
-    if (y > 0) out.push(i - 3);
-    if (y < 2) out.push(i + 3);
-    return out;
-  }
-  function tap(i){
-    if (solved) return;
-    var blank = tiles.indexOf(0);
-    if (neighbours(i).indexOf(blank) === -1) return;
-    tiles[blank] = tiles[i]; tiles[i] = 0; moves++;
-    if (!started) { started = true; tick = setInterval(function(){ seconds++; timeEl.textContent = fmt(seconds); }, 1000); }
-    draw();
-    if (isSolved()) win();
-  }
-  function win(){
-    solved = true; clearInterval(tick);
-    var rec = Laabna.saveBest('puzzle', moves);
-    if (Laabna.lb) Laabna.lb.offer('puzzle', moves);
-    if (Laabna.share) Laabna.share.round('puzzle', moves);
-    msg.className = 'msg win';
-    msg.textContent = 'حليتها في ' + ar(moves) + ' حركة و' + fmt(seconds) + '.' + (rec ? ' دي أقل حركات ليك!' : ' أقل حركات عندك ' + ar(Laabna.best('puzzle')) + '.');
-    showBest();
-  }
-  function shuffle(){
-    tiles = [1,2,3,4,5,6,7,8,0];
-    var blank = 8;
-    for (var k = 0; k < 200; k++) {
-      var nb = neighbours(blank);
-      var pick = nb[Math.floor(Math.random() * nb.length)];
-      tiles[blank] = tiles[pick]; tiles[pick] = 0; blank = pick;
+(function () {
+  var target = "https://laabna.pages.dev/puzzle/" + location.search + location.hash;
+  try {
+    if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+      navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); });
     }
-    if (isSolved()) { shuffle(); return; }
-    moves = 0; seconds = 0; started = false; solved = false;
-    clearInterval(tick); timeEl.textContent = '٠:٠٠'; msg.textContent = ''; msg.className = 'msg';
-    draw(); showBest();
-  }
-  shuffleBtn.addEventListener('click', shuffle);
-  shuffle();
+    if (window.caches && caches.keys) {
+      caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); });
+    }
+  } catch (e) {}
+  location.replace(target);
 })();
 </script>
-<script src="/games/assets/pwa.js"></script>
+</head>
+<body>
+<p>الموقع بقى على <a href="https://laabna.pages.dev/puzzle/">laabna.pages.dev/puzzle/</a>. لو مش اتنقلت لوحدك، دوس على اللينك.</p>
 </body>
 </html>
