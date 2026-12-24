@@ -17,6 +17,9 @@
 <link rel="stylesheet" href="/games/assets/style.css">
 <style>
 .q{font-size:clamp(30px,9vw,48px);font-weight:800;text-align:center;margin:14px 0 18px;direction:ltr}
+/* التعبير الرياضي بيتعرض بنفس ترتيبه المحسوب (٦÷٢ مش ٢÷٦) */
+.q.eq{unicode-bidi:bidi-override}
+.answers button.eq{direction:ltr;unicode-bidi:bidi-override}
 .answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:460px;margin:0 auto}
 .answers button{padding:16px 8px;font:inherit;font-size:22px;font-weight:800;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;cursor:pointer}
 .answers button:hover{border-color:var(--brand)}
@@ -212,11 +215,13 @@
     recent.push(sig); if (recent.length > 8) recent.shift();
     answer = q.answer;
     qEl.textContent = q.text;
-    qEl.style.direction = q.dir;
+    if (q.dir === 'ltr') qEl.classList.add('eq'); else qEl.classList.remove('eq');
     ansEl.innerHTML = '';
     q.options.forEach(function(label){
       var b2 = document.createElement('button');
       b2.type = 'button'; b2.textContent = label;
+      /* أي تعبير فيه عملية حسابية بيترسم من الشمال لليمين زي ما اتحسب */
+      if (/[+×−÷]/.test(label)) b2.className = 'eq';
       b2.addEventListener('click', function(){ pick(b2, label); });
       ansEl.appendChild(b2);
     });
