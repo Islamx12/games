@@ -20,6 +20,11 @@
 .puz button{aspect-ratio:1;font:inherit;font-size:30px;font-weight:800;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;cursor:pointer}
 .puz button:hover{border-color:var(--brand)}
 .puz .blank{background:transparent;border:1px dashed var(--line);cursor:default}
+.puz.wide button{font-size:22px}
+.puzmodes{display:flex;gap:8px;justify-content:center;margin:12px 0 0;flex-wrap:wrap}
+.puzmodes .btn{padding:8px 14px;font-size:15px;border-radius:999px}
+.puzmodes .btn.on{background:var(--brand);color:#fff}
+.puzmodes .btn.on:hover{background:var(--brand-2)}
 
 /* سطر الإحصائيات: ارتفاعه ومكانه ثابتين، والقيمة بتتغير جواه من غير ما يزحزح اللي تحته */
 .stats>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -36,9 +41,13 @@
 <main class="wrap">
 <nav class="crumbs"><a href="/games/">الرئيسية</a> / <a href="/games/all/">الألعاب</a> / لغز الترتيب</nav>
 <h1>لغز الترتيب أونلاين</h1>
-<p class="lead">تسع خانات، ثمانية أرقام وخانة واحدة فاضية. دوس على أي مربع جنب الخانة الفاضية عشان يتحرك مكانها، ورتّب الأرقام من ١ لـ ٨.</p>
+<p class="lead">تسع خانات، ثمانية أرقام وخانة واحدة فاضية. دوس على أي مربع جنب الخانة الفاضية عشان يتحرك مكانها، ورتّب الأرقام من ١ لـ ٨. ولو عايز لغز أكبر، فيه مقاس ١١ رقم في اتناشر خانة.</p>
 <section class="card">
 <div class="stats"><span>الحركات: <b id="moves">٠</b></span><span>الوقت: <b id="time">٠:٠٠</b></span><span>أقل حركات ليك: <b id="best">—</b></span></div>
+<div class="puzmodes" role="group" aria-label="حجم اللغز">
+<button class="btn ghost on" type="button" data-mode="m8">٨ أرقام</button>
+<button class="btn ghost" type="button" data-mode="m11">١١ رقم</button>
+</div>
 <div class="puz" id="grid"></div>
 <div class="msg" id="msg" role="status" aria-live="polite"></div>
 <div class="row" style="margin-top:12px;justify-content:center"><button class="btn ghost" id="shuffle" type="button">لغز جديد</button></div>
@@ -52,7 +61,7 @@
 <h2>طريقة اللعب</h2>
 <ol>
 <li>دوس على مربع مجاور للخانة الفاضية، وهو بيتحرك مكانها.</li>
-<li>رتّب الأرقام: ١ ٢ ٣ في الصف الأول، ٤ ٥ ٦ في التاني، ٧ ٨ في التالت، والخانة الفاضية في آخر الصف.</li>
+<li>رتّب الأرقام بالترتيب من اليمين للشمال، صف ورا صف، والخانة الفاضية في آخر خانة. في مقاس ٣×٣ (٨ أرقام): ١ ٢ ٣ في الصف الأول، ٤ ٥ ٦ في التاني، ٧ ٨ في التالت. وفي مقاس ٣×٤ (١١ رقم) نفس الفكرة بأربع أرقام في كل صف.</li>
 <li>العداد بيحسب حركاتك ووقتك، وأقل عدد حركات بيتحفظ لو كان أحسن من اللي قبله.</li>
 </ol>
 <h2>إزاي تحلها بسرعة</h2>
@@ -76,12 +85,90 @@
 (function(){
   var grid = document.getElementById('grid'), movesEl = document.getElementById('moves'), timeEl = document.getElementById('time'),
       bestEl = document.getElementById('best'), msg = document.getElementById('msg'), shuffleBtn = document.getElementById('shuffle');
+  /* مقاسين: ٣×٣ (٨ أرقام) و٤×٣ (١١ رقم). كل مقاس ليه أفضل نتيجة لوحده. */
+  var MODES = {
+    m8:  { cols: 3, rows: 3, best: 'puzzle', label: '٨ أرقام' },
+    m11: { cols: 4, rows: 3, best: 'puzzle_11', label: '١١ رقم' }
+  };
+  var mode = 'm8';
+  try { var savedMode = localStorage.getItem('lb_puzzle_mode'); if (savedMode && MODES[savedMode]) mode = savedMode; } catch (e) {}
   var tiles = [], moves = 0, seconds = 0, tick = null, started = false, solved = false;
   var ar = function(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
+  function cfg(){ return MODES[mode]; }
+  function total(){ return cfg().cols * cfg().rows; }
+  function count(){ return total() - 1; }
   function fmt(s){ return ar(Math.floor(s/60)) + ':' + ar(('0' + (s%60)).slice(-2)); }
-  function showBest(){ var b = Laabna.best('puzzle'); bestEl.textContent = b ? (ar(b) + ' حركة') : '—'; }
-  function isSolved(){ for (var i = 0; i < 8; i++) if (tiles[i] !== i + 1) return false; return tiles[8] === 0; }
+  function showBest(){ var b = Laabna.best(cfg().best); bestEl.textContent = b ? (ar(b) + ' حركة') : '—'; }
+  function goal(){ var g = [], i; for (i = 1; i <= count(); i++) g.push(i); g.push(0); return g; }
+  function isSolvedState(b){
+    for (var i = 0; i < count(); i++) if (b[i] !== i + 1) return false;
+    return b[count()] === 0;
+  }
+  function isSolved(){ return isSolvedState(tiles); }
+  function neighbours(i){
+    var cols = cfg().cols, rows = cfg().rows, x = i % cols, y = Math.floor(i / cols), out = [];
+    if (x > 0) out.push(i - 1);
+    if (x < cols - 1) out.push(i + 1);
+    if (y > 0) out.push(i - cols);
+    if (y < rows - 1) out.push(i + cols);
+    return out;
+  }
+  /* مجموع مسافات كل مربع عن مكانه الصح: بيمنع البدايات القريبة جدًا من الحل */
+  function distance(b){
+    var cols = cfg().cols, d = 0, i, v, x, y, gx, gy;
+    for (i = 0; i < b.length; i++) {
+      v = b[i];
+      if (!v) continue;
+      x = i % cols; y = Math.floor(i / cols);
+      gx = (v - 1) % cols; gy = Math.floor((v - 1) / cols);
+      d += Math.abs(x - gx) + Math.abs(y - gy);
+    }
+    return d;
+  }
+  function nearSame(a, b){
+    if (!a || !b || a.length !== b.length) return false;
+    var diff = 0;
+    for (var i = 0; i < a.length; i++) if (a[i] !== b[i]) diff++;
+    return diff <= 3;
+  }
+  /* حالة آخر لغز بتتحفظ في المتصفح عشان اللغز الجديد يبقى مختلف عنه */
+  function readBag(){
+    try {
+      var o = JSON.parse(localStorage.getItem('lb_bag_puzzle') || 'null');
+      if (o && o.v === 1 && o.last) return o;
+    } catch (e) {}
+    return { v: 1, last: {} };
+  }
+  function writeBag(bag){ try { localStorage.setItem('lb_bag_puzzle', JSON.stringify(bag)); } catch (e) {} }
+  /* الخلط بحركات قانونية بس، فاللغز دايمًا قابل للحل */
+  function buildStart(){
+    var bag = readBag(), prev = bag.last[mode] || null, best = null, cand = null, tries = 0;
+    var minDist = mode === 'm11' ? 18 : 12;
+    while (tries++ < 80) {
+      var board = goal(), blank = total() - 1, cameFrom = -1;
+      var steps = 50 + Math.floor(Math.random() * 90);
+      for (var k = 0; k < steps; k++) {
+        var nb = neighbours(blank).filter(function(x){ return x !== cameFrom; });
+        var pick = nb[Math.floor(Math.random() * nb.length)];
+        cameFrom = blank;
+        board[blank] = board[pick]; board[pick] = 0; blank = pick;
+      }
+      cand = board;
+      if (isSolvedState(board)) continue;
+      if (distance(board) < minDist) continue;
+      if (nearSame(board, prev)) continue;
+      best = board;
+      break;
+    }
+    var out = best || cand || goal();
+    bag.last[mode] = out.slice();
+    writeBag(bag);
+    return out;
+  }
   function draw(){
+    var cols = cfg().cols;
+    grid.className = 'puz' + (cols > 3 ? ' wide' : '');
+    grid.style.gridTemplateColumns = 'repeat(' + cols + ',1fr)';
     grid.innerHTML = '';
     tiles.forEach(function(v, i){
       var b = document.createElement('button');
@@ -91,14 +178,6 @@
       grid.appendChild(b);
     });
     movesEl.textContent = ar(moves);
-  }
-  function neighbours(i){
-    var x = i % 3, y = Math.floor(i / 3), out = [];
-    if (x > 0) out.push(i - 1);
-    if (x < 2) out.push(i + 1);
-    if (y > 0) out.push(i - 3);
-    if (y < 2) out.push(i + 3);
-    return out;
   }
   function tap(i){
     if (solved) return;
@@ -111,27 +190,38 @@
   }
   function win(){
     solved = true; clearInterval(tick);
-    var rec = Laabna.saveBest('puzzle', moves);
-    if (Laabna.lb) Laabna.lb.offer('puzzle', moves);
-    if (Laabna.share) Laabna.share.round('puzzle', moves);
+    var rec = Laabna.saveBest(cfg().best, moves);
+    if (mode === 'm8') {
+      if (Laabna.lb) Laabna.lb.offer('puzzle', moves);
+      if (Laabna.share) Laabna.share.round('puzzle', moves);
+    }
     msg.className = 'msg win';
-    msg.textContent = 'حليتها في ' + ar(moves) + ' حركة و' + fmt(seconds) + '.' + (rec ? ' دي أقل حركات ليك!' : ' أقل حركات عندك ' + ar(Laabna.best('puzzle')) + '.');
+    msg.textContent = 'حليتها في ' + ar(moves) + ' حركة و' + fmt(seconds) + '.' + (rec ? ' دي أقل حركات ليك!' : ' أقل حركات عندك ' + ar(Laabna.best(cfg().best)) + '.');
     showBest();
   }
   function shuffle(){
-    tiles = [1,2,3,4,5,6,7,8,0];
-    var blank = 8;
-    for (var k = 0; k < 200; k++) {
-      var nb = neighbours(blank);
-      var pick = nb[Math.floor(Math.random() * nb.length)];
-      tiles[blank] = tiles[pick]; tiles[pick] = 0; blank = pick;
-    }
-    if (isSolved()) { shuffle(); return; }
+    tiles = buildStart();
     moves = 0; seconds = 0; started = false; solved = false;
     clearInterval(tick); timeEl.textContent = '٠:٠٠'; msg.textContent = ''; msg.className = 'msg';
     draw(); showBest();
   }
+  function syncModeBtns(){
+    Array.prototype.forEach.call(document.querySelectorAll('.puzmodes button'), function(b){
+      if (b.getAttribute('data-mode') === mode) b.classList.add('on'); else b.classList.remove('on');
+    });
+  }
+  function setMode(m){
+    if (!MODES[m] || m === mode) return;
+    mode = m;
+    try { localStorage.setItem('lb_puzzle_mode', m); } catch (e) {}
+    syncModeBtns();
+    shuffle();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.puzmodes button'), function(b){
+    b.addEventListener('click', function(){ setMode(b.getAttribute('data-mode')); });
+  });
   shuffleBtn.addEventListener('click', shuffle);
+  syncModeBtns();
   shuffle();
 })();
 </script>

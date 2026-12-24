@@ -125,6 +125,76 @@
 
   function showBest(){ var b = Laabna.best('math'); bestEl.textContent = b ? ar(b) : '—'; }
   function rnd(a, b){ return Math.floor(rand() * (b - a + 1)) + a; }
+  /* أنواع الأسئلة: جمع، طرح، ضرب، قسمة، ومقارنة. كيس خلط بيمنع نوعين ورا بعض */
+  var OPS = ['add', 'sub', 'mul', 'div', 'cmp'];
+  var opBag = null, dailyOps = null, dailyOpIdx = 0, recent = [];
+  function nextOp(){
+    if (DAILY && D) {
+      if (!dailyOps) {
+        dailyOps = [];
+        for (var r = 0; r <= Math.ceil(DAILY_TOTAL / OPS.length); r++) dailyOps = dailyOps.concat(OPS);
+        dailyOps = D.shuffle(dailyOps, rand);
+      }
+      return dailyOps[dailyOpIdx++ % dailyOps.length];
+    }
+    if (!opBag) opBag = Laabna.bag('math', OPS.length);
+    return OPS[opBag.next()];
+  }
+  function expr(){
+    if (rand() < 0.5) { var a = rnd(2, 9), b = rnd(2, 9); return { t: ar(a) + ' × ' + ar(b), v: a * b }; }
+    var c = rnd(5, 30), d = rnd(3, 20);
+    return { t: ar(c) + ' + ' + ar(d), v: c + d };
+  }
+  function buildQuestion(lv){
+    var op = nextOp(), a, b, val, text = '', opts = [], i;
+    if (op === 'cmp') {
+      var list = [], guard = 0;
+      while (list.length < 4 && guard++ < 80) {
+        var e = expr(), dup = false;
+        for (i = 0; i < list.length; i++) if (list[i].v === e.v) dup = true;
+        if (!dup) list.push(e);
+      }
+      var bestV = -1, bestT = '';
+      for (i = 0; i < list.length; i++) if (list[i].v > bestV) { bestV = list[i].v; bestT = list[i].t; }
+      var labels = list.map(function(x){ return x.t; });
+      shuf(labels);
+      return { text: 'أيّهم أكبر؟', options: labels, answer: bestT, dir: 'rtl' };
+    }
+    if (op === 'add') {
+      if (lv <= 2) { a = rnd(2, 9); b = rnd(2, 9); }
+      else if (lv <= 5) { a = rnd(15, 60); b = rnd(3, 25); }
+      else { a = rnd(25, 90); b = rnd(15, 60); }
+      val = a + b; text = ar(a) + ' + ' + ar(b);
+    } else if (op === 'sub') {
+      if (lv <= 2) { a = rnd(6, 18); b = rnd(1, 9); }
+      else if (lv <= 5) { a = rnd(20, 70); b = rnd(5, 30); }
+      else { a = rnd(45, 99); b = rnd(15, 45); }
+      if (b > a) { var t = a; a = b; b = t; }
+      val = a - b; text = ar(a) + ' − ' + ar(b);
+    } else if (op === 'mul') {
+      if (lv <= 3) { a = rnd(2, 9); b = rnd(2, 9); }
+      else if (lv <= 6) { a = rnd(3, 12); b = rnd(2, 9); }
+      else { a = rnd(6, 15); b = rnd(3, 12); }
+      val = a * b; text = ar(a) + ' × ' + ar(b);
+    } else {
+      if (lv <= 3) { b = rnd(2, 5); val = rnd(2, 6); }
+      else if (lv <= 6) { b = rnd(3, 9); val = rnd(3, 9); }
+      else { b = rnd(4, 12); val = rnd(4, 12); }
+      a = b * val; text = ar(a) + ' ÷ ' + ar(b);
+    }
+    var set = [val], g2 = 0, spread = Math.max(3, Math.round(val * 0.25));
+    while (set.length < 4 && g2++ < 80) {
+      var delta = rnd(-spread, spread);
+      if (!delta) continue;
+      var cand = val + delta;
+      if (cand < 0 || set.indexOf(cand) !== -1) continue;
+      set.push(cand);
+    }
+    while (set.length < 4) set.push(val + set.length * 2 + 1);
+    shuf(set);
+    opts = set.map(function(v){ return ar(v); });
+    return { text: text + ' = ?', options: opts, answer: ar(val), dir: 'ltr' };
+  }
   function makeQuestion(){
     if (DAILY && D) {
       qIdx++;
@@ -133,28 +203,21 @@
       timeEl.textContent = ar(qIdx) + ' / ' + ar(DAILY_TOTAL);
       bar.style.width = ((DAILY_TOTAL - qIdx + 1) / DAILY_TOTAL * 100) + '%';
     }
-    var a, b, op, text;
-    if (level <= 2) { a = rnd(2, 9); b = rnd(2, 9); op = '+'; text = a + ' + ' + b; answer = a + b; }
-    else if (level <= 4) { a = rnd(15, 60); b = rnd(3, 25); op = '-'; text = a + ' − ' + b; answer = a - b; }
-    else if (level <= 6) { a = rnd(3, 12); b = rnd(2, 9); op = '×'; text = a + ' × ' + b; answer = a * b; }
-    else if (level <= 8) { a = rnd(20, 90); b = rnd(10, 40); text = a + ' + ' + b; answer = a + b; }
-    else { a = rnd(6, 15); b = rnd(3, 12); text = a + ' × ' + b; answer = a * b; }
-    var opts = [answer], guard = 0;
-    while (opts.length < 4 && guard++ < 60) {
-      var delta = rnd(-9, 9); if (delta === 0) continue;
-      var cand = answer + delta;
-      if (cand < 0 || opts.indexOf(cand) !== -1) continue;
-      opts.push(cand);
+    var q = buildQuestion(level), guard = 0;
+    var sig = q.text + '|' + q.options.join('|');
+    while (recent.indexOf(sig) !== -1 && guard++ < 15) {
+      q = buildQuestion(level);
+      sig = q.text + '|' + q.options.join('|');
     }
-    while (opts.length < 4) opts.push(answer + opts.length + 1);
-    shuf(opts);
-    qEl.textContent = text + ' = ?';
-    qEl.style.direction = 'ltr';
+    recent.push(sig); if (recent.length > 8) recent.shift();
+    answer = q.answer;
+    qEl.textContent = q.text;
+    qEl.style.direction = q.dir;
     ansEl.innerHTML = '';
-    opts.forEach(function(v){
+    q.options.forEach(function(label){
       var b2 = document.createElement('button');
-      b2.type = 'button'; b2.textContent = ar(v);
-      b2.addEventListener('click', function(){ pick(b2, v); });
+      b2.type = 'button'; b2.textContent = label;
+      b2.addEventListener('click', function(){ pick(b2, label); });
       ansEl.appendChild(b2);
     });
   }

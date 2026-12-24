@@ -98,24 +98,62 @@
     ['eg','مصر'], ['sa','السعودية'], ['ae','الإمارات'], ['dz','الجزائر'], ['ma','المغرب'],
     ['tn','تونس'], ['jo','الأردن'], ['lb','لبنان'], ['iq','العراق'], ['kw','الكويت'],
     ['qa','قطر'], ['bh','البحرين'], ['om','عمان'], ['ye','اليمن'], ['sd','السودان'],
-    ['ly','ليبيا'], ['sy','سوريا'], ['ps','فلسطين'], ['tr','تركيا'], ['ir','إيران'],
-    ['fr','فرنسا'], ['de','ألمانيا'], ['it','إيطاليا'], ['es','إسبانيا'], ['pt','البرتغال'],
-    ['nl','هولندا'], ['be','بلجيكا'], ['se','السويد'], ['no','النرويج'], ['dk','الدنمارك'],
+    ['ly','ليبيا'], ['sy','سوريا'], ['ps','فلسطين'], ['mr','موريتانيا'], ['so','الصومال'],
+    ['dj','جيبوتي'], ['km','جزر القمر'], ['tr','تركيا'], ['ir','إيران'], ['fr','فرنسا'],
+    ['de','ألمانيا'], ['it','إيطاليا'], ['es','إسبانيا'], ['pt','البرتغال'], ['nl','هولندا'],
+    ['be','بلجيكا'], ['se','السويد'], ['no','النرويج'], ['dk','الدنمارك'], ['fi','فنلندا'],
     ['gr','اليونان'], ['pl','بولندا'], ['ru','روسيا'], ['ua','أوكرانيا'], ['gb','بريطانيا'],
-    ['us','أمريكا'], ['ca','كندا'], ['mx','المكسيك'], ['br','البرازيل'], ['ar','الأرجنتين'],
-    ['jp','اليابان'], ['cn','الصين'], ['in','الهند'], ['id','إندونيسيا'], ['my','ماليزيا'],
-    ['pk','باكستان'], ['ng','نيجيريا'], ['ke','كينيا'], ['za','جنوب أفريقيا'], ['au','أستراليا']
+    ['ie','أيرلندا'], ['is','آيسلندا'], ['at','النمسا'], ['ch','سويسرا'], ['cz','التشيك'],
+    ['sk','سلوفاكيا'], ['hu','المجر'], ['ro','رومانيا'], ['bg','بلغاريا'], ['rs','صربيا'],
+    ['hr','كرواتيا'], ['si','سلوفينيا'], ['al','ألبانيا'], ['ba','البوسنة'], ['lt','ليتوانيا'],
+    ['lv','لاتفيا'], ['ee','إستونيا'], ['by','بيلاروسيا'], ['md','مولدوفا'], ['mt','مالطا'],
+    ['lu','لوكسمبورج'], ['cy','قبرص'], ['us','أمريكا'], ['ca','كندا'], ['mx','المكسيك'],
+    ['br','البرازيل'], ['ar','الأرجنتين'], ['cl','تشيلي'], ['pe','بيرو'], ['co','كولومبيا'],
+    ['ve','فنزويلا'], ['ec','الإكوادور'], ['bo','بوليفيا'], ['py','باراجواي'], ['uy','أوروجواي'],
+    ['cu','كوبا'], ['do','الدومينيكان'], ['jm','جامايكا'], ['ht','هايتي'], ['gt','جواتيمالا'],
+    ['pa','بنما'], ['cr','كوستاريكا'], ['hn','هندوراس'], ['ni','نيكاراجوا'], ['sv','السلفادور'],
+    ['tt','ترينيداد'], ['jp','اليابان'], ['cn','الصين'], ['kr','كوريا الجنوبية'], ['in','الهند'],
+    ['pk','باكستان'], ['bd','بنجلاديش'], ['id','إندونيسيا'], ['my','ماليزيا'], ['sg','سنغافورة'],
+    ['th','تايلاند'], ['vn','فيتنام'], ['ph','الفلبين'], ['kh','كمبوديا'], ['mm','ميانمار'],
+    ['np','نيبال'], ['lk','سريلانكا'], ['af','أفغانستان'], ['mn','منغوليا'], ['kz','كازاخستان'],
+    ['uz','أوزبكستان'], ['az','أذربيجان'], ['ge','جورجيا'], ['am','أرمينيا'], ['ng','نيجيريا'],
+    ['ke','كينيا'], ['za','جنوب أفريقيا'], ['gh','غانا'], ['et','إثيوبيا'], ['tz','تنزانيا'],
+    ['ug','أوغندا'], ['sn','السنغال'], ['ci','ساحل العاج'], ['cm','الكاميرون'], ['ao','أنجولا'],
+    ['zw','زيمبابوي'], ['zm','زامبيا'], ['mz','موزمبيق'], ['mg','مدغشقر'], ['rw','رواندا'],
+    ['ml','مالي'], ['ne','النيجر'], ['td','تشاد'], ['cg','الكونغو'], ['cd','الكونغو الديمقراطية'],
+    ['ga','الجابون'], ['bf','بوركينا فاسو'], ['gn','غينيا'], ['gm','جامبيا'], ['gw','غينيا بيساو'],
+    ['sl','سيراليون'], ['lr','ليبيريا'], ['tg','توجو'], ['bj','بنين'], ['na','ناميبيا'],
+    ['bw','بوتسوانا'], ['mw','مالاوي'], ['sz','إسواتيني'], ['mu','موريشيوس'], ['au','أستراليا'],
+    ['nz','نيوزيلندا'], ['fj','فيجي'], ['pg','بابوا غينيا الجديدة'], ['ws','ساموا']
   ];
   var TOTAL = 10;
-  var EASY = ['eg','sa','ae','us','fr','jp','br','tr','gb','de','it','es'];
-  var HARD = ['be','pl','ng','my','ar','ua','dk','no','se','pt','nl','za'];
+  var EASY = ['eg','sa','ae','us','fr','jp','br','tr','gb','de','it','es','ca','mx','cn','in','ru','au','nl','gr','kr','id','ma','dz','iq'];
+  var HARD = ['be','pl','ng','my','ar','ua','dk','no','se','pt','za','cz','sk','hu','ro','bg','rs','hr','al','lt','lv','ee','by','md','mt','lu','cy','si','ba','af','np','mm','kh','lk','bd','et','tz','ug','sn','ci'];
   function byCode(code){ for (var i = 0; i < COUNTRIES.length; i++) if (COUNTRIES[i][0] === code) return COUNTRIES[i]; return null; }
+  /* كيس لكل مستوى صعوبة: مفيش علم بيتكرر قبل ما الكيس كله يخلص */
+  var bagRef = {};
+  function drawFrom(tier, pool, n){
+    var out = [], guard = 0;
+    if (!pool.length) return out;
+    if (!bagRef[tier]) bagRef[tier] = Laabna.bag('flag_' + tier, pool.length);
+    while (out.length < n && guard++ < 200) {
+      var item = pool[bagRef[tier].next()];
+      if (item && out.indexOf(item) === -1) out.push(item);
+    }
+    return out;
+  }
   function pickQueue(){
-    var easy = shuf(EASY.slice()).slice(0, 4).map(byCode);
+    if (DAILY && D) {
+      var easyD = shuf(EASY.slice()).slice(0, 4).map(byCode);
+      var midPoolD = COUNTRIES.filter(function(c){ return EASY.indexOf(c[0]) < 0 && HARD.indexOf(c[0]) < 0; });
+      var midD = shuf(midPoolD.slice()).slice(0, 3);
+      var hardD = shuf(HARD.slice()).slice(0, 3).map(byCode);
+      return easyD.concat(midD, hardD).filter(Boolean);
+    }
+    var easyPool = EASY.map(byCode).filter(Boolean);
     var midPool = COUNTRIES.filter(function(c){ return EASY.indexOf(c[0]) < 0 && HARD.indexOf(c[0]) < 0; });
-    var mid = shuf(midPool.slice()).slice(0, 3);
-    var hard = shuf(HARD.slice()).slice(0, 3).map(byCode);
-    return easy.concat(mid, hard).filter(Boolean);
+    var hardPool = HARD.map(byCode).filter(Boolean);
+    return drawFrom('easy', easyPool, 4).concat(drawFrom('mid', midPool, 3), drawFrom('hard', hardPool, 3));
   }
   var flagbox = document.getElementById('flagbox'), choicesEl = document.getElementById('choices'),
       numEl = document.getElementById('num'), scoreEl = document.getElementById('score'), bestEl = document.getElementById('best'),
