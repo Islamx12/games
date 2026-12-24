@@ -26,6 +26,10 @@
 .choices button.ok{background:#15803d;color:#fff;border-color:#15803d}
 .choices button.no{background:#b91c1c;color:#fff;border-color:#b91c1c}
 @media (max-width:400px){.choices{grid-template-columns:1fr}}
+
+/* سطر الإحصائيات: ارتفاعه ومكانه ثابتين، والقيمة بتتغير جواه من غير ما يزحزح اللي تحته */
+.stats>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media (max-width:520px){.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start}.stats>span:last-child{grid-column:1/-1}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"خمن العلم أونلاين","url":"https://islamx12.github.io/games/flag/","inLanguage":"ar","applicationCategory":"Game","gamePlatform":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}</script>
 <script defer src="/games/assets/ga.js"></script>

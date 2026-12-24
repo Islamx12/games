@@ -24,6 +24,10 @@
 .answers button.no{background:#b91c1c;color:#fff;border-color:#b91c1c}
 .bar{height:8px;background:var(--bg);border-radius:99px;overflow:hidden;margin:10px 0 0}
 .bar i{display:block;height:100%;background:var(--brand);width:100%;transition:width .2s linear}
+
+/* سطر الإحصائيات: ارتفاعه ومكانه ثابتين، والقيمة بتتغير جواه من غير ما يزحزح اللي تحته */
+.stats>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media (max-width:520px){.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start}.stats>span:last-child{grid-column:1/-1}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"تحدي الحساب أونلاين","url":"https://islamx12.github.io/games/math/","inLanguage":"ar","applicationCategory":"Game","gamePlatform":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}</script>
 <script defer src="/games/assets/ga.js"></script>

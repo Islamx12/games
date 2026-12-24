@@ -20,6 +20,10 @@
 .puz button{aspect-ratio:1;font:inherit;font-size:30px;font-weight:800;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;cursor:pointer}
 .puz button:hover{border-color:var(--brand)}
 .puz .blank{background:transparent;border:1px dashed var(--line);cursor:default}
+
+/* سطر الإحصائيات: ارتفاعه ومكانه ثابتين، والقيمة بتتغير جواه من غير ما يزحزح اللي تحته */
+.stats>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media (max-width:520px){.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start}.stats>span:last-child{grid-column:1/-1}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"لغز الترتيب أونلاين","url":"https://islamx12.github.io/games/puzzle/","inLanguage":"ar","applicationCategory":"Game","gamePlatform":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}</script>
 <script defer src="/games/assets/ga.js"></script>
