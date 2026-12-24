@@ -3,30 +3,147 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>لعبنا — الموقع الرسمي بقى laabna.pages.dev</title>
-<link rel="canonical" href="https://laabna.pages.dev/reaction/">
-<meta http-equiv="refresh" content="0; url=https://laabna.pages.dev/reaction/">
+<title>اختبار سرعة الرد أونلاين — قيس سرعة صوابعك بالملي ثانية | لعبنا</title>
+<meta name="description" content="اختبار سرعة الرد أونلاين: دوس أول ما الشاشة تبقى خضرا، والموقع يقيس سرعتك بالملي ثانية. خمس محاولات ومتوسط النتيجة. من غير تحميل.">
+<link rel="canonical" href="https://islamx12.github.io/games/reaction/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="لعبنا">
-<meta property="og:title" content="لعبنا — ألعاب عربية مجانية من المتصفح">
-<meta property="og:url" content="https://laabna.pages.dev/reaction/">
-<link rel="icon" href="https://laabna.pages.dev/favicon.svg" type="image/svg+xml">
-<script>
-(function () {
-  var target = "https://laabna.pages.dev/reaction/" + location.search + location.hash;
-  try {
-    if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
-      navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); });
-    }
-    if (window.caches && caches.keys) {
-      caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); });
-    }
-  } catch (e) {}
-  location.replace(target);
-})();
-</script>
+<meta property="og:title" content="اختبار سرعة الرد أونلاين — لعبنا">
+<meta property="og:description" content="دوس أول ما الشاشة تبقى خضرا. قيس سرعتك بالملي ثانية.">
+<meta property="og:url" content="https://islamx12.github.io/games/reaction/">
+<link rel="icon" href="/games/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/games/assets/style.css">
+<style>
+#pad{height:280px;border-radius:20px;display:flex;align-items:center;justify-content:center;text-align:center;
+  font-size:22px;font-weight:800;cursor:pointer;user-select:none;-webkit-user-select:none;padding:20px;
+  background:#334155;color:#fff;transition:background .12s;touch-action:manipulation}
+#pad.wait{background:#b91c1c}
+#pad.go{background:#15803d}
+#pad.early{background:#a16207}
+#pad .big{display:block;font-size:40px;margin-bottom:6px}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"اختبار سرعة الرد أونلاين","url":"https://islamx12.github.io/games/reaction/","inLanguage":"ar","applicationCategory":"Game","gamePlatform":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}</script>
+<script defer src="/games/assets/ga.js"></script>
 </head>
 <body>
-<p>الموقع بقى على <a href="https://laabna.pages.dev/reaction/">laabna.pages.dev/reaction/</a>. لو مش اتنقلت لوحدك، دوس على اللينك.</p>
+<header class="site"><div class="wrap">
+<a class="logo" href="/games/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#12705c"/><circle cx="22" cy="22" r="7" fill="#f2a33c"/><circle cx="42" cy="22" r="7" fill="#fff" opacity=".9"/><circle cx="22" cy="42" r="7" fill="#fff" opacity=".9"/><circle cx="42" cy="42" r="7" fill="#f2a33c"/></svg><span>لعبنا</span></a>
+<nav class="main"><a href="/games/all/">الألعاب</a><a href="/games/leaderboard/">الترتيب</a><a href="/games/articles/">مقالات</a><a href="/games/about/">عن الموقع</a></nav>
+</div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="/games/">الرئيسية</a> / <a href="/games/all/">الألعاب</a> / سرعة الرد</nav>
+<h1>اختبار سرعة الرد أونلاين</h1>
+<p class="lead">دوس على المربع. يستنى شوية، ولما يبقى أخضر دوس بأسرع ما تقدر. بنقيس من لحظة ما اللون اتغيّر لحد دوسة صباعك.</p>
+<section class="card">
+<div id="pad" role="button" tabindex="0"><span><span class="big">👆</span>دوس هنا عشان تبدأ</span></div>
+<div class="stats" style="margin-top:14px">
+<span>المحاولة: <b id="round">٠/٥</b></span>
+<span>آخر نتيجة: <b id="last">—</b></span>
+<span>المتوسط: <b id="avg">—</b></span>
+<span>أفضل نتيجة: <b id="best">—</b></span>
+</div>
+<div class="msg" id="msg" role="status" aria-live="polite"></div>
+<div class="row" style="margin-top:8px"><button class="btn ghost" id="reset" type="button">من الأول</button></div>
+</section>
+<section class="card" data-lb="reaction">
+<h2>لوحة الترتيب</h2>
+<p class="lb-sub">أسرع رد، بالمللي ثانية.</p>
+<div class="lb-body"><p class="lb-empty">بيتحمّل…</p></div>
+<p class="lb-fine">الاسم بيتحفظ على سيرفر ويظهر لكل اللاعبين. من غير تسجيل ولا إيميل ولا تتبّع.</p>
+</section>
+<h2>طريقة اللعب</h2>
+<ol>
+<li>دوس على المربع الرمادي عشان تبدأ المحاولة.</li>
+<li>المربع بيبقى أحمر، ومعناها «استنى». لو دوست دلوقتي بتخسر المحاولة.</li>
+<li>لما يبقى أخضر، دوس فورًا. الرقم اللي بيظهر بالملي ثانية هو سرعتك.</li>
+<li>خمس محاولات، والموقع بيحسب المتوسط ويحفظ أسرع نتيجة ليك.</li>
+</ol>
+<h2>الأرقام معناها إيه؟</h2>
+<p>أغلب الناس بين ٢٠٠ و٢٥٠ ملي ثانية. تحت ٢٠٠ سرعة كويسة جدًا، وتحت ١٥٠ ناس قليلة بتوصلها. الرقم بيزيد على الموبايل شوية لأن شاشة اللمس بتضيف تأخير بسيط، فقارن نتيجتك بنتيجتك إنت على نفس الجهاز، مش بجهاز تاني.</p>
+<section class="related">
+<h2>جرّب كمان</h2>
+<div class="grid">
+<a class="tile" href="/games/math/"><span class="ico">➗</span><b>تحدي الحساب أونلاين</b><span class="d">سرعة في الحساب.</span></a>
+<a class="tile" href="/games/simon/"><span class="ico">🎵</span><b>تسلسل الألوان أونلاين</b><span class="d">ذاكرة وتركيز.</span></a>
+</div>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<span>© ٢٠٢٦ لعبنا — ألعاب عربية من صنعنا.</span>
+<span><a href="/games/all/">الألعاب</a> · <a href="/games/leaderboard/">الترتيب</a> · <a href="/games/articles/">مقالات</a> · <a href="/games/about/">عن الموقع</a> · <a href="/games/privacy/">الخصوصية</a> · <a href="/games/contact/">تواصل</a></span>
+</div></footer>
+<script src="/games/assets/app.js"></script>
+<script src="/games/assets/leaderboard.js"></script>
+<script src="/games/assets/share.js"></script>
+<script>
+(function(){
+  var pad = document.getElementById('pad'), msg = document.getElementById('msg'), roundEl = document.getElementById('round'),
+      lastEl = document.getElementById('last'), avgEl = document.getElementById('avg'), bestEl = document.getElementById('best'),
+      resetBtn = document.getElementById('reset');
+  var state = 'idle', goAt = 0, timer = null, results = [], MAX = 5;
+  var ar = function(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
+  function paint(){
+    roundEl.textContent = ar(results.length) + '/' + ar(MAX);
+    var best = Laabna.best('reaction');
+    bestEl.textContent = best ? (ar(best) + ' ms') : '—';
+    if (results.length) {
+      lastEl.textContent = ar(results[results.length-1]) + ' ms';
+      var sum = results.reduce(function(a,b){ return a+b; }, 0);
+      avgEl.textContent = ar(Math.round(sum / results.length)) + ' ms';
+    }
+  }
+  function setIdle(){
+    state = 'idle'; clearTimeout(timer);
+    pad.className = '';
+    pad.innerHTML = '<span><span class="big">👆</span>' + (results.length >= MAX ? 'خلصت الخمس محاولات — دوس تاني' : 'دوس عشان تبدأ المحاولة') + '</span>';
+  }
+  function arm(){
+    if (results.length >= MAX) { results = []; paint(); }
+    state = 'wait'; msg.textContent = ''; msg.className = 'msg';
+    pad.className = 'wait';
+    pad.innerHTML = '<span><span class="big">🛑</span>استنى الأخضر…</span>';
+    timer = setTimeout(function(){
+      state = 'go'; goAt = performance.now();
+      pad.className = 'go';
+      pad.innerHTML = '<span><span class="big">🟢</span>دوس!</span>';
+    }, 900 + Math.random() * 2200);
+  }
+  function tap(){
+    if (state === 'idle') { arm(); return; }
+    if (state === 'wait') {
+      clearTimeout(timer); state = 'idle'; Laabna.vibrate(40);
+      pad.className = 'early';
+      pad.innerHTML = '<span><span class="big">🙈</span>بدري! استنى لحد ما يبقى أخضر.</span>';
+      msg.className = 'msg lose'; msg.textContent = 'المحاولة دي محسبتش. دوس تاني.';
+      setTimeout(setIdle, 1200);
+      return;
+    }
+    if (state === 'go') {
+      var ms = Math.round(performance.now() - goAt);
+      state = 'idle';
+      results.push(ms);
+      if (results.length >= MAX) {
+        var bestMs = Math.min.apply(null, results);
+        if (Laabna.lb) Laabna.lb.offer('reaction', bestMs);
+        if (Laabna.share) Laabna.share.round('reaction', bestMs);
+      }
+      var isBest = Laabna.saveBest('reaction', ms);
+      paint();
+      pad.className = '';
+      pad.innerHTML = '<span><span class="big">⏱️</span>' + ar(ms) + ' ms</span>';
+      msg.className = 'msg ' + (isBest ? 'win' : '');
+      msg.textContent = isBest ? 'دي أسرع نتيجة ليك لحد دلوقتي.' : (results.length >= MAX ? 'خلصت الخمس محاولات. دوس «من الأول» لو عايز تكرر.' : 'دوس عشان المحاولة اللي بعدها.');
+      if (results.length >= MAX) { setTimeout(setIdle, 900); } else { setTimeout(setIdle, 900); }
+    }
+  }
+  pad.addEventListener('click', tap);
+  pad.addEventListener('keydown', function(e){ if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); tap(); } });
+  resetBtn.addEventListener('click', function(){ results = []; lastEl.textContent = '—'; avgEl.textContent = '—'; msg.textContent = ''; msg.className = 'msg'; paint(); setIdle(); });
+  paint(); setIdle();
+})();
+</script>
+<script src="/games/assets/pwa.js"></script>
 </body>
 </html>

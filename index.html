@@ -3,30 +3,100 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>لعبنا — الموقع الرسمي بقى laabna.pages.dev</title>
-<link rel="canonical" href="https://laabna.pages.dev/">
-<meta http-equiv="refresh" content="0; url=https://laabna.pages.dev/">
+<title>لعبنا — ألعاب عربية مجانية تلعبها من المتصفح</title>
+<meta name="description" content="لعبنا بوابة ألعاب عربية أصلية، من صنعنا، تلعبها من المتصفح على الموبايل من غير تحميل ولا تسجيل. إحدى عشر لعبة بسيطة بالعربي: ذاكرة، كلمات، حساب، سرعة، وكلاسيكيات.">
+<link rel="canonical" href="https://islamx12.github.io/games/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="لعبنا">
 <meta property="og:title" content="لعبنا — ألعاب عربية مجانية من المتصفح">
-<meta property="og:url" content="https://laabna.pages.dev/">
-<link rel="icon" href="https://laabna.pages.dev/favicon.svg" type="image/svg+xml">
-<script>
-(function () {
-  var target = "https://laabna.pages.dev/" + location.search + location.hash;
-  try {
-    if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
-      navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); });
-    }
-    if (window.caches && caches.keys) {
-      caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); });
-    }
-  } catch (e) {}
-  location.replace(target);
-})();
-</script>
+<meta property="og:description" content="إحدى عشر لعبة عربية أصلية، من غير تحميل ولا تسجيل. افتح والعب.">
+<meta property="og:url" content="https://islamx12.github.io/games/">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:image" content="https://islamx12.github.io/games/assets/og-image.png">
+<meta property="og:image:secure_url" content="https://islamx12.github.io/games/assets/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="لعبنا: إحدى عشر لعبة عربية تلعبها من المتصفح">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://islamx12.github.io/games/assets/og-image.png">
+<link rel="icon" href="/games/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/games/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"لعبنا","url":"https://islamx12.github.io/games/","inLanguage":"ar","description":"بوابة ألعاب عربية أصلية تلعبها من المتصفح من غير تحميل."}</script>
+<script defer src="/games/assets/ga.js"></script>
 </head>
 <body>
-<p>الموقع بقى على <a href="https://laabna.pages.dev/">laabna.pages.dev/</a>. لو مش اتنقلت لوحدك، دوس على اللينك.</p>
+<header class="site"><div class="wrap">
+<a class="logo" href="/games/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#12705c"/><circle cx="22" cy="22" r="7" fill="#f2a33c"/><circle cx="42" cy="22" r="7" fill="#fff" opacity=".9"/><circle cx="22" cy="42" r="7" fill="#fff" opacity=".9"/><circle cx="42" cy="42" r="7" fill="#f2a33c"/></svg><span>لعبنا</span></a>
+<nav class="main"><a href="/games/all/">الألعاب</a><a href="/games/leaderboard/">الترتيب</a><a href="/games/articles/">مقالات</a><a href="/games/about/">عن الموقع</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<h1>ألعاب عربية من صنعنا، تلعبها من المتصفح</h1>
+<p>إحدى عشر لعبة بسيطة بالعربي، مكتوبة من الصفر. من غير تحميل، ومن غير ما تسيب رقمك. افتح الصفحة والعب على الموبايل في ثانية.</p>
+<div class="row"><a class="btn" href="#games">اختار لعبة</a><a class="btn ghost" href="/games/articles/best-10-games/" style="background:#fff;color:#0d5646">إيه ألعب الأول؟</a></div>
+</section>
+
+<section class="card" id="dailyCard">
+<h2>تحدي النهارده</h2>
+<p>جولة واحدة كل يوم، نفس الأسئلة لكل الناس. لو خلصتها النهارده، ارجع بكرة وكمّل السلسلة.</p>
+<div class="row">
+<a class="btn" href="/games/math/?daily=1">تحدي الحساب — ٢٠ سؤال</a>
+<a class="btn ghost" href="/games/flag/?daily=1">خمن العلم — ١٠ أعلام</a>
+</div>
+<p class="note" id="dailyLine" style="margin:12px 0 0">بيتحمّل…</p>
+</section>
+
+<h2 id="games">الألعاب</h2>
+<div class="grid">
+<a class="tile" href="/games/ludo/"><span class="ico">🎲</span><b>لودو أونلاين</b><span class="d">أربع قطع، زهر، وأول واحد يوصّل قطعه للبيت.</span></a>
+<a class="tile" href="/games/memory/"><span class="ico">🃏</span><b>لعبة الذاكرة أونلاين</b><span class="d">اقلب البطاقات ووصّل كل شكل بتوأمه بأقل محاولات.</span></a>
+<a class="tile" href="/games/flag/"><span class="ico">🌍</span><b>خمن العلم أونلاين</b><span class="d">شوف العلم واختار اسم البلد.</span></a>
+<a class="tile" href="/games/rps/"><span class="ico">✊</span><b>حجر ورقة مقص أونلاين</b><span class="d">الكلاسيكية ضد الكمبيوتر. أول واحد يجيب ٥ نقاط.</span></a>
+<a class="tile" href="/games/math/"><span class="ico">➗</span><b>تحدي الحساب أونلاين</b><span class="d">حلّ أكبر عدد من العمليات في ٦٠ ثانية.</span></a>
+<a class="tile" href="/games/snake/"><span class="ico">🐍</span><b>الثعبان أونلاين</b><span class="d">كل التفاح وطوّل الثعبان من غير ما تلمس نفسك.</span></a>
+<a class="tile" href="/games/reaction/"><span class="ico">⚡</span><b>سرعة الرد أونلاين</b><span class="d">دوس أول ما الشاشة تبقى خضرا. قيس سرعتك.</span></a>
+<a class="tile" href="/games/simon/"><span class="ico">🎵</span><b>تسلسل الألوان أونلاين</b><span class="d">افتكر ترتيب الألوان وكرّره. كل جولة خطوة زيادة.</span></a>
+<a class="tile" href="/games/anagram/"><span class="ico">🔀</span><b>فكّ الكلمة أونلاين</b><span class="d">حروف مبعترة. رتّبها كلمة صح قبل الوقت.</span></a>
+<a class="tile" href="/games/puzzle/"><span class="ico">🔢</span><b>لغز الترتيب أونلاين</b><span class="d">حرّك المربعات ورتّب الأرقام من ١ لـ ٨.</span></a>
+<a class="tile" href="/games/breakout/"><span class="ico">🧱</span><b>الطوب أونلاين</b><span class="d">كسّر كل الطوب بالكرة من غير ما الكورة تقع.</span></a>
+</div>
+
+<h2>مقالات</h2>
+<div class="grid">
+<a class="tile" href="/games/articles/best-10-games/"><span class="ico">📋</span><b>إيه ألعب الأول؟</b><span class="d">دليل سريع للألعاب العشرة ووقت كل واحدة.</span></a>
+<a class="tile" href="/games/articles/why-arabic-games/"><span class="ico">🧭</span><b>ليه الألعاب العربية نادرة؟</b><span class="d">حكاية سوق المتصفح العربي، وإحنا بنعمل إيه مختلف.</span></a>
+<a class="tile" href="/games/articles/play-10-minutes/"><span class="ico">⏱️</span><b>١٠ دقايق من غير ما تسحبك الساعة</b><span class="d">إزاي تلعب شوية وتقوم، من غير ما تلعب ساعة.</span></a>
+</div>
+
+<h2>إيه اللي يميّز لعبنا؟</h2>
+<p>كل لعبة هنا مكتوبة عندنا، مش كتالوج ألعاب منقولة من موقع تاني. ده معناه حاجتين: اللعبة بتفضل موجودة ومش هتتشال فجأة، والنصوص والشروحات كلها بالعربي المصري اللي بنتكلمه.</p>
+<ul>
+<li><b>كل الألعاب من غير حساب:</b> مفيش إيميل ومفيش تسجيل في أي لعبة. الحاجة الوحيدة اللي محتاجة حساب هي غرف <a href="/games/ludo/online/">لودو أونلاين</a> — ودي اسم مستعار وباسورد بس، من غير إيميل ولا رقم.</li>
+<li><b>خفيفة:</b> كل لعبة صفحة واحدة بتفتح في ثانية على نت ضعيف.</li>
+<li><b>موبايل أولًا:</b> كل الأزرار في متناول صوابعك، واللعبة بتشتغل باللمس والكيبورد.</li>
+<li><b>أرقامك عندك:</b> أفضل نتيجة بتتسجل في متصفحك إنت. ولو حبيت، اكتب اسمك بعد الجولة ويبان ترتيبك في <a href="/games/leaderboard/">لوحة الترتيب</a>.</li>
+</ul>
+
+<h2>أسئلة متكررة</h2>
+<h3>محتاج أنزّل حاجة؟</h3>
+<p>لا. الألعاب كلها شغالة جوه المتصفح، على الموبايل أو اللابتوب.</p>
+<h3>اللعب بفلوس؟</h3>
+<p>لا. كل الألعاب مجانية بالكامل، ومفيش نسخة مدفوعة.</p>
+<h3>بتسجلوا بياناتي؟</h3>
+<p>كل الألعاب بتتلعب من غير حساب ولا إيميل. أفضل نتيجة محفوظة في متصفحك إنت، ولو مسحت بيانات المتصفح بتروح معاها. اللي بيتحفظ على السيرفر: الاسم اللي بتكتبه بنفسك في لوحة الترتيب (وبيبان لكل الناس)، وحساب غرف لودو أونلاين لو عملته (اسم مستعار وباسورد، من غير إيميل). وبنستخدم إحصاءات Google مجمّعة عشان نعرف كام واحد بيدخل. التفاصيل في <a href="/games/privacy/">سياسة الخصوصية</a>.</p>
+<h3>عايز لعبة معيّنة؟</h3>
+<p>ابعت الاقتراح من <a href="/games/contact/">صفحة التواصل</a>. الألعاب الجديدة بتتضاف على حسب اللي الناس بتطلبه.</p>
+</main>
+<footer class="site"><div class="wrap">
+<span>© ٢٠٢٦ لعبنا — ألعاب عربية من صنعنا.</span>
+<span><a href="/games/all/">الألعاب</a> · <a href="/games/leaderboard/">الترتيب</a> · <a href="/games/articles/">مقالات</a> · <a href="/games/about/">عن الموقع</a> · <a href="/games/privacy/">الخصوصية</a> · <a href="/games/contact/">تواصل</a></span>
+</div></footer>
+<script src="/games/assets/app.js"></script>
+<script src="/games/assets/daily.js"></script>
+<script src="/games/assets/pwa.js"></script>
 </body>
 </html>

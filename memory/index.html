@@ -3,30 +3,132 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>لعبنا — الموقع الرسمي بقى laabna.pages.dev</title>
-<link rel="canonical" href="https://laabna.pages.dev/memory/">
-<meta http-equiv="refresh" content="0; url=https://laabna.pages.dev/memory/">
+<title>لعبة الذاكرة أونلاين — وصّل البطاقات المتشابهة | لعبنا</title>
+<meta name="description" content="لعبة الذاكرة أونلاين: ١٦ بطاقة، ٨ أزواج. اقلب بطاقتين ووصّل كل شكل بتوأمه في أقل عدد محاولات وأسرع وقت. تلعبها من المتصفح من غير تحميل.">
+<link rel="canonical" href="https://islamx12.github.io/games/memory/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="لعبنا">
-<meta property="og:title" content="لعبنا — ألعاب عربية مجانية من المتصفح">
-<meta property="og:url" content="https://laabna.pages.dev/memory/">
-<link rel="icon" href="https://laabna.pages.dev/favicon.svg" type="image/svg+xml">
-<script>
-(function () {
-  var target = "https://laabna.pages.dev/memory/" + location.search + location.hash;
-  try {
-    if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
-      navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); });
-    }
-    if (window.caches && caches.keys) {
-      caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); });
-    }
-  } catch (e) {}
-  location.replace(target);
-})();
-</script>
+<meta property="og:title" content="لعبة الذاكرة أونلاين — لعبنا">
+<meta property="og:description" content="اقلب البطاقات ووصّل كل شكل بتوأمه في أقل محاولات.">
+<meta property="og:url" content="https://islamx12.github.io/games/memory/">
+<link rel="icon" href="/games/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/games/assets/style.css">
+<style>
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:420px}
+.mem button{aspect-ratio:1;border:1px solid var(--line);background:var(--bg);border-radius:14px;font-size:30px;line-height:1;cursor:pointer;color:transparent;transition:transform .12s,background .15s;font-family:inherit}
+.mem button.up{background:var(--card);color:var(--ink)}
+.mem button.done{background:#d9f2e8;border-color:#9fd8c4;color:var(--ink);cursor:default}
+@media (prefers-color-scheme:dark){.mem button.done{background:#1d3b32;border-color:#2f6b58}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"لعبة الذاكرة أونلاين","url":"https://islamx12.github.io/games/memory/","inLanguage":"ar","applicationCategory":"Game","gamePlatform":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}</script>
+<script defer src="/games/assets/ga.js"></script>
 </head>
 <body>
-<p>الموقع بقى على <a href="https://laabna.pages.dev/memory/">laabna.pages.dev/memory/</a>. لو مش اتنقلت لوحدك، دوس على اللينك.</p>
+<header class="site"><div class="wrap">
+<a class="logo" href="/games/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#12705c"/><circle cx="22" cy="22" r="7" fill="#f2a33c"/><circle cx="42" cy="22" r="7" fill="#fff" opacity=".9"/><circle cx="22" cy="42" r="7" fill="#fff" opacity=".9"/><circle cx="42" cy="42" r="7" fill="#f2a33c"/></svg><span>لعبنا</span></a>
+<nav class="main"><a href="/games/all/">الألعاب</a><a href="/games/leaderboard/">الترتيب</a><a href="/games/articles/">مقالات</a><a href="/games/about/">عن الموقع</a></nav>
+</div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="/games/">الرئيسية</a> / <a href="/games/all/">الألعاب</a> / الذاكرة</nav>
+<h1>لعبة الذاكرة أونلاين</h1>
+<p class="lead">اقلب بطاقتين في المرة. لو الشكلين زي بعض بيفضلوا مكشوفين، ولو مختلفين بيرجعوا مقفولين. الهدف تفتكر مكان كل شكل وتخلص كل الأزواج بأقل محاولات.</p>
+<section class="card">
+<div class="stats"><span>المحاولات: <b id="moves">٠</b></span><span>الزمن: <b id="time">٠:٠٠</b></span><span>أفضل نتيجة: <b id="best">—</b></span></div>
+<div class="mem" id="board" aria-label="لوحة لعبة الذاكرة"></div>
+<div class="row" style="margin-top:14px"><button class="btn ghost" id="restart" type="button">لعبة جديدة</button></div>
+<div class="msg" id="msg" role="status" aria-live="polite"></div>
+</section>
+<section class="card" data-lb="memory">
+<h2>لوحة الترتيب</h2>
+<p class="lb-sub">أقل عدد محاولات توصل لكل البطاقات.</p>
+<div class="lb-body"><p class="lb-empty">بيتحمّل…</p></div>
+<p class="lb-fine">الاسم بيتحفظ على سيرفر ويظهر لكل اللاعبين. من غير تسجيل ولا إيميل ولا تتبّع.</p>
+</section>
+<h2>طريقة اللعب</h2>
+<ol>
+<li>دوس على أي بطاقة عشان تنقلب وتشوف الشكل اللي تحتها.</li>
+<li>دوس على بطاقة تانية. لو الشكلين نفس الحاجة، البطاقتين بيفضلوا مكشوفين.</li>
+<li>لو مختلفين، بيقفلوا تاني بعد نص ثانية. ركّز في المكان.</li>
+<li>اللعبة بتخلص لما كل الأزواج تتفتح. الأفضلية للي يخلص بأقل عدد محاولات.</li>
+</ol>
+<h2>نصيحة تفرق فعلاً</h2>
+<p>متحاولش تفتكر البطاقة لوحدها، افتكر مكانها. أول ما تقلب بطاقة، قول لنفسك «ده التفاح اللي فوق شمال». الحاجة اللي بتتربط بمكان بتثبت في الدماغ أسرع من الحاجة اللي بتتربط بشكل.</p>
+<p>لو الأرقام عندك مهمة، سجّل نتيجتك: أفضل نتيجة بتتحفظ في متصفحك إنت، ومش بتترفع لأي مكان.</p>
+<section class="related">
+<h2>جرّب كمان</h2>
+<div class="grid">
+<a class="tile" href="/games/simon/"><span class="ico">🎵</span><b>تسلسل الألوان أونلاين</b><span class="d">ذاكرة سمعية وبصرية.</span></a>
+<a class="tile" href="/games/anagram/"><span class="ico">🔀</span><b>فكّ الكلمة أونلاين</b><span class="d">حروف مبعترة.</span></a>
+<a class="tile" href="/games/puzzle/"><span class="ico">🔢</span><b>لغز الترتيب أونلاين</b><span class="d">رتّب ١–٨.</span></a>
+</div>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<span>© ٢٠٢٦ لعبنا — ألعاب عربية من صنعنا.</span>
+<span><a href="/games/all/">الألعاب</a> · <a href="/games/leaderboard/">الترتيب</a> · <a href="/games/articles/">مقالات</a> · <a href="/games/about/">عن الموقع</a> · <a href="/games/privacy/">الخصوصية</a> · <a href="/games/contact/">تواصل</a></span>
+</div></footer>
+<script src="/games/assets/app.js"></script>
+<script src="/games/assets/leaderboard.js"></script>
+<script src="/games/assets/share.js"></script>
+<script>
+(function(){
+  var ICONS = ['🍎','🚗','🌙','⚽','🦁','🌸','🚀','🐟'];
+  var board = document.getElementById('board'), movesEl = document.getElementById('moves'),
+      timeEl = document.getElementById('time'), bestEl = document.getElementById('best'), msgEl = document.getElementById('msg');
+  var deck = [], first = null, second = null, lock = false, moves = 0, matched = 0, timer = null, seconds = 0, started = false;
+  var ar = function(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
+  function fmt(s){ return ar(Math.floor(s/60)) + ':' + ar(('0' + (s%60)).slice(-2)); }
+  function showBest(){ var b = Laabna.best('memory'); bestEl.textContent = b ? (ar(b) + ' محاولة') : '—'; }
+  function startTimer(){ if (started) return; started = true; timer = setInterval(function(){ seconds++; timeEl.textContent = fmt(seconds); }, 1000); }
+  function reset(){
+    clearInterval(timer); timer = null; started = false; seconds = 0; moves = 0; matched = 0; first = second = null; lock = false;
+    movesEl.textContent = ar(0); timeEl.textContent = '٠:٠٠'; msgEl.textContent = ''; msgEl.className = 'msg';
+    deck = Laabna.shuffle(ICONS.concat(ICONS));
+    board.innerHTML = '';
+    deck.forEach(function(icon, i){
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = icon; b.setAttribute('aria-label', 'بطاقة مقفولة');
+      b.addEventListener('click', function(){ flip(b, icon); });
+      board.appendChild(b);
+    });
+    showBest();
+  }
+  function flip(btn, icon){
+    if (lock || btn.classList.contains('up') || btn.classList.contains('done')) return;
+    startTimer();
+    btn.classList.add('up'); btn.textContent = icon; btn.setAttribute('aria-label', icon);
+    if (!first) { first = {btn: btn, icon: icon}; return; }
+    second = {btn: btn, icon: icon}; moves++; movesEl.textContent = ar(moves);
+    if (first.icon === second.icon) {
+      first.btn.classList.add('done'); second.btn.classList.add('done');
+      matched += 2; Laabna.vibrate(12);
+      first = second = null;
+      if (matched === deck.length) win();
+    } else {
+      lock = true;
+      var a = first, b2 = second;
+      setTimeout(function(){
+        a.btn.classList.remove('up'); a.btn.textContent = a.icon; a.btn.setAttribute('aria-label','بطاقة مقفولة');
+        b2.btn.classList.remove('up'); b2.btn.textContent = b2.icon; b2.btn.setAttribute('aria-label','بطاقة مقفولة');
+        first = second = null; lock = false;
+      }, 650);
+    }
+  }
+  function win(){
+    clearInterval(timer);
+    var record = Laabna.saveBest('memory', moves) || !Laabna.best('memory');
+    if (Laabna.lb) Laabna.lb.offer('memory', moves);
+    if (Laabna.share) Laabna.share.round('memory', moves);
+    msgEl.className = 'msg win';
+    msgEl.textContent = 'خلصتها في ' + ar(moves) + ' محاولة و' + fmt(seconds) + '. ' + (record ? 'دي أحسن نتيجة ليك!' : 'أفضل نتيجة عندك: ' + ar(Laabna.best('memory')) + ' محاولة.');
+    showBest();
+  }
+  document.getElementById('restart').addEventListener('click', reset);
+  reset();
+})();
+</script>
+<script src="/games/assets/pwa.js"></script>
 </body>
 </html>

@@ -3,30 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>لعبنا — الموقع الرسمي بقى laabna.pages.dev</title>
-<link rel="canonical" href="https://laabna.pages.dev/all/">
-<meta http-equiv="refresh" content="0; url=https://laabna.pages.dev/all/">
+<title>كل الألعاب — لعبنا</title>
+<meta name="description" content="كل ألعاب لعبنا في صفحة واحدة: ذاكرة، كلمات، حساب، ثعبان، سرعة، تسلسل ألوان، فكّ كلمة، لغز ترتيب، والطوب. ألعاب عربية مجانية من المتصفح.">
+<link rel="canonical" href="https://islamx12.github.io/games/all/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="لعبنا">
-<meta property="og:title" content="لعبنا — ألعاب عربية مجانية من المتصفح">
-<meta property="og:url" content="https://laabna.pages.dev/all/">
-<link rel="icon" href="https://laabna.pages.dev/favicon.svg" type="image/svg+xml">
-<script>
-(function () {
-  var target = "https://laabna.pages.dev/all/" + location.search + location.hash;
-  try {
-    if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
-      navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); });
-    }
-    if (window.caches && caches.keys) {
-      caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); });
-    }
-  } catch (e) {}
-  location.replace(target);
-})();
-</script>
+<meta property="og:title" content="كل الألعاب — لعبنا">
+<meta property="og:description" content="إحدى عشر لعبة عربية مجانية تلعبها من المتصفح من غير تحميل.">
+<meta property="og:url" content="https://islamx12.github.io/games/all/">
+<link rel="icon" href="/games/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/games/assets/style.css">
+<script defer src="/games/assets/ga.js"></script>
 </head>
 <body>
-<p>الموقع بقى على <a href="https://laabna.pages.dev/all/">laabna.pages.dev/all/</a>. لو مش اتنقلت لوحدك، دوس على اللينك.</p>
+<header class="site"><div class="wrap">
+<a class="logo" href="/games/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#12705c"/><circle cx="22" cy="22" r="7" fill="#f2a33c"/><circle cx="42" cy="22" r="7" fill="#fff" opacity=".9"/><circle cx="22" cy="42" r="7" fill="#fff" opacity=".9"/><circle cx="42" cy="42" r="7" fill="#f2a33c"/></svg><span>لعبنا</span></a>
+<nav class="main"><a href="/games/all/">الألعاب</a><a href="/games/leaderboard/">الترتيب</a><a href="/games/articles/">مقالات</a><a href="/games/about/">عن الموقع</a></nav>
+</div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="/games/">الرئيسية</a> / الألعاب</nav>
+<h1>كل الألعاب</h1>
+<p class="lead">إحدى عشر لعبة، كل واحدة صفحة واحدة. مفيش تحميل، وكل الألعاب بتتلعب من غير حساب. غرف لودو أونلاين بس هي اللي محتاجة حساب باسم مستعار.</p>
+<div class="grid">
+<a class="tile" href="/games/ludo/"><span class="ico">🎲</span><b>لودو أونلاين</b><span class="d">ضد الكمبيوتر أو مع أصحابك.</span></a>
+<a class="tile" href="/games/memory/"><span class="ico">🃏</span><b>لعبة الذاكرة أونلاين</b><span class="d">وصّل كل شكل بتوأمه.</span></a>
+<a class="tile" href="/games/flag/"><span class="ico">🌍</span><b>خمن العلم أونلاين</b><span class="d">علم و٤ اختيارات.</span></a>
+<a class="tile" href="/games/rps/"><span class="ico">✊</span><b>حجر ورقة مقص أونلاين</b><span class="d">لحد ٥ نقاط.</span></a>
+<a class="tile" href="/games/math/"><span class="ico">➗</span><b>تحدي الحساب أونلاين</b><span class="d">٦٠ ثانية حساب سريع.</span></a>
+<a class="tile" href="/games/snake/"><span class="ico">🐍</span><b>الثعبان أونلاين</b><span class="d">كل وطوّل من غير ما تخبط.</span></a>
+<a class="tile" href="/games/reaction/"><span class="ico">⚡</span><b>سرعة الرد أونلاين</b><span class="d">قيس سرعة صوابعك.</span></a>
+<a class="tile" href="/games/simon/"><span class="ico">🎵</span><b>تسلسل الألوان أونلاين</b><span class="d">افتكر وكرّر.</span></a>
+<a class="tile" href="/games/anagram/"><span class="ico">🔀</span><b>فكّ الكلمة أونلاين</b><span class="d">رتّب الحروف المبعترة.</span></a>
+<a class="tile" href="/games/puzzle/"><span class="ico">🔢</span><b>لغز الترتيب أونلاين</b><span class="d">رتّب الأرقام ١–٨.</span></a>
+<a class="tile" href="/games/breakout/"><span class="ico">🧱</span><b>الطوب أونلاين</b><span class="d">كسّر الطوب بالكرة.</span></a>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+<span>© ٢٠٢٦ لعبنا — ألعاب عربية من صنعنا.</span>
+<span><a href="/games/all/">الألعاب</a> · <a href="/games/leaderboard/">الترتيب</a> · <a href="/games/articles/">مقالات</a> · <a href="/games/about/">عن الموقع</a> · <a href="/games/privacy/">الخصوصية</a> · <a href="/games/contact/">تواصل</a></span>
+</div></footer>
+<script src="/games/assets/app.js"></script>
+<script src="/games/assets/pwa.js"></script>
 </body>
 </html>

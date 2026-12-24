@@ -3,30 +3,184 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>لعبنا — الموقع الرسمي بقى laabna.pages.dev</title>
-<link rel="canonical" href="https://laabna.pages.dev/snake/">
-<meta http-equiv="refresh" content="0; url=https://laabna.pages.dev/snake/">
+<title>لعبة الثعبان أونلاين — كل وطوّل من غير ما تخبط | لعبنا</title>
+<meta name="description" content="لعبة الثعبان أونلاين: كل التفاح وطوّل الثعبان، وخد بالك من الحيطة ومن نفسك. تشتغل باللمس والسحب على الموبايل وبالأسهم على الكيبورد.">
+<link rel="canonical" href="https://islamx12.github.io/games/snake/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="لعبنا">
-<meta property="og:title" content="لعبنا — ألعاب عربية مجانية من المتصفح">
-<meta property="og:url" content="https://laabna.pages.dev/snake/">
-<link rel="icon" href="https://laabna.pages.dev/favicon.svg" type="image/svg+xml">
-<script>
-(function () {
-  var target = "https://laabna.pages.dev/snake/" + location.search + location.hash;
-  try {
-    if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
-      navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); });
-    }
-    if (window.caches && caches.keys) {
-      caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); });
-    }
-  } catch (e) {}
-  location.replace(target);
-})();
-</script>
+<meta property="og:title" content="لعبة الثعبان أونلاين — لعبنا">
+<meta property="og:description" content="كل التفاح وطوّل من غير ما تخبط.">
+<meta property="og:url" content="https://islamx12.github.io/games/snake/">
+<link rel="icon" href="/games/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/games/assets/style.css">
+<style>
+.stage{position:relative;max-width:420px;margin:0 auto}
+canvas{width:100%;height:auto;display:block;border-radius:16px;background:#0b2b23;touch-action:none}
+.dpad{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(3,52px);gap:6px;justify-content:center;margin:12px auto 0;direction:ltr}
+.dpad button{font:inherit;font-size:20px;font-weight:800;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;cursor:pointer}
+.dpad .up{grid-column:2;grid-row:1}.dpad .left{grid-column:1;grid-row:2}.dpad .right{grid-column:3;grid-row:2}.dpad .down{grid-column:2;grid-row:3}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"لعبة الثعبان أونلاين","url":"https://islamx12.github.io/games/snake/","inLanguage":"ar","applicationCategory":"Game","gamePlatform":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}</script>
+<script defer src="/games/assets/ga.js"></script>
 </head>
 <body>
-<p>الموقع بقى على <a href="https://laabna.pages.dev/snake/">laabna.pages.dev/snake/</a>. لو مش اتنقلت لوحدك، دوس على اللينك.</p>
+<header class="site"><div class="wrap">
+<a class="logo" href="/games/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#12705c"/><circle cx="22" cy="22" r="7" fill="#f2a33c"/><circle cx="42" cy="22" r="7" fill="#fff" opacity=".9"/><circle cx="22" cy="42" r="7" fill="#fff" opacity=".9"/><circle cx="42" cy="42" r="7" fill="#f2a33c"/></svg><span>لعبنا</span></a>
+<nav class="main"><a href="/games/all/">الألعاب</a><a href="/games/leaderboard/">الترتيب</a><a href="/games/articles/">مقالات</a><a href="/games/about/">عن الموقع</a></nav>
+</div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="/games/">الرئيسية</a> / <a href="/games/all/">الألعاب</a> / الثعبان</nav>
+<h1>الثعبان أونلاين</h1>
+<p class="lead">كل تفاحة بتطوّل الثعبان خطوة وبتزوّد سرعته شوية. أول ما تخبط في الحيطة أو في نفسك، اللعبة بتخلص.</p>
+<section class="card">
+<div class="stats"><span>التفاح: <b id="score">٠</b></span><span>أفضل نتيجة: <b id="best">—</b></span></div>
+<div class="stage"><canvas id="cv" width="400" height="400" aria-label="ملعب لعبة الثعبان"></canvas></div>
+<div class="dpad">
+<button class="up" type="button" data-dir="up" aria-label="فوق">▲</button>
+<button class="left" type="button" data-dir="left" aria-label="شمال">◀</button>
+<button class="right" type="button" data-dir="right" aria-label="يمين">▶</button>
+<button class="down" type="button" data-dir="down" aria-label="تحت">▼</button>
+</div>
+<div class="msg" id="msg" role="status" aria-live="polite"></div>
+<div class="row" style="margin-top:10px;justify-content:center"><button class="btn" id="start" type="button">ابدأ</button></div>
+</section>
+<section class="card" data-lb="snake">
+<h2>لوحة الترتيب</h2>
+<p class="lb-sub">أكبر عدد تفاح في الجولة.</p>
+<div class="lb-body"><p class="lb-empty">بيتحمّل…</p></div>
+<p class="lb-fine">الاسم بيتحفظ على سيرفر ويظهر لكل اللاعبين. من غير تسجيل ولا إيميل ولا تتبّع.</p>
+</section>
+<h2>طريقة اللعب</h2>
+<ol>
+<li>دوس «ابدأ». الثعبان بيمشي لوحده في اتجاه واحد.</li>
+<li>غيّر الاتجاه بالسحب على الشاشة، أو بالأسهم اللي تحت، أو بمفاتيح الأسهم على الكيبورد.</li>
+<li>كل تفاحة بتزود نقطة وبتطوّل الثعبان. الخبطة في الحيطة أو في جسمك بتنتهي اللعبة.</li>
+</ol>
+<h2>نصيحة</h2>
+<p>متحاولش تلحق التفاحة، خليك ماشي في مسار نضيف واسيب التفاحة تجيلك. أول ما الثعبان يطول، خد المساحة على شكل مربعات متداخلة مش خطوط مستقيمة، لأن الخط المستقيم بيسد على نفسك الطريق.</p>
+<section class="related">
+<h2>جرّب كمان</h2>
+<div class="grid">
+<a class="tile" href="/games/breakout/"><span class="ico">🧱</span><b>الطوب أونلاين</b><span class="d">كسّر الطوب بالكرة.</span></a>
+<a class="tile" href="/games/reaction/"><span class="ico">⚡</span><b>سرعة الرد أونلاين</b><span class="d">قيس سرعتك.</span></a>
+</div>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<span>© ٢٠٢٦ لعبنا — ألعاب عربية من صنعنا.</span>
+<span><a href="/games/all/">الألعاب</a> · <a href="/games/leaderboard/">الترتيب</a> · <a href="/games/articles/">مقالات</a> · <a href="/games/about/">عن الموقع</a> · <a href="/games/privacy/">الخصوصية</a> · <a href="/games/contact/">تواصل</a></span>
+</div></footer>
+<script src="/games/assets/app.js"></script>
+<script src="/games/assets/leaderboard.js"></script>
+<script src="/games/assets/share.js"></script>
+<script>
+(function(){
+  var cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+  var CELL = 20, COLS = 20, ROWS = 20;
+  var scoreEl = document.getElementById('score'), bestEl = document.getElementById('best'), msg = document.getElementById('msg'),
+      startBtn = document.getElementById('start');
+  var snake, dir, nextDir, apple, score, alive = false, speed = 150, lastMove = 0, raf = null;
+  var ar = function(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
+  function showBest(){ var b = Laabna.best('snake'); bestEl.textContent = b ? ar(b) : '—'; }
+  function reset(){
+    snake = [{x:10,y:10},{x:9,y:10},{x:8,y:10}];
+    dir = {x:1,y:0}; nextDir = {x:1,y:0};
+    score = 0; scoreEl.textContent = '٠'; speed = 150; alive = true;
+    msg.textContent = ''; msg.className = 'msg';
+    placeApple(); draw();
+  }
+  function placeApple(){
+    var free = [];
+    for (var y = 0; y < ROWS; y++) for (var x = 0; x < COLS; x++) {
+      if (!snake.some(function(s){ return s.x === x && s.y === y; })) free.push({x:x,y:y});
+    }
+    apple = free[Math.floor(Math.random() * free.length)] || {x:0,y:0};
+  }
+  function draw(){
+    ctx.fillStyle = '#0b2b23';
+    ctx.fillRect(0,0,cv.width,cv.height);
+    ctx.strokeStyle = 'rgba(255,255,255,.05)';
+    for (var i = 1; i < COLS; i++) {
+      ctx.beginPath(); ctx.moveTo(i*CELL,0); ctx.lineTo(i*CELL,cv.height); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0,i*CELL); ctx.lineTo(cv.width,i*CELL); ctx.stroke();
+    }
+    ctx.fillStyle = '#f2542d';
+    ctx.beginPath();
+    ctx.arc(apple.x*CELL + CELL/2, apple.y*CELL + CELL/2, CELL/2 - 2, 0, Math.PI*2);
+    ctx.fill();
+    snake.forEach(function(s, i){
+      ctx.fillStyle = i === 0 ? '#4ade80' : '#22c55e';
+      ctx.fillRect(s.x*CELL + 1.5, s.y*CELL + 1.5, CELL - 3, CELL - 3);
+    });
+  }
+  function step(){
+    if (!alive) return;
+    if (nextDir.x !== -dir.x || nextDir.y !== -dir.y) dir = nextDir;
+    var head = {x: snake[0].x + dir.x, y: snake[0].y + dir.y};
+    if (head.x < 0 || head.y < 0 || head.x >= COLS || head.y >= ROWS || snake.some(function(s){ return s.x === head.x && s.y === head.y; })) {
+      return die();
+    }
+    snake.unshift(head);
+    if (head.x === apple.x && head.y === apple.y) {
+      score++; scoreEl.textContent = ar(score); Laabna.vibrate(10);
+      if (speed > 70) speed -= 4;
+      placeApple();
+    } else {
+      snake.pop();
+    }
+    draw();
+  }
+  function loop(ts){
+    if (!alive) return;
+    if (!lastMove) lastMove = ts;
+    if (ts - lastMove >= speed) { lastMove = ts; step(); }
+    if (alive) raf = requestAnimationFrame(loop);
+  }
+  function die(){
+    alive = false; cancelAnimationFrame(raf); raf = null; lastMove = 0;
+    var rec = Laabna.saveBest('snake', score);
+    if (Laabna.lb) Laabna.lb.offer('snake', score);
+    if (Laabna.share) Laabna.share.round('snake', score);
+    msg.className = 'msg lose';
+    msg.textContent = 'خلصت. أكلت ' + ar(score) + ' تفاحة.' + (rec ? ' دي أحسن نتيجة ليك!' : ' أفضل نتيجة عندك ' + ar(Laabna.best('snake')) + '.');
+    startBtn.disabled = false; startBtn.textContent = 'العّب تاني';
+    showBest();
+  }
+  function start(){
+    reset(); startBtn.disabled = true;
+    lastMove = 0; raf = requestAnimationFrame(loop);
+  }
+  function setDir(d){
+    var map = {up:{x:0,y:-1}, down:{x:0,y:1}, left:{x:-1,y:0}, right:{x:1,y:0}};
+    var nd = map[d];
+    if (!nd) return;
+    if (nd.x === -dir.x && nd.y === -dir.y) return;
+    nextDir = nd;
+  }
+  document.querySelectorAll('.dpad button').forEach(function(b){
+    b.addEventListener('click', function(){ setDir(b.getAttribute('data-dir')); });
+  });
+  document.addEventListener('keydown', function(e){
+    var k = {ArrowUp:'up', ArrowDown:'down', ArrowLeft:'left', ArrowRight:'right', w:'up', s:'down', a:'left', d:'right'}[e.key];
+    if (k) { e.preventDefault(); setDir(k); }
+  });
+  var touchStart = null;
+  cv.addEventListener('touchstart', function(e){ var t = e.changedTouches[0]; touchStart = {x:t.clientX, y:t.clientY}; }, {passive:true});
+  cv.addEventListener('touchend', function(e){
+    if (!touchStart) return;
+    var t = e.changedTouches[0], dx = t.clientX - touchStart.x, dy = t.clientY - touchStart.y;
+    if (Math.abs(dx) < 18 && Math.abs(dy) < 18) return;
+    if (Math.abs(dx) > Math.abs(dy)) setDir(dx > 0 ? 'right' : 'left'); else setDir(dy > 0 ? 'down' : 'up');
+    touchStart = null;
+  }, {passive:true});
+  startBtn.addEventListener('click', start);
+  reset(); alive = false; draw();
+  showBest();
+  msg.textContent = 'دوس «ابدأ» عشان الثعبان يمشي.';
+})();
+</script>
+<script src="/games/assets/pwa.js"></script>
 </body>
 </html>

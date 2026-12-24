@@ -3,30 +3,190 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>لعبنا — الموقع الرسمي بقى laabna.pages.dev</title>
-<link rel="canonical" href="https://laabna.pages.dev/breakout/">
-<meta http-equiv="refresh" content="0; url=https://laabna.pages.dev/breakout/">
+<title>لعبة الطوب أونلاين — كسّر كل الطوب بالكرة | لعبنا</title>
+<meta name="description" content="لعبة الطوب أونلاين: حرّك المضرب وخلّي الكرة تكسّر كل الطوب. تلات محاولات ومراحل بتزيد سرعة. تشتغل باللمس على الموبايل وبالكيبورد.">
+<link rel="canonical" href="https://islamx12.github.io/games/breakout/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="لعبنا">
-<meta property="og:title" content="لعبنا — ألعاب عربية مجانية من المتصفح">
-<meta property="og:url" content="https://laabna.pages.dev/breakout/">
-<link rel="icon" href="https://laabna.pages.dev/favicon.svg" type="image/svg+xml">
-<script>
-(function () {
-  var target = "https://laabna.pages.dev/breakout/" + location.search + location.hash;
-  try {
-    if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
-      navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); });
-    }
-    if (window.caches && caches.keys) {
-      caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); });
-    }
-  } catch (e) {}
-  location.replace(target);
-})();
-</script>
+<meta property="og:title" content="لعبة الطوب أونلاين — لعبنا">
+<meta property="og:description" content="كسّر كل الطوب بالكرة من غير ما الكورة تقع.">
+<meta property="og:url" content="https://islamx12.github.io/games/breakout/">
+<link rel="icon" href="/games/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/games/assets/style.css">
+<style>
+canvas{width:100%;height:auto;display:block;border-radius:16px;background:#0b1f2b;touch-action:none;max-width:460px;margin:0 auto}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"لعبة الطوب أونلاين","url":"https://islamx12.github.io/games/breakout/","inLanguage":"ar","applicationCategory":"Game","gamePlatform":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"}}</script>
+<script defer src="/games/assets/ga.js"></script>
 </head>
 <body>
-<p>الموقع بقى على <a href="https://laabna.pages.dev/breakout/">laabna.pages.dev/breakout/</a>. لو مش اتنقلت لوحدك، دوس على اللينك.</p>
+<header class="site"><div class="wrap">
+<a class="logo" href="/games/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#12705c"/><circle cx="22" cy="22" r="7" fill="#f2a33c"/><circle cx="42" cy="22" r="7" fill="#fff" opacity=".9"/><circle cx="22" cy="42" r="7" fill="#fff" opacity=".9"/><circle cx="42" cy="42" r="7" fill="#f2a33c"/></svg><span>لعبنا</span></a>
+<nav class="main"><a href="/games/all/">الألعاب</a><a href="/games/leaderboard/">الترتيب</a><a href="/games/articles/">مقالات</a><a href="/games/about/">عن الموقع</a></nav>
+</div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="/games/">الرئيسية</a> / <a href="/games/all/">الألعاب</a> / الطوب</nav>
+<h1>لعبة الطوب أونلاين</h1>
+<p class="lead">حرّك المضرب بإيدك على الشاشة، وخلّي الكرة تكسّر كل الطوب. كل ما الطوب يخلص، المرحلة اللي بعدها بتبدأ والكرة بتسرع.</p>
+<section class="card">
+<div class="stats"><span>النقاط: <b id="score">٠</b></span><span>المحاولات: <b id="lives">٣</b></span><span>المرحلة: <b id="level">١</b></span><span>أفضل نتيجة: <b id="best">—</b></span></div>
+<canvas id="cv" width="460" height="520" aria-label="ملعب لعبة الطوب"></canvas>
+<div class="msg" id="msg" role="status" aria-live="polite"></div>
+<div class="row" style="margin-top:10px;justify-content:center"><button class="btn" id="start" type="button">ابدأ</button></div>
+</section>
+<section class="card" data-lb="breakout">
+<h2>لوحة الترتيب</h2>
+<p class="lb-sub">أعلى نتيجة في الطوب.</p>
+<div class="lb-body"><p class="lb-empty">بيتحمّل…</p></div>
+<p class="lb-fine">الاسم بيتحفظ على سيرفر ويظهر لكل اللاعبين. من غير تسجيل ولا إيميل ولا تتبّع.</p>
+</section>
+<h2>طريقة اللعب</h2>
+<ol>
+<li>دوس «ابدأ». الكرة بتنزل لوحدها.</li>
+<li>حرّك المضرب بسحب صباعك على الملعب، أو بمفاتيح يمين وشمال على الكيبورد.</li>
+<li>كل طوبة بتتكسر بتزود نقطة. لو الكرة وقعت، بتخسر محاولة من التلاتة.</li>
+<li>لما كل الطوب يخلص، المرحلة اللي بعدها بتبدأ بسرعة أعلى.</li>
+</ol>
+<h2>نصيحة</h2>
+<p>خليك باصص على الكرة مش على الطوب، وخلّي المضرب يتحرك مع مكان الكرة المتوقع مش مكانها الحالي. في المراحل السريعة، خد الكرة على طرف المضرب عشان تغيّر زاوية الارتداد بدل ما ترجعها لفوق على طول.</p>
+<section class="related">
+<h2>جرّب كمان</h2>
+<div class="grid">
+<a class="tile" href="/games/snake/"><span class="ico">🐍</span><b>الثعبان أونلاين</b><span class="d">كل وطوّل.</span></a>
+<a class="tile" href="/games/reaction/"><span class="ico">⚡</span><b>سرعة الرد أونلاين</b><span class="d">قيس سرعتك.</span></a>
+</div>
+</section>
+</main>
+<footer class="site"><div class="wrap">
+<span>© ٢٠٢٦ لعبنا — ألعاب عربية من صنعنا.</span>
+<span><a href="/games/all/">الألعاب</a> · <a href="/games/leaderboard/">الترتيب</a> · <a href="/games/articles/">مقالات</a> · <a href="/games/about/">عن الموقع</a> · <a href="/games/privacy/">الخصوصية</a> · <a href="/games/contact/">تواصل</a></span>
+</div></footer>
+<script src="/games/assets/app.js"></script>
+<script src="/games/assets/leaderboard.js"></script>
+<script src="/games/assets/share.js"></script>
+<script>
+(function(){
+  var cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+  var W = cv.width, H = cv.height;
+  var scoreEl = document.getElementById('score'), livesEl = document.getElementById('lives'), levelEl = document.getElementById('level'),
+      bestEl = document.getElementById('best'), msg = document.getElementById('msg'), startBtn = document.getElementById('start');
+  var paddle, ball, bricks, score = 0, lives = 3, level = 1, running = false, raf = null, keys = {left:false, right:false};
+  var ar = function(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
+  function showBest(){ var b = Laabna.best('breakout'); bestEl.textContent = b ? ar(b) : '—'; }
+  function buildBricks(){
+    bricks = [];
+    var cols = 6, rows = 4 + Math.min(level, 3), pad = 6, bw = (W - pad * (cols + 1)) / cols, bh = 22;
+    for (var r = 0; r < rows; r++) {
+      for (var c = 0; c < cols; c++) {
+        bricks.push({x: pad + c * (bw + pad), y: 50 + r * (bh + pad), w: bw, h: bh, alive: true,
+          color: ['#f2542d','#f2a33c','#4ade80','#38bdf8','#c084fc','#fb7185'][r % 6]});
+      }
+    }
+  }
+  function resetBall(){
+    paddle = {x: W/2 - 45, y: H - 34, w: 90, h: 12, speed: 7};
+    ball = {x: W/2, y: H - 50, r: 7, dx: 3.2 * (Math.random() < .5 ? 1 : -1), dy: -3.6 - level * 0.25};
+  }
+  function newGame(){
+    score = 0; lives = 3; level = 1;
+    scoreEl.textContent = '٠'; livesEl.textContent = '٣'; levelEl.textContent = '١';
+    buildBricks(); resetBall(); draw();
+    msg.textContent = ''; msg.className = 'msg';
+  }
+  function draw(){
+    ctx.fillStyle = '#0b1f2b'; ctx.fillRect(0,0,W,H);
+    bricks.forEach(function(b){
+      if (!b.alive) return;
+      ctx.fillStyle = b.color; ctx.fillRect(b.x, b.y, b.w, b.h);
+    });
+    ctx.fillStyle = '#e2e8f0';
+    ctx.fillRect(paddle.x, paddle.y, paddle.w, paddle.h);
+    ctx.beginPath(); ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI*2);
+    ctx.fillStyle = '#fde68a'; ctx.fill();
+  }
+  function step(){
+    if (!running) return;
+    if (keys.left) paddle.x -= paddle.speed;
+    if (keys.right) paddle.x += paddle.speed;
+    paddle.x = Math.max(0, Math.min(W - paddle.w, paddle.x));
+    ball.x += ball.dx; ball.y += ball.dy;
+    if (ball.x < ball.r) { ball.x = ball.r; ball.dx = Math.abs(ball.dx); }
+    if (ball.x > W - ball.r) { ball.x = W - ball.r; ball.dx = -Math.abs(ball.dx); }
+    if (ball.y < ball.r) { ball.y = ball.r; ball.dy = Math.abs(ball.dy); }
+    if (ball.y > H + 20) { return lost(); }
+    if (ball.dy > 0 && ball.y + ball.r >= paddle.y && ball.y - ball.r <= paddle.y + paddle.h &&
+        ball.x >= paddle.x - ball.r && ball.x <= paddle.x + paddle.w + ball.r) {
+      var hit = (ball.x - (paddle.x + paddle.w/2)) / (paddle.w/2);
+      var speed = Math.min(Math.sqrt(ball.dx*ball.dx + ball.dy*ball.dy), 11);
+      var angle = hit * 1.05;
+      ball.dx = speed * Math.sin(angle);
+      ball.dy = -Math.abs(speed * Math.cos(angle));
+      ball.y = paddle.y - ball.r - 1;
+    }
+    bricks.forEach(function(b){
+      if (!b.alive) return;
+      if (ball.x + ball.r > b.x && ball.x - ball.r < b.x + b.w && ball.y + ball.r > b.y && ball.y - ball.r < b.y + b.h) {
+        b.alive = false; score += 10; scoreEl.textContent = ar(score);
+        var overlapX = Math.min(ball.x + ball.r - b.x, b.x + b.w - (ball.x - ball.r));
+        var overlapY = Math.min(ball.y + ball.r - b.y, b.y + b.h - (ball.y - ball.r));
+        if (overlapX < overlapY) ball.dx = -ball.dx; else ball.dy = -ball.dy;
+      }
+    });
+    if (bricks.every(function(b){ return !b.alive; })) nextLevel();
+    draw();
+    if (running) raf = requestAnimationFrame(step);
+  }
+  function nextLevel(){
+    level++; levelEl.textContent = ar(level);
+    buildBricks(); resetBall();
+    msg.className = 'msg win'; msg.textContent = 'المرحلة ' + ar(level) + ' — الكرة بقت أسرع.';
+  }
+  function lost(){
+    lives--; livesEl.textContent = ar(Math.max(0, lives));
+    cancelAnimationFrame(raf); raf = null;
+    if (lives <= 0) return over();
+    resetBall(); draw();
+    msg.className = 'msg lose'; msg.textContent = 'وقعت. باقي ' + ar(lives) + ' محاولة.';
+    raf = requestAnimationFrame(step);
+  }
+  function over(){
+    running = false;
+    var rec = Laabna.saveBest('breakout', score);
+    if (Laabna.lb) Laabna.lb.offer('breakout', score);
+    if (Laabna.share) Laabna.share.round('breakout', score);
+    msg.className = 'msg lose';
+    msg.textContent = 'خلصت المحاولات بنتيجة ' + ar(score) + '.' + (rec ? ' دي أحسن نتيجة ليك!' : ' أفضل نتيجة عندك ' + ar(Laabna.best('breakout')) + '.');
+    startBtn.disabled = false; startBtn.textContent = 'العّب تاني';
+    showBest();
+  }
+  function start(){
+    newGame(); running = true; startBtn.disabled = true;
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(step);
+  }
+  function moveTo(clientX){
+    var rect = cv.getBoundingClientRect();
+    var x = (clientX - rect.left) * (W / rect.width);
+    paddle.x = Math.max(0, Math.min(W - paddle.w, x - paddle.w / 2));
+    if (!running) draw();
+  }
+  cv.addEventListener('pointermove', function(e){ moveTo(e.clientX); });
+  cv.addEventListener('pointerdown', function(e){ moveTo(e.clientX); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowLeft') { keys.left = true; e.preventDefault(); }
+    if (e.key === 'ArrowRight') { keys.right = true; e.preventDefault(); }
+  });
+  document.addEventListener('keyup', function(e){
+    if (e.key === 'ArrowLeft') keys.left = false;
+    if (e.key === 'ArrowRight') keys.right = false;
+  });
+  startBtn.addEventListener('click', start);
+  newGame();
+  msg.textContent = 'دوس «ابدأ» عشان الكورة تنزل.';
+  showBest();
+})();
+</script>
+<script src="/games/assets/pwa.js"></script>
 </body>
 </html>

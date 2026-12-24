@@ -3,23 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>لعبنا — الصفحة اتنقلت</title>
-<meta name="robots" content="noindex, follow">
-<link rel="icon" href="https://laabna.pages.dev/favicon.svg" type="image/svg+xml">
-<script>
-(function () {
-  var p = location.pathname.replace(/^\/games/, '') || '/';
-  var target = 'https://laabna.pages.dev' + p + location.search + location.hash;
-  try {
-    if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
-      navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); });
-    }
-  } catch (e) {}
-  location.replace(target);
-})();
-</script>
+<title>الصفحة مش موجودة — لعبنا</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/games/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/games/assets/style.css">
+<script defer src="/games/assets/ga.js"></script>
 </head>
 <body>
-<p>الموقع بقى على <a href="https://laabna.pages.dev/">laabna.pages.dev</a>. لو مش اتنقلت لوحدك، دوس على اللينك.</p>
+<header class="site"><div class="wrap"><a class="logo" href="/games/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#12705c"/><circle cx="22" cy="22" r="7" fill="#f2a33c"/><circle cx="42" cy="22" r="7" fill="#fff" opacity=".9"/><circle cx="22" cy="42" r="7" fill="#fff" opacity=".9"/><circle cx="42" cy="42" r="7" fill="#f2a33c"/></svg><span>لعبنا</span></a></div></header>
+<main class="wrap">
+<h1>الصفحة دي مش موجودة</h1>
+<p class="lead">يمكن اللينك قديم، أو اللعبة اتغيّر اسمها.</p>
+<p><a class="btn" href="/games/all/">شوف كل الألعاب</a></p>
+</main>
+<footer class="site"><div class="wrap"><span>© ٢٠٢٦ لعبنا</span><span><a href="/games/">الرئيسية</a></span></div></footer>
+<script src="/games/assets/pwa.js"></script>
 </body>
 </html>

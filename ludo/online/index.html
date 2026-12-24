@@ -3,30 +3,147 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>لعبنا — الموقع الرسمي بقى laabna.pages.dev</title>
-<link rel="canonical" href="https://laabna.pages.dev/ludo/online/">
-<meta http-equiv="refresh" content="0; url=https://laabna.pages.dev/ludo/online/">
+<title>لودو أونلاين مع أصحابك — غرفة بلينك | لعبنا</title>
+<meta name="description" content="اعمل غرفة لودو وابعت اللينك لأصحابك. أربعة لاعبين، كل واحد على موبايله، وشات جوه الغرفة. باسم مستعار وباسورد، من غير إيميل.">
+<link rel="canonical" href="https://islamx12.github.io/games/ludo/online/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="لعبنا">
-<meta property="og:title" content="لعبنا — ألعاب عربية مجانية من المتصفح">
-<meta property="og:url" content="https://laabna.pages.dev/ludo/online/">
-<link rel="icon" href="https://laabna.pages.dev/favicon.svg" type="image/svg+xml">
-<script>
-(function () {
-  var target = "https://laabna.pages.dev/ludo/online/" + location.search + location.hash;
-  try {
-    if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
-      navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); });
-    }
-    if (window.caches && caches.keys) {
-      caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); });
-    }
-  } catch (e) {}
-  location.replace(target);
-})();
-</script>
+<meta property="og:title" content="لودو أونلاين مع أصحابك — لعبنا">
+<meta property="og:description" content="غرفة لودو بلينك: أربعة لاعبين كل واحد على موبايله.">
+<meta property="og:url" content="https://islamx12.github.io/games/ludo/online/">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/games/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/games/assets/style.css">
+<link rel="stylesheet" href="/games/ludo/game.css">
+<style>
+.authbox{max-width:430px;margin:0 auto}
+.field{margin:0 0 12px}
+.field label{display:block;font-weight:700;font-size:15px;margin-bottom:5px}
+.field input{width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
+.field input:focus{outline:none;border-color:var(--brand)}
+.tabs{display:flex;gap:8px;margin:0 0 14px}
+.tabs button{flex:1;font:inherit;font-weight:700;padding:10px 0;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed="true"]{border-color:var(--brand);background:var(--brand);color:#fff}
+.err{color:#c2410c;font-weight:700;min-height:24px;font-size:15px}
+.okline{color:var(--brand);font-weight:700}
+.roomhead{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.code{font-size:22px;font-weight:800;letter-spacing:2px;background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:4px 12px}
+.ludogrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;align-items:start}
+@media (max-width:820px){.ludogrid{grid-template-columns:1fr}}
+.chatbox{display:flex;flex-direction:column;height:420px}
+.chatlog{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px;font-size:15px}
+.msgline{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:7px 10px;line-height:1.6}
+.msgline b{color:var(--brand);font-size:13px;display:block}
+.msgline .acts{display:flex;gap:8px;margin-top:2px}
+.msgline .acts button{background:none;border:0;color:var(--muted);font:inherit;font-size:12px;cursor:pointer;padding:0}
+.msgline.mine{background:rgba(18,112,92,.09)}
+.chatform{display:flex;gap:8px;margin-top:10px}
+.chatform input{flex:1;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.chatform button{padding:10px 16px}
+.seatrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.seatrow .seat{font-size:14px}
+.seatrow .seat.me{outline:2px solid var(--brand)}
+.fine{color:var(--muted);font-size:13px;margin:8px 0 0}
+</style>
+<script defer src="/games/assets/ga.js"></script>
 </head>
 <body>
-<p>الموقع بقى على <a href="https://laabna.pages.dev/ludo/online/">laabna.pages.dev/ludo/online/</a>. لو مش اتنقلت لوحدك، دوس على اللينك.</p>
+<header class="site"><div class="wrap">
+<a class="logo" href="/games/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#12705c"/><circle cx="22" cy="22" r="7" fill="#f2a33c"/><circle cx="42" cy="22" r="7" fill="#fff" opacity=".9"/><circle cx="22" cy="42" r="7" fill="#fff" opacity=".9"/><circle cx="42" cy="42" r="7" fill="#f2a33c"/></svg><span>لعبنا</span></a>
+<nav class="main"><a href="/games/all/">الألعاب</a><a href="/games/leaderboard/">الترتيب</a><a href="/games/articles/">مقالات</a><a href="/games/about/">عن الموقع</a></nav>
+</div></header>
+<main class="wrap">
+<nav class="crumbs"><a href="/games/">الرئيسية</a> / <a href="/games/all/">الألعاب</a> / <a href="/games/ludo/">لودو</a> / غرفة أونلاين</nav>
+<h1>لودو مع أصحابك</h1>
+<p class="lead">اعمل غرفة، ابعت اللينك، وكل واحد يلعب من موبايله. أربعة كراسي، وشات جوه الغرفة.</p>
+
+<section class="card authbox" id="auth">
+<div class="tabs" role="group" aria-label="تسجيل أو دخول">
+<button type="button" id="tabSignup" aria-pressed="true">حساب جديد</button>
+<button type="button" id="tabLogin" aria-pressed="false">عندي حساب</button>
+</div>
+<div class="field"><label for="nick">اسم مستعار</label><input id="nick" maxlength="16" autocomplete="username" placeholder="مثال: كابتن لودو"></div>
+<div class="field"><label for="pass">باسورد</label><input id="pass" type="password" maxlength="72" autocomplete="current-password" placeholder="٦ حروف على الأقل"></div>
+<p class="err" id="authErr" role="status" aria-live="polite"></p>
+<div class="row"><button class="btn" id="doAuth" type="button">اعمل الحساب</button></div>
+<p class="fine">من غير إيميل ولا رقم. الاسم والباسورد بس. الباسورد بيتخزن «هاش» (تشفير اتجاه واحد) — يعني حتى إحنا مبنقدرش نقراه.</p>
+</section>
+
+<section class="card" id="lobby" hidden>
+<div class="roomhead">
+<span>أهلاً <b id="whoNick">—</b></span>
+<button class="btn ghost" id="logout" type="button" style="margin-inline-start:auto">اطلع</button>
+</div>
+<div class="row" style="margin-top:12px"><button class="btn" id="createRoom" type="button">اعمل غرفة جديدة</button></div>
+<div class="row" style="margin-top:12px">
+<input id="joinCode" maxlength="6" placeholder="كود الغرفة" style="font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);text-transform:uppercase;max-width:180px">
+<button class="btn ghost" id="joinRoom" type="button">ادخل بالكود</button>
+</div>
+<p class="err" id="lobbyErr" role="status" aria-live="polite"></p>
+</section>
+
+<section id="room" hidden>
+<div class="card">
+<div class="roomhead">
+<span class="code" id="roomCode">—</span>
+<button class="btn ghost" id="copyLink" type="button">انسخ لينك الغرفة</button>
+<button class="btn" id="startOnline" type="button" hidden>ابدأ اللعبة</button>
+<button class="btn ghost" id="leaveRoom" type="button" style="margin-inline-start:auto">اطلع من الغرفة</button>
+</div>
+<div class="seatrow" id="seatRow"></div>
+<p class="fine" id="roomNote"></p>
+</div>
+
+<div class="ludogrid">
+<section class="card ludo-card">
+<div class="turnbar">
+<span class="dot" id="turnDot"></span>
+<span class="who" id="turnName">—</span>
+<span class="hint" id="turnHint">—</span>
+</div>
+<div class="board-hold"><svg class="board" id="board" viewBox="0 0 600 600" role="img" aria-label="بورد لودو"></svg></div>
+<div class="dice-row">
+<button class="dice" id="dice" type="button" aria-label="ارمي الزهر" disabled>
+<span class="pip"></span><span class="pip"></span><span class="pip"></span>
+<span class="pip"></span><span class="pip"></span><span class="pip"></span>
+<span class="pip"></span><span class="pip"></span><span class="pip"></span>
+</button>
+<div class="dice-cap" id="diceCap">الزهر</div>
+</div>
+<div id="msg" role="status" aria-live="polite"></div>
+<div class="win-box" id="winBox" hidden></div>
+</section>
+
+<aside class="card chatbox">
+<h2 style="margin-top:0">الشات</h2>
+<div class="chatlog" id="chatlog"><p class="fine">لسه مفيش رسايل.</p></div>
+<form class="chatform" id="chatform">
+<input id="chatinput" maxlength="200" placeholder="اكتب رسالة…" autocomplete="off">
+<button class="btn" type="submit">إرسال</button>
+</form>
+<p class="fine" id="chatNote">الكلام بيتفلتر على السيرفر. لو حد ضايقك: «بلّغ» أو «احجب».</p>
+</aside>
+</div>
+</section>
+
+<!-- الأجزاء اللي محرك اللعبة محتاجها -->
+<section id="setup" hidden></section>
+<div id="game" hidden></div>
+<div id="seatlist" hidden></div>
+<button id="seats" hidden></button>
+<button id="startGame" hidden></button>
+<button id="again" hidden></button>
+<button id="changeSeats" hidden></button>
+</main>
+<footer class="site"><div class="wrap">
+<span>© ٢٠٢٦ لعبنا — ألعاب عربية من صنعنا.</span>
+<span><a href="/games/ludo/">لودو لوحدك</a> · <a href="/games/privacy/">الخصوصية</a> · <a href="/games/contact/">تواصل</a></span>
+</div></footer>
+<script src="/games/assets/app.js"></script>
+<script src="/games/ludo/game.js"></script>
+<script src="/games/ludo/online/online.js"></script>
+<script src="/games/assets/pwa.js"></script>
 </body>
 </html>
